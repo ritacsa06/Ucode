@@ -20,7 +20,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version-file: pubspec.yaml
           cache: true
       
       - run: flutter pub get
@@ -44,11 +43,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version-file: pubspec.yaml
           cache: true
 
       - run: flutter pub get
 
       - run: |
           flutter analyze .
-          
