@@ -11,7 +11,7 @@ This Software Development Report, tailored for LEIC-ES-2024-25, provides compreh
 <div align="center">
     <img src="assets/icon/AppIcon.png" alt="App Icon" width="200">
     <p>
-        <i>Figure 1 - Ucode</i>
+        <i>Ucode</i>
     </p>
 </div>
 
