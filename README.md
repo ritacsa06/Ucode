@@ -9,7 +9,7 @@ Welcome to the documentation pages of _Ucode_!
 This Software Development Report, tailored for LEIC-ES-2024-25, provides comprehensive details about _[your product name]_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
 
 <div align="center">
-    <img src="assets/icon/appIcon.png" alt="App Icon" width="200">
+    <img src="assets/icon/AppIcon.png" alt="App Icon" width="200">
     <p>
         <i>Figure 1 - Ucode</i>
     </p>
