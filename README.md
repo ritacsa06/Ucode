@@ -52,7 +52,7 @@ Thank you!
 Business modeling in software development involves defining the product's vision, understanding market needs, aligning features with user expectations, and setting the groundwork for strategic planning and execution.
 
 ### Product Vision
-
+Our mobile app aims to provide young children access to the fundamentals of programming in a simplistic and ditatic way, allowing them to develop computational thinking from an early age
 <!-- 
 Start by defining a clear and concise vision for your app, to help members of the team, contributors, and users into focusing their often disparate views into a concise, visual, and short textual form. 
 
