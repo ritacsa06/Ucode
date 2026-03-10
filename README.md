@@ -74,14 +74,31 @@ To learn more about how to write a good product vision, please see:
 
 
 ### Features and Assumptions
-<!-- 
-Indicate an  initial/tentative list of high-level features - high-level capabilities or desired services of the system that are necessary to deliver benefits to the users.
- - Feature XPTO - a few words to briefly describe the feature
- - Feature ABCD - ...
-...
 
-Optionally, indicate an initial/tentative list of assumptions that you are doing about the app and dependencies of the app to other systems.
--->
+#### Features 
+ **Theoretical content** – For each topic covered, the user will find an explanation accompanied by examples such as code snippets, animations, and videos.
+
+**Practical content** – After viewing the theoretical explanation, the user will have a set of exercises to complete in order to consolidate and apply the learning. These exercises may take different forms (fill-in-the-blank, true or false, multiple choice, matching, or short code snippets to write).
+
+**Progress bar** – As the user completes lessons, the percentage of completed lessons will be displayed along with a progress bar.
+
+**Flashcards** – After completing each lesson, the user can review flashcards covering the theoretical content addressed in that lesson.
+
+**Individual profile** – Each user will have a customizable profile containing all the information related to their account.
+
+**Avatar as profile picture** – The user can choose one of the avatars provided by the app as their profile image within the application.
+
+**Life system** – To prevent cheating and optimize learning, the user “loses the round” if they answer 3 questions incorrectly, forcing them to repeat the entire content of that level.
+
+**National / global leaderboard** – A national/global ranking based on weekly challenges, where users with the best answers can progressively move up the leaderboard.
+
+
+##### Assumptions 
+**Android Support** - The application is only available for devices running Android 7.0 or higher. Users with earlier versions of Android may not be able to install or run the app properly; 
+**IOS Support** - The application is only available for Apple devices running IOS 14.0 or higher. Useres with earlier versions may note be able to istall or run the app; 
+**Keyborad dependecy** - Some exercises in the app require the use of the Android system keyboard for text input. Therefore, the correct functioning of these exercises depends on the keyboard available on the user's device.
+
+
 
 ### Elevator Pitch
 UCode is an app that teaches children the basics of programming. Through flashcards, fill-in-the-blank exercises, and tiny theory reviews, kids learn real coding languages at their own pace. They can choose their language, track progress on a personal profile, and compete on a leaderboard — not to fuel rivalry, but to spark the drive to keep improving. With a lives system that adds just the right amount of stakes, UCode turns learning the languages of the future into a daily habit.
