@@ -84,6 +84,7 @@ Optionally, indicate an initial/tentative list of assumptions that you are doing
 -->
 
 ### Elevator Pitch
+UCode is an app that teaches children the basics of programming. Through flashcards, fill-in-the-blank exercises, and tiny theory reviews, kids learn real coding languages at their own pace. They can choose their language, track progress on a personal profile, and compete on a leaderboard — not to fuel rivalry, but to spark the drive to keep improving. With a lives system that adds just the right amount of stakes, UCode turns learning the languages of the future into a daily habit.
 <!-- 
 Draft a small text to help you quickly introduce and describe your product in a short time (lift travel time ~90 seconds) and a few words (~800 characters), a technique usually known as elevator pitch.
 
