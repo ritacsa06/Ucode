@@ -43,3 +43,14 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Pods
+ios/Podfile
+ios/Podfile.lock
+ios/Pods/
+macos/Podfile
+macos/Podfile.lock
+macos/Pods/
+
+# Generated splash
+web/splash/
