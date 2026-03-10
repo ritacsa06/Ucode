@@ -102,12 +102,16 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/icon/appIcon.png"
+  adaptive_icon_background: "#1A1A2E"  
+  adaptive_icon_foreground: "assets/icon/appIcon.png"
   remove_alpha_ios: true
 
 flutter_native_splash:
   color: "#1A1A2E"
-  image: assets/images/loadingPage.png 
+  image: assets/images/loadingPage.png
   android: true
   ios: true
-  android_gravity: fill       
   ios_content_mode: scaleToFill
+  android_12:
+    image: assets/images/blank_splash.png
+    color: "#1A1A2E"
