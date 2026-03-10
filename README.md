@@ -40,11 +40,11 @@ Please contact us!
 
 Thank you!
 
-* team member name and email
-* team member name and email
-* team member name and email
-* team member name and email
-* team member name and email
+* Dário Marques, dgamaral2006@gmail.com
+* Gonçalo Pinto, goncalo.luis.pinto@gmail.com
+* Nuno Carvalho, nunojpc10@gmail.com
+* Rita Alves, ritacsa06@gmail.com
+* Tiago Rocha, tiago.alves.rocha1223@gmail.com
 
 ---
 ## Business Modelling
