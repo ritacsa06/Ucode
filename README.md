@@ -94,9 +94,13 @@ To learn more about how to write a good product vision, please see:
 
 
 ##### Assumptions 
-**Android Support** - The application is only available for devices running Android 7.0 or higher. Users with earlier versions of Android may not be able to install or run the app properly; 
-**IOS Support** - The application is only available for Apple devices running IOS 14.0 or higher. Useres with earlier versions may note be able to istall or run the app; 
-**Keyborad dependecy** - Some exercises in the app require the use of the Android system keyboard for text input. Therefore, the correct functioning of these exercises depends on the keyboard available on the user's device.
+**Android Support** - The application is only available for devices running Android 7.0 or higher. Users with earlier versions of Android may not be able to install or run the app properly. 
+
+**IOS Support** - The application is only available for Apple devices running IOS 14.0 or higher. Useres with earlier versions may note be able to istall or run the app. 
+
+**Keyborad dependecy** - Some exercises in the app require the use of the Android system keyboard for text input. Therefore, the correct functioning of these exercises depends on the keyboard available on the user's device. 
+
+**Age Group** - Children from ages 10-14 with no previous expereince in programming. 
 
 
 
