@@ -40,7 +40,7 @@ Please contact us!
 
 Thank you!
 
-* Dário Marques, dgamaral2006@gmail.com
+* Dário Amaral, dgamaral2006@gmail.com
 * Gonçalo Pinto, goncalo.luis.pinto@gmail.com
 * Nuno Carvalho, nunojpc10@gmail.com
 * Rita Alves, ritacsa06@gmail.com
@@ -169,7 +169,7 @@ At the end, it is good to add a rough indication of the value of the user story 
        Users can track their progress and earn badges for achievements."/>
 </p>
 
-**User**  
+**User** 
 Represents a child using the Ucode app. Contains essential information such as name and age.  
 A user can track progress in lessons and earn badges as they complete exercises and achievements.  
 
