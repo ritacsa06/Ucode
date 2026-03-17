@@ -181,7 +181,17 @@ This progress is represented by the percentage of exercises completed.
 Each lesson covers a topic about a programming language, containing teorethical demonstrations and pratical exercises. 
 Each lesson contains various exercises. 
 
+**Exercise**
+Represents a practical task within a lesson that allows the user to apply learned concepts.
+Each exercise includes a problem statement and an expected solution, helping the user practice and validate their understanding.
 
+**Language**
+Represents a programming language available in the app, such as Python, C++, or HTML.
+Each language is composed of multiple lessons organized by topic and difficulty level.
+
+**Badge**
+Represents an achievement earned by the user for completing specific milestones, such as finishing lessons or reaching certain progress levels.
+Badges serve as a motivational element, encouraging continued learning and engagement.
 
 <!-- 
 To better understand the context of the software system, it is useful to have a simple UML class diagram with all and only the key concepts (names, attributes) and relationships involved of the problem domain addressed by your app. 
