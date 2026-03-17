@@ -173,6 +173,15 @@ At the end, it is good to add a rough indication of the value of the user story 
 Represents a child using the Ucode app. Contains essential information such as name and age.  
 A user can track progress in lessons and earn badges as they complete exercises and achievements.  
 
+**Progress** 
+Represents the amount of work the user has put into the app, which is translated by the amount of lessons completed succesfully.
+This progress is represented by the percentage of exercises completed. 
+
+**Lesson** 
+Each lesson covers a topic about a programming language, containing teorethical demonstrations and pratical exercises. 
+Each lesson contains various exercises. 
+
+
 
 <!-- 
 To better understand the context of the software system, it is useful to have a simple UML class diagram with all and only the key concepts (names, attributes) and relationships involved of the problem domain addressed by your app. 
