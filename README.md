@@ -118,6 +118,19 @@ Take a look at the following links to learn some techniques:
 ## Requirements
 
 ### User Stories
+
+- As a child learning programming, I want to earn medals and a final trophy by completing levels and languages so that I feel motivated and rewarded for my effort in studying.
+- As a competitive child, I want to see my position in national and global rankings so that I can compare my progress with others and strive to reach the top.
+- As a beginner programmer with no prior experience (registered user),I want access to levels featuring theoretical explanations followed by practical exercises so that I can learn programming gradually, at my own pace, building a solid theoretical foundation alongside hands-on practice.
+- As a new or registered user, I want to be able to select a programming language from a dedicated screen and switch it whenever I want, so that the application shows me a personalized learning path and I have full control over my learning journey.
+- As a beginner student, I want to take an interactive lesson with practical exercises so that I can learn a programming language step-by-step.
+- As a beginner student, I want to complete an interactive lesson with practical exercises so that I can learn a programming language step-by-step.
+- As an app user, I want to track my progress and levels achieved so that I can stay motivated and understand my evolution.
+- As a child user of the application, I want to choose a predefined avatar as my profile picture so that I can personalize my account and feel represented and included.
+- As a child user of the application, I want to be able to review flashcards about the content of lessons I have already completed so that I can recall the concepts previously covered and study them later.
+- As a child using the programming app, I want to have X lives per practice session and lose them when I make a mistake,so that I feel a real challenge without getting discouraged by missing something I'm not expected to know yet, allowing me to learn through the process.
+- As a registered app user, I want to access my profile to see my progress, achievements, and personal information so that I can track my evolution and feel proud of my learning journey.
+
 <!-- 
 In this section, you should describe all kinds of requirements for your module: functional and non-functional requirements.
 
