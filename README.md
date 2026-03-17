@@ -161,8 +161,8 @@ At the end, it is good to add a rough indication of the value of the user story 
 
 ### Domain model
 
-<p align="center">
-  <img src="images/DomainModel.png" 
+<p align="center" justify="center">
+  <img src="assets/images/DomainModel.png" 
   alt="The diagram represents the structure of the Ucode language learning app. 
        Users are children learning programming languages such as Python, C++, and HTML. 
        The app organizes content into lessons, which include exercises. 
