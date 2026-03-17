@@ -161,6 +161,19 @@ At the end, it is good to add a rough indication of the value of the user story 
 
 ### Domain model
 
+<p align="center">
+  <img src="images/DomainModel.png" 
+  alt="The diagram represents the structure of the Ucode language learning app. 
+       Users are children learning programming languages such as Python, C++, and HTML. 
+       The app organizes content into lessons, which include exercises. 
+       Users can track their progress and earn badges for achievements."/>
+</p>
+
+**User**  
+Represents a child using the Ucode app. Contains essential information such as name and age.  
+A user can track progress in lessons and earn badges as they complete exercises and achievements.  
+
+
 <!-- 
 To better understand the context of the software system, it is useful to have a simple UML class diagram with all and only the key concepts (names, attributes) and relationships involved of the problem domain addressed by your app. 
 Also provide a short textual description of each concept (domain class). 
