@@ -52,25 +52,7 @@ Thank you!
 Business modeling in software development involves defining the product's vision, understanding market needs, aligning features with user expectations, and setting the groundwork for strategic planning and execution.
 
 ### Product Vision
-Our mobile app aims to provide young children access to the fundamentals of programming in a simplistic and ditatic way, allowing them to develop computational thinking from an early age
-<!-- 
-Start by defining a clear and concise vision for your app, to help members of the team, contributors, and users into focusing their often disparate views into a concise, visual, and short textual form. 
-
-The vision should provide a "high concept" of the product for marketers, developers, and managers.
-
-A product vision describes the essential of the product and sets the direction to where a product is headed, and what the product will deliver in the future. 
-
-**We favor a catchy and concise statement, ideally one sentence.**
-
-We suggest you use the product vision template described in the following link:
-* [How To Create A Convincing Product Vision To Guide Your Team, by uxstudioteam.com](https://uxstudioteam.com/ux-blog/product-vision/)
-
-To learn more about how to write a good product vision, please see:
-* [Vision, by scrumbook.org](http://scrumbook.org/value-stream/vision.html)
-* [Product Management: Product Vision, by ProductPlan](https://www.productplan.com/glossary/product-vision/)
-* [How to write a vision, by dummies.com](https://www.dummies.com/business/marketing/branding/how-to-write-vision-and-mission-statements-for-your-brand/)
-* [20 Inspiring Vision Statement Examples (2019 Updated), by lifehack.org](https://www.lifehack.org/articles/work/20-sample-vision-statement-for-the-new-startup.html)
--->
+For children and educators who believe quality education should know no borders, Ucode is a learning app that makes computational thinking accessible to everyone — one level at a time. Unlike traditional programming resources, Ucode meets kids where they are, turning complex concepts into engaging, progressive experiences that empower the next generation of problem-solvers.
 
 
 ### Features and Assumptions
@@ -93,27 +75,20 @@ To learn more about how to write a good product vision, please see:
 **National / global leaderboard** – A national/global ranking based on weekly challenges, where users with the best answers can progressively move up the leaderboard.
 
 
-##### Assumptions 
-**Android Support** - The application is only available for devices running Android 7.0 or higher. Users with earlier versions of Android may not be able to install or run the app properly. 
+#### Assumptions 
 
-**IOS Support** - The application is only available for Apple devices running IOS 14.0 or higher. Useres with earlier versions may note be able to istall or run the app. 
+**Android Support** - The app requires Android 7.0 or higher. Devices running earlier versions are not supported. 
 
-**Keyborad dependecy** - Some exercises in the app require the use of the Android system keyboard for text input. Therefore, the correct functioning of these exercises depends on the keyboard available on the user's device. 
+**IOS Support** - The app requires iOS 14.0 or higher. Devices running earlier versions are not supported.
 
-**Age Group** - Children from ages 10-14 with no previous expereince in programming. 
+**Keyborad dependecy** - Some exercises rely on the device's system keyboard for text input. Exercise behavior may vary depending on the keyboard installed on the user's device.
+
+**Target Audience** - Ucode is designed for children aged 10–14 with no prior programming experience. Educators can also use the app as a facilitation tool, guiding students through the content and incorporating it into their teaching practice.
 
 
 
 ### Elevator Pitch
-UCode is an app that teaches children the basics of programming. Through flashcards, fill-in-the-blank exercises, and tiny theory reviews, kids learn real coding languages at their own pace. They can choose their language, track progress on a personal profile, and compete on a leaderboard — not to fuel rivalry, but to spark the drive to keep improving. With a lives system that adds just the right amount of stakes, UCode turns learning the languages of the future into a daily habit.
-<!-- 
-Draft a small text to help you quickly introduce and describe your product in a short time (lift travel time ~90 seconds) and a few words (~800 characters), a technique usually known as elevator pitch.
-
-Take a look at the following links to learn some techniques:
-* [Crafting an Elevator Pitch](https://www.mindtools.com/pages/article/elevator-pitch.htm)
-* [The Best Elevator Pitch Examples, Templates, and Tactics - A Guide to Writing an Unforgettable Elevator Speech, by strategypeak.com](https://strategypeak.com/elevator-pitch-examples/)
-* [Top 7 Killer Elevator Pitch Examples, by toggl.com](https://blog.toggl.com/elevator-pitch-examples/)
--->
+Ucode is an app that teaches children the basics of programming — because millions of kids grow up without access to quality coding education, not for lack of ability, but lack of the right tools. Through progressive, game-inspired levels, children aged 10–14 take their first real steps into coding at their own pace, while educators gain a powerful facilitator to bring computational thinking into the classroom. They can choose their language, track progress on a personal profile, and compete on a leaderboard — not to fuel rivalry, but to spark the drive to keep improving. With a lives system that adds just the right amount of stakes, Ucode turns learning the languages of the future into a daily habit.
 
 ## Requirements
 
