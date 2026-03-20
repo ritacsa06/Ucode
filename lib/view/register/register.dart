@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/view/register/widgets/custom_text_field.dart';
+import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/widgets/custom_button.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -15,6 +16,7 @@ class _RegisterPageState extends State<RegisterPageView> {
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  String? errorMessage;
 
   @override
   void dispose() {
@@ -22,6 +24,15 @@ class _RegisterPageState extends State<RegisterPageView> {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+
+  void showError(String message) {
+    setState(() {
+      errorMessage = message;
+    });
+    Future.delayed(Duration(seconds: 5), () {
+      if(mounted) setState(() => errorMessage = null);
+    });
   }
 
   @override
@@ -37,73 +48,106 @@ class _RegisterPageState extends State<RegisterPageView> {
           ),
         ),
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Stack(
+            fit: StackFit.expand,
             children: [
-              Image.asset(
-                'assets/icon/WritingLogo.png',
-                width: 290,
-                height: 72,
-              ),
-              SizedBox(height: 120),
-              Text(
-                "Let's get to know you!",
-                style: GoogleFonts.poppins(
-                  fontSize: 20,
-                  color: Color.fromARGB(234, 255, 255, 255),
-                  fontWeight: FontWeight.bold,
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // logo, textfields, botão...
+                    Image.asset(
+                      'assets/icon/WritingLogo.png',
+                      width: 290,
+                      height: 72,
+                    ),
+                    SizedBox(height: 120),
+                    Text(
+                      "Let's get to know you!",
+                      style: GoogleFonts.poppins(
+                        fontSize: 20,
+                        color: Color.fromARGB(234, 255, 255, 255),
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 40),
+                    CustomTextField(
+                      hintText: 'your name',
+                      controller: nameController,
+                    ),
+                    SizedBox(height: 24),
+                    CustomTextField(
+                      hintText: 'your email',
+                      controller: emailController,
+                    ),
+                    SizedBox(height: 24),
+                    CustomTextField(
+                      hintText: 'choose a password',
+                      controller: passwordController,
+                      obscureText: true,
+                    ),
+                    SizedBox(height: 72),
+                    CustomButton(
+                      text: 'Start Learning!',
+                      width: 290,
+                      height: 45,
+                      onPressed: () async {
+                        final name = nameController.text;
+                        final email = emailController.text;
+                        final password = passwordController.text;
+
+                        if (name.isEmpty || email.isEmpty || password.isEmpty) {
+                          setState(() {
+                            showError('Please fill in all fields');
+                          });
+                          return;
+                        }
+
+                        final supabase = Supabase.instance.client;
+
+                        try {
+                          final response = await supabase.auth.signUp(
+                            email: email,
+                            password: password,
+                          );
+
+                          if (response.user != null) {
+                            final userId = response.user?.id;
+
+                            await supabase.from('users').insert({
+                              'id': userId,
+                              'name': name,
+                            });
+                          } else {
+                            setState(() {
+                              showError('Error creating the account');
+                            });
+                          }
+                        } on AuthApiException catch (error) {
+                          setState(() {
+                            if (error.code == 'user_already_exists') {
+                              showError('Email already registred');
+                            } else {
+                              showError('Error creating the account');
+                            }
+                          });
+                        } catch (error) {
+                          setState(() {
+                            showError('Unexpected error');
+                          });
+                        }
+                      },
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 40),
-              CustomTextField(
-                hintText: 'your name',
-                controller: nameController,
-              ),
-              SizedBox(height: 24),
-              CustomTextField(
-                hintText: 'your email',
-                controller: emailController,
-              ),
-              SizedBox(height: 24),
-              CustomTextField(
-                hintText: 'choose a password',
-                controller: passwordController,
-                obscureText: true,
-              ),
-              SizedBox(height: 72),
-              CustomButton(
-                text: 'Start Learning!',
-                width: 290,
-                height: 45,
-                onPressed: () async {
-                  final name = nameController.text;
-                  final email = emailController.text;
-                  final password = passwordController.text;
-
-                  if (name.isEmpty || email.isEmpty || password.isEmpty) {
-                    print("error in text inputs");
-                    return;
-                  }
-
-                  final supabase = Supabase.instance.client;
-
-                  try {
-                    final response = await supabase.auth.signUp(
-                      email: email,
-                      password: password,
-                    );
-
-                    final userId = response.user?.id;
-
-                    await supabase.from('users').insert({
-                      'id': userId,
-                      'name': name,
-                    });
-                  } catch (error) {
-                    print(error);
-                  }
-                },
-              ),
+              if (errorMessage != null)
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: ErrorMessage(text: errorMessage!),
+                ),
             ],
           ),
         ),
