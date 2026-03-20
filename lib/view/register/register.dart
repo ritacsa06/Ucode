@@ -5,6 +5,8 @@ import 'package:ucode/widgets/custom_button.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class RegisterPageView extends StatefulWidget {
+  const RegisterPageView({super.key});
+
   @override
   State<RegisterPageView> createState() => _RegisterPageState();
 }
