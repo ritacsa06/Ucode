@@ -1,8 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/view/register/widgets/custom_text_field.dart';
+import 'package:ucode/widgets/custom_button.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-class RegisterPageView extends StatelessWidget {
-  const RegisterPageView({super.key});
+class RegisterPageView extends StatefulWidget {
+  @override
+  State<RegisterPageView> createState() => _RegisterPageState();
+}
+
+class _RegisterPageState extends State<RegisterPageView> {
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,148 +53,54 @@ class RegisterPageView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 40),
-              SizedBox(
-                width: 290,
-                height: 50,
-                child: TextField(
-                  maxLines: 1,
-                  textAlign: TextAlign.left,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Color.fromRGBO(58, 192, 141, 0.4),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    hintText: 'your name',
-                    hintStyle: GoogleFonts.poppins(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromRGBO(255, 255, 255, 0.7),
-                    ),
-                    labelText: null,
-                    contentPadding: EdgeInsets.symmetric(
-                      vertical: 16,
-                      horizontal: 16,
-                    ),
-                  ),
-                ),
+              CustomTextField(
+                hintText: 'your name',
+                controller: nameController,
               ),
               SizedBox(height: 24),
-              SizedBox(
-                width: 290,
-                height: 50,
-                child: TextField(
-                  maxLines: 1,
-                  textAlign: TextAlign.left,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Color.fromRGBO(58, 192, 141, 0.4),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    hintText: 'your email',
-                    hintStyle: GoogleFonts.poppins(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromRGBO(255, 255, 255, 0.7),
-                    ),
-                    labelText: null,
-                    contentPadding: EdgeInsets.symmetric(
-                      vertical: 16,
-                      horizontal: 16,
-                    ),
-                  ),
-                ),
+              CustomTextField(
+                hintText: 'your email',
+                controller: emailController,
               ),
               SizedBox(height: 24),
-              SizedBox(
-                width: 290,
-                height: 50,
-                child: TextField(
-                  maxLines: 1,
-                  textAlign: TextAlign.left,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Color.fromRGBO(58, 192, 141, 0.4),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
-                    hintText: 'choose a password',
-                    hintStyle: GoogleFonts.poppins(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromRGBO(255, 255, 255, 0.7),
-                    ),
-                    labelText: null,
-                    contentPadding: EdgeInsets.symmetric(
-                      vertical: 16,
-                      horizontal: 16,
-                    ),
-                  ),
-                ),
+              CustomTextField(
+                hintText: 'choose a password',
+                controller: passwordController,
+                obscureText: true,
               ),
               SizedBox(height: 72),
-              SizedBox(
+              CustomButton(
+                text: 'Start Learning!',
                 width: 290,
                 height: 45,
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('0');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Color.fromRGBO(255, 214, 71, 1.0), // amarelo
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                  ),
-                  child: Text('Start Learning!', style: GoogleFonts.poppins(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Color.fromRGBO(50, 84, 131, 1.0),
-                  )),
-                ),
+                onPressed: () async {
+                  final name = nameController.text;
+                  final email = emailController.text;
+                  final password = passwordController.text;
+
+                  if (name.isEmpty || email.isEmpty || password.isEmpty) {
+                    print("error in text inputs");
+                    return;
+                  }
+
+                  final supabase = Supabase.instance.client;
+
+                  try {
+                    final response = await supabase.auth.signUp(
+                      email: email,
+                      password: password,
+                    );
+
+                    final userId = response.user?.id;
+
+                    await supabase.from('users').insert({
+                      'id': userId,
+                      'name': name,
+                    });
+                  } catch (error) {
+                    print(error);
+                  }
+                },
               ),
             ],
           ),
