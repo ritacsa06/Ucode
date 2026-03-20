@@ -7,12 +7,16 @@ class CustomButton extends StatelessWidget {
     required this.text,
     required this.width,
     required this.height,
+    required this.buttonColor,
+    required this.textColor,
     required this.onPressed,
   });
 
   final String text;
   final double width;
   final double height;
+  final Color buttonColor;
+  final Color textColor;
   final VoidCallback onPressed;
 
   @override
@@ -23,7 +27,7 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Color.fromRGBO(255, 214, 71, 1.0), // amarelo
+          backgroundColor: buttonColor, // amarelo
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(50),
           ),
@@ -33,7 +37,7 @@ class CustomButton extends StatelessWidget {
           style: GoogleFonts.poppins(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Color.fromRGBO(50, 84, 131, 1.0),
+            color: textColor,
           ),
         ),
       ),

@@ -26,12 +26,29 @@ class _RegisterPageState extends State<RegisterPageView> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+    nameController.addListener(_updateButtonState);
+    emailController.addListener(_updateButtonState);
+    passwordController.addListener(_updateButtonState);
+  }
+
+  void _updateButtonState() {
+    setState(() {});
+  }
+
+  bool get _isFormFilled =>
+      nameController.text.isNotEmpty &&
+      emailController.text.isNotEmpty &&
+      passwordController.text.isNotEmpty;
+
   void showError(String message) {
     setState(() {
       errorMessage = message;
     });
     Future.delayed(Duration(seconds: 5), () {
-      if(mounted) setState(() => errorMessage = null);
+      if (mounted) setState(() => errorMessage = null);
     });
   }
 
@@ -91,6 +108,12 @@ class _RegisterPageState extends State<RegisterPageView> {
                       text: 'Start Learning!',
                       width: 290,
                       height: 45,
+                      buttonColor: _isFormFilled
+                          ? Color.fromRGBO(255, 214, 71, 1.0)
+                          : Color.fromRGBO(201, 201, 201, 1.0),
+                      textColor: _isFormFilled
+                          ? Color.fromRGBO(50, 84, 131, 1.0)
+                          : Color.fromRGBO(117, 117, 117, 1.0),
                       onPressed: () async {
                         final name = nameController.text;
                         final email = emailController.text;
