@@ -89,22 +89,26 @@ class _RegisterPageState extends State<RegisterPageView> {
                     ),
                     SizedBox(height: 40),
                     CustomTextField(
+                      key: const Key('nameField'),
                       hintText: 'your name',
                       controller: nameController,
                     ),
                     SizedBox(height: 24),
                     CustomTextField(
+                      key: const Key('emailField'),
                       hintText: 'your email',
                       controller: emailController,
                     ),
                     SizedBox(height: 24),
                     CustomTextField(
+                      key: const Key('passwordField'),
                       hintText: 'choose a password',
                       controller: passwordController,
                       obscureText: true,
                     ),
                     SizedBox(height: 72),
                     CustomButton(
+                      key: const Key('subitButton'),
                       text: 'Start Learning!',
                       width: 290,
                       height: 45,
