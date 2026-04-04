@@ -38,7 +38,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
     final currentLanguage = ref.watch(currentLanguageProvider);
 
     return currentLanguage.when(
-      loading: () => const CircularProgressIndicator(),
+      loading: () => Image.asset('assets/images/loadingPage.png'),
       error: (err, stack) => Text('Error'),
       data: (language) => Scaffold(
         extendBody: true,
