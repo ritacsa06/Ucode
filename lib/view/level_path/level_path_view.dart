@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/providers/current_language_provider.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/providers/current_user_level_provider.dart';
 
 class LevelPathView extends ConsumerStatefulWidget {
   const LevelPathView({super.key});
@@ -36,86 +38,116 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
   @override
   Widget build(BuildContext context) {
     final currentLanguage = ref.watch(currentLanguageProvider);
+    final currentLevel = ref.watch(currentUserLevelProvider);
 
     return currentLanguage.when(
       loading: () => Image.asset('assets/images/loadingPage.png'),
-      error: (err, stack) => Text('Error'),
-      data: (language) => Scaffold(
-        extendBody: true,
-        appBar: AppBar(
-          backgroundColor: const Color.fromRGBO(
-            24,
-            59,
-            110,
-            1,
-          ), 
-          elevation: 2, 
-          centerTitle: false,
-          titleSpacing: 20,
-          title: Image.asset(
-            'assets/icon/WritingLogo.png',
-            height: 30,
-            fit: BoxFit.contain,
-          ),
-          actions: [
-            Padding(
-              padding: EdgeInsets.only(right: 30),
-              child: CircleAvatar(
-                radius: 17,
-                backgroundColor: Colors.orangeAccent,
-                backgroundImage: AssetImage('assets/images/avatar.png'),
-              ),
-            ),
-          ],
-        ),
-        //bottomNavigationBar: NavBar(),
-        body: Container(
-          width: double.infinity,
-          height: double.infinity,
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/images/snakeBackground.png'),
-              fit: BoxFit.cover, 
-            ),
-          ),
-          child: RefreshIndicator(
-            onRefresh: () async {
-              debugPrint("A atualizar dados..."); 
-              await Future.delayed(const Duration(seconds: 1));
-              ref.refresh(currentLanguageProvider);
-            },
-            child: ListView(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 14, left: 20),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          padding: EdgeInsets.all(10),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Image.asset(getLanguageIcon(language), height: 20),
-                              SizedBox(width: 14),
-                              Text(language),
-                            ],
-                          ),
-                        ),
+      error: (err, stack) => Scaffold(body: Center(child: Text('ERRO: $err'))),
+      data: (language) {
+        final languageName = language.$2;
+
+        return currentLevel.when(
+          loading: () => Image.asset('assets/images/loadingPage.png'),
+          error: (err, stack) =>
+              Scaffold(body: Center(child: Text('ERRO: $err'))),
+          data: (level) {
+            return Scaffold(
+              extendBody: true,
+              appBar: AppBar(
+                backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
+                elevation: 2,
+                centerTitle: false,
+                titleSpacing: 20,
+                title: Image.asset(
+                  'assets/icon/WritingLogo.png',
+                  height: 30,
+                  fit: BoxFit.contain,
+                ),
+                actions: [
+                  Padding(
+                    padding: EdgeInsets.only(right: 30),
+                    child: CircleAvatar(
+                      radius: 17,
+                      backgroundColor: Colors.orangeAccent,
+                      backgroundImage: AssetImage('assets/images/avatar.png'),
                     ),
                   ),
+                ],
+              ),
+              //bottomNavigationBar: NavBar(),
+              body: Container(
+                width: double.infinity,
+                height: double.infinity,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage('assets/images/snakeBackground.png'),
+                    fit: BoxFit.cover,
+                  ),
                 ),
-              ],
-            ),
-          ),
-        ),
-      ),
+                child: RefreshIndicator(
+                  onRefresh: () async {
+                    debugPrint("A atualizar dados...");
+                    await Future.delayed(const Duration(seconds: 1));
+                    ref.refresh(currentLanguageProvider);
+                  },
+                  child: ListView(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 14, left: 20),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              padding: EdgeInsets.all(10),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Image.asset(
+                                    getLanguageIcon(languageName),
+                                    height: 20,
+                                  ),
+                                  SizedBox(width: 14),
+                                  Text(
+                                    languageName,
+                                    style: GoogleFonts.poppins(
+                                      color: Color.fromRGBO(28, 69, 56, 1),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 28),
+                      Center(
+                        child: Text(
+                          'Ready to learn?',
+                          style: GoogleFonts.poppins(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 24,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }
