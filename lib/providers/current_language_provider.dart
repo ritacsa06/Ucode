@@ -14,7 +14,7 @@ final currentLanguageProvider = FutureProvider<(String id, String name)>((
       .eq('id', testerId)
       .single();
 
-  final languageMap = data?['languages'] as Map<String, dynamic>?;
+  final languageMap = data['languages'] as Map<String, dynamic>?;
 
   if (languageMap == null) return ('-1', "Nenhuma língua");
 

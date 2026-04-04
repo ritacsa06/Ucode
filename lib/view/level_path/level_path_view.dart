@@ -88,7 +88,6 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                   onRefresh: () async {
                     debugPrint("A atualizar dados...");
                     await Future.delayed(const Duration(seconds: 1));
-                    ref.refresh(currentLanguageProvider);
                   },
                   child: ListView(
                     children: [

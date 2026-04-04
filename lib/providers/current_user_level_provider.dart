@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:ucode/providers/current_language_provider.dart';
@@ -28,5 +27,5 @@ final currentUserLevelProvider = FutureProvider<int>((ref) async {
     }
   }
 
-  return data!.last['levels']['order'] as int;
+  return data.last['levels']['order'] as int;
 });
