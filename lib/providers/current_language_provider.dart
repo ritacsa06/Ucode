@@ -8,7 +8,11 @@ final currentLanguageProvider = FutureProvider<String>((ref) async {
 
   final testerId = '232bb686-96bd-4b6f-bc12-ca6f3987be1b';
 
-  final data = await supabase.from('users').select('languages(name)').eq('id', testerId).single();
+  final data = await supabase
+      .from('users')
+      .select('languages(name)')
+      .eq('id', testerId)
+      .single();
 
   final languageMap = data['languages'] as Map<String, dynamic>?;
 

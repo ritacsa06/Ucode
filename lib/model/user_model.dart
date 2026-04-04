@@ -6,7 +6,6 @@ class UserModel {
   final int avatar;
   final String currentLanguageId;
 
-
   UserModel({
     required this.id,
     required this.username,
@@ -14,7 +13,6 @@ class UserModel {
     required this.currentLanguageId,
   });
 
-  
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
       id: map['id'] as String,
