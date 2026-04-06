@@ -276,6 +276,16 @@ The two nodes are connected via a single bidirectional HTTPS / Internet link. Al
 
 ---
 
+## Testing
+
+### 🤖 CI/CD and Quality Assurance
+We implemented a robust **GitHub Actions Workflow** that triggers on every push to `main` and all Pull Requests. This ensures:
+* **Automated Testing:** Execution of all Unit and Widget tests.
+* **Static Analysis:** Code quality assessment using `flutter analyze` to enforce best practices and linting rules.
+* **Build Validation:** Verification that the application compiles correctly for Android (Deployment Readiness).
+
+---
+
 ## 📱 Vertical Prototype
 
 To validate our architectural, design, and technological decisions, we implemented a "thin vertical slice" of the **uCode Learning Experience**. 
