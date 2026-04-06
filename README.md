@@ -138,35 +138,46 @@ At the end, it is good to add a rough indication of the value of the user story 
 
 <p align="center" justify="center">
   <img src="assets/images/DomainModel.png" 
-  alt="The diagram represents the structure of the Ucode language learning app. 
-       Users are children learning programming languages such as Python, C++, and HTML. 
-       The app organizes content into lessons, which include exercises. 
-       Users can track their progress and earn badges for achievements."/>
+  alt="The diagram represents the structure of the Ucode learning app. 
+       Users learn programming languages through levels, lessons, and exercises. 
+       Their progress is tracked per level and language, and badges can be earned as achievements."/>
 </p>
 
-**User** 
-Represents a child using the Ucode app. Contains essential information such as name and age.  
-A user can track progress in lessons and earn badges as they complete exercises and achievements.  
+**Language**  
+Represents a programming language available in the application, such as Python, C++, or HTML.  
+Each language contains multiple levels and is also associated with the user through `user_languages`, where the user's accumulated experience in that language is stored.
 
-**Progress** 
-Represents the amount of work the user has put into the app, which is translated by the amount of lessons completed succesfully.
-This progress is represented by the percentage of exercises completed. 
+**Level**  
+Represents a stage of progression inside a language. Each level has an order, an experience reward, and a number of lives.  
+A level contains multiple lessons and exercises, and it is also tracked per user through `user_levels`.
 
-**Lesson** 
-Each lesson covers a topic about a programming language, containing teorethical demonstrations and pratical exercises. 
-Each lesson contains various exercises. 
+**Lesson**  
+Represents a learning unit inside a level. Each lesson includes a title, educational content, and a difficulty value.  
+Lessons provide the theoretical and practical structure that helps the user progress through the language.
 
-**Exercise**
-Represents a practical task within a lesson that allows the user to apply learned concepts.
-Each exercise includes a problem statement and an expected solution, helping the user practice and validate their understanding.
+**Exercise**  
+Represents a practical task associated with a level. Each exercise has a problem statement, a solution, and a difficulty.  
+Exercises are used to reinforce the concepts introduced throughout the learning path.
 
-**Language**
-Represents a programming language available in the app, such as Python, C++, or HTML.
-Each language is composed of multiple lessons organized by topic and difficulty level.
+**User**  
+Represents a child using the Ucode application. A user has a username and an avatar, and progresses through languages and levels over time.  
+Users can also earn badges as they achieve milestones in the platform.
 
-**Badge**
-Represents an achievement earned by the user for completing specific milestones, such as finishing lessons or reaching certain progress levels.
-Badges serve as a motivational element, encouraging continued learning and engagement.
+**UserLanguage**  
+Represents the relationship between a user and a language. This entity stores the experience points (`xp`) accumulated by the user in a specific language.  
+It allows the application to track language-specific progress independently.
+
+**UserLevel**  
+Represents the progress of a user in a specific level. It stores information such as score, percentage of completion, and whether the level is completed.  
+This entity is responsible for tracking how far the user has progressed in each level.
+
+**Badge**  
+Represents an achievement available in the application. Badges are associated with the user through `user_badges` and work as rewards for important milestones.  
+They reinforce motivation and encourage continuous learning.
+
+**UserBadge**  
+Represents the association between a user and a badge. It records when a badge was earned through the `earned_at` attribute.  
+This entity allows the system to keep a history of the user's achievements.
 
 <!-- 
 To better understand the context of the software system, it is useful to have a simple UML class diagram with all and only the key concepts (names, attributes) and relationships involved of the problem domain addressed by your app. 
