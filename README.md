@@ -274,7 +274,9 @@ It contains three components:
 
 The two nodes are connected via a single bidirectional HTTPS / Internet link. All communication between the Flutter client and the Supabase backend is conducted over this encrypted channel.
 
-### 📱 Vertical Prototype
+---
+
+## 📱 Vertical Prototype
 
 To validate our architectural, design, and technological decisions, we implemented a "thin vertical slice" of the **uCode Learning Experience**. 
 
