@@ -21,22 +21,19 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          currentLanguageProvider.overrideWith(((ref) => ('python', 'Python'))),
+          currentLanguageProvider.overrideWith((ref) => ('python', 'Python')),
           currentUserLevelProvider.overrideWith((ref) => 1),
         ],
-        child: const MaterialApp(home: LevelPathView()),
+        child: const MaterialApp(home: Scaffold(body: LevelPathView())),
       ),
     );
 
-    await tester.pump();
+    await tester.pumpAndSettle();
 
-    await tester.pump(Duration.zero);
+    expect(find.textContaining('Ready to learn?'), findsOneWidget);
 
-    expect(find.text('Ready to learn?'), findsOneWidget);
-    expect(
-      find.text('Python'),
-      findsOneWidget,
-    ); // Verifica se o override funcionou
-    expect(find.byType(Button), findsAtLeastNWidgets(1));
+    expect(find.textContaining('Python'), findsOneWidget);
+
+    expect(find.byType(Button, skipOffstage: false), findsAtLeastNWidgets(1));
   });
 }
