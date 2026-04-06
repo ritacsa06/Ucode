@@ -202,8 +202,29 @@ Example of _UML package diagram_ showing a _logical view_ of the Eletronic Ticke
 ![LogicalView](https://user-images.githubusercontent.com/9655877/160585416-b1278ad7-18d7-463c-b8c6-afa4f7ac7639.png)
 -->   
 
-<img width="671" height="545" alt="packagesuml" src="https://github.com/user-attachments/assets/33486d05-0e55-43ae-a6f3-5bc75eb46cb2" />
+<img width="671" height="545" alt="packagesuml" src="https://github.com/user-attachments/assets/33486d05-0e55-43ae-a6f3-5bc75eb46cb2" />  
 
+
+**User Interface** 
+The top-level package responsible for the entire presentation layer of the application. It includes all screens (views), navigation between them, and reusable UI components. It is also the only point of direct contact with the final client and depends on every other package to get data and trigger actions. Contains no business logic, since it assigns everything to underlying packages. 
+
+**Authentication** 
+Manages the user's identity within the app. It is responsible for new user registration, the login process and session management. It provides the User package with the authenticated identity, serving as an entry point before any interaction with the user data. 
+
+**User** 
+Represents the central user data model. It contains three core entities: Users (profile data), UserLanguages (the languages the user is learning/has learned), and UserLevels (the user's current level in every language). It is the most referenced package across the system, serving as the basis for performance calculations and gamification logic.
+
+**Performance Calculations** 
+Responsible for all computation of user performance metrics. It produces three types of output: a progress overview (how far the user has advanced), detailed statistics (level scores, completed exercises, etc.), and rankings (the user's position relative to others). It consumes data from the User package and accesses the persistence layer through Data Access.
+
+**Learning** 
+The main educational content package of the application. It manages Level (difficulty levels), Exercises (individual exercises), Lessons (theoretical content), and Languages (the languages available on the platform). It is conusmed by the UI thorugh the User package to deliver content to the user, and feeds the Gamification package with progress events that trigger rewards.
+
+**Gamification** 
+Implements the motivation and reward system of the application. It manages Badges (unlockable achievements), Experience Points (points accumulated through activity), and Lives (a mechanism that limit consecutive errors). It receives events from Learning and User to update the user's state, persisting everything through Data Access.
+
+**Data Access** 
+The data persistence infrastructure layer. It is the only package that communicates directly with the database. It abstracts all other packages from storage details such as queries, ORM mappings, and transactions. Every package that needs to read or write data does so exclusively through this package, allowing the separation of concerns and making it possible to swap the underlying database technology without impacting the rest of the architecture.
 
 
 ### Physical architecture
