@@ -12,7 +12,7 @@ class _NavBarState extends State<NavBar> {
 
   Widget _buildNavItem(int index, String assetPath) {
     bool isSelected = currentPageIndex == index;
-    
+
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -21,8 +21,8 @@ class _NavBarState extends State<NavBar> {
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        color: Colors.transparent, 
-        child: Center( 
+        color: Colors.transparent,
+        child: Center(
           child: ImageIcon(
             AssetImage(assetPath),
             size: 26,
@@ -42,7 +42,7 @@ class _NavBarState extends State<NavBar> {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(40),
           child: Container(
-            height: 60, 
+            height: 60,
             color: const Color(0xFF1A2A4A),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -55,12 +55,18 @@ class _NavBarState extends State<NavBar> {
           ),
         ),
       ),
-      body: IndexedStack( 
+      body: IndexedStack(
         index: currentPageIndex,
         children: const [
-          Center(child: Text('Learn', style: TextStyle(color: Colors.white))),
-          Center(child: Text('Leaderboard', style: TextStyle(color: Colors.white))),
-          Center(child: Text('Profile', style: TextStyle(color: Colors.white))),
+          Center(
+            child: Text('Learn', style: TextStyle(color: Colors.white)),
+          ),
+          Center(
+            child: Text('Leaderboard', style: TextStyle(color: Colors.white)),
+          ),
+          Center(
+            child: Text('Profile', style: TextStyle(color: Colors.white)),
+          ),
         ],
       ),
     );
