@@ -284,6 +284,21 @@ To validate our architectural, design, and technological decisions, we implement
 * **Technologies Integrated:** * **Flutter (UI):** Custom widgets for the level progression map.
     * **Riverpod (State Management):** Reactive providers for level states (`Locked`, `Unlocked`, `Completed`) and selected languages.
     * **Architecture:** Clean separation between UI components and business logic, verified by automated tests.
+
+### 🐛 Bug Tracking, Fixes & Improvements
+
+As part of our commitment to code quality, we documented the main issues identified during the development of this Vertical Prototype and the respective improvements implemented.
+
+| Type | Description | Resolution / Status |
+| :--- | :--- | :--- |
+| **Bug** | **NavBar visibility on Loading Screen:** The navigation bar appears overlaying the initial loading animation. | **Status:** Identified. To be resolved in Sprint 1 by implementing a conditional visibility logic based on the app's initialization state. |
+| **Bug** | **Icon Overflow:** NavBar icons were causing overflow errors on smaller device screens (e.g., Nexus 5). | **Fixed:** Replaced fixed dimensions with `Flexible` widgets and standardized `ImageIcon` sizing. |
+| **Defect** | **Navigation State Loss:** Switching between tabs (Home/Profile) was resetting the scroll position of the Level Path. | **Fixed:** Implemented `IndexedStack` in `MainScreen` to persist the state of all tabs in memory. |
+| **Fix** | **Test Environment Mismatch:** Widget tests were failing in GitHub Actions due to default headless resolution. | **Fixed:** Added explicit `tester.view.physicalSize` configuration to the test setup to simulate real devices. |
+| **Improvement** | **State Management Refactoring:** Hardcoded language and level data were making the UI rigid. | **Improved:** Migrated to a reactive architecture using **Riverpod Providers** for dynamic data flow. |
+| **Improvement** | **Modern Color API:** The project was using deprecated opacity methods for icon states. | **Improved:** Updated to the latest Flutter 3.27+ `withValues` API for better performance and consistency. |
+
+
 * **Snapshot & Demo:**
 
       
