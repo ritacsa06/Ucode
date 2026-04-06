@@ -274,39 +274,44 @@ It contains three components:
 
 The two nodes are connected via a single bidirectional HTTPS / Internet link. All communication between the Flutter client and the Supabase backend is conducted over this encrypted channel.
 
+### 📱 Vertical Prototype
 
-### Vertical prototype
-<!--
-To help on validating all the architectural, design and technological decisions made, we usually implement a vertical prototype, a thin vertical slice of the system integrating as much technologies we can.
+To validate our architectural, design, and technological decisions, we implemented a "thin vertical slice" of the **uCode Learning Experience**. 
 
-In this subsection please describe which feature, or part of it, you have implemented, and how, together with a snapshot of the user interface, if applicable.
+* **Feature Implemented:** The **Dynamic Level Path (The "Snake")**. This is the core engine of our app, where users visualize their progress through different programming languages.
+* **Technologies Integrated:** * **Flutter (UI):** Custom widgets for the level progression map.
+    * **Riverpod (State Management):** Reactive providers for level states (`Locked`, `Unlocked`, `Completed`) and selected languages.
+    * **Architecture:** Clean separation between UI components and business logic, verified by automated tests.
+* **Snapshot & Demo:**
+    ![Vertical Prototype Snapshot]()
+    *🎥 [Click here to watch the Vertical Prototype Demo Video](SUBSTITUI_PELO_LINK_DO_VIDEO_OU_GIF)*
 
-At this phase, instead of a complete user story, you can simply implement a small part of a feature that demonstrates thay you can use the technology, for example, show a screen with the app credits (name and authors).
--->
+---
 
-## Project management
-<!--
-Software project management is the art and science of planning and leading software projects, in which software projects are planned, implemented, monitored and controlled.
-
-In the context of ESOF, we recommend each team to adopt a set of project management practices and tools capable of registering tasks, assigning tasks to team members, adding estimations to tasks, monitor tasks progress, and therefore being able to track their projects.
-
-Common practices of managing agile software development with Scrum are: backlog management, release management, estimation, Sprint planning, Sprint development, acceptance tests, and Sprint retrospectives.
-
-You can find below information and references related with the project management: 
-
-* Backlog management: Product backlog and Sprint backlog in a [Github Projects board](https://github.com/orgs/FEUP-LEIC-ES-2023-24/projects/64);
-* Release management: [v0](#), v1, v2, v3, ...;
-* Sprint planning and retrospectives: 
-  * plans: screenshots of Github Projects board at begin and end of each Sprint;
-  * retrospectives: meeting notes in a document in the repository, addressing the following questions:
-    * Did well: things we did well and should continue;
-    * Do differently: things we should do differently and how;
-    * Puzzles: things we don’t know yet if they are right or wrong… 
-    * list of a few improvements to implement next Sprint;
-
--->
+## 🚀 Project Management
 
 ### Sprint 0
+
+#### 📋 Sprint Planning & Backlog
+We created our [GitHub Projects Global Board](<img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 20 56 35" src="https://github.com/user-attachments/assets/5b5b737d-162c-491b-a372-f7e95adddfc6" />
+) to track of all tasks.
+
+We also created views for each sprint.
+[sprint 0 views](<img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 20 56 43" src="https://github.com/user-attachments/assets/cf17f829-a063-4256-8643-0cb4f896612f" />
+)
+
+#### 🔄 Sprint 0 Retrospective
+* **Did well:** * Successful integration of **GitHub Actions** for CI/CD (Format + Linter + Tests).
+    * High-fidelity UI implementation of the Level Path according to Figma mockups.
+    * Clean architecture using Riverpod for scalable state management.
+* **Do differently:** * We spent significant time debugging widget tests for specific screen sizes; in the next sprint, we will standardize the test resolution earlier. 
+* **Puzzles:** * We are still evaluating if we should use cache for keeping the current Level of the user.
+* **Improvements for Next Sprint:** * Implement the transition logic to open a specific level.
+    * Start building the code execution simulator/engine.
+
+#### 📦 Release Management
+* **[v1.0.0-vertical-prototype]():** Includes the functional APK and the core navigation structure.
+
 
 ### Sprint 1
 
