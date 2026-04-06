@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+<<<<<<< HEAD
 import 'package:ucode/view/level_path/level_path_view.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+=======
+import 'package:ucode/widgets/nav_bar.dart';
+>>>>>>> ce55dbb677e8fcd710e07aeb86384ea1f8955ef8
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,7 +46,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: LevelPathView(),
+      home: NavBar(),
     );
   }
 }

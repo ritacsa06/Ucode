@@ -138,35 +138,46 @@ At the end, it is good to add a rough indication of the value of the user story 
 
 <p align="center" justify="center">
   <img src="assets/images/DomainModel.png" 
-  alt="The diagram represents the structure of the Ucode language learning app. 
-       Users are children learning programming languages such as Python, C++, and HTML. 
-       The app organizes content into lessons, which include exercises. 
-       Users can track their progress and earn badges for achievements."/>
+  alt="The diagram represents the structure of the Ucode learning app. 
+       Users learn programming languages through levels, lessons, and exercises. 
+       Their progress is tracked per level and language, and badges can be earned as achievements."/>
 </p>
 
-**User** 
-Represents a child using the Ucode app. Contains essential information such as name and age.  
-A user can track progress in lessons and earn badges as they complete exercises and achievements.  
+**Language**  
+Represents a programming language available in the application, such as Python, C++, or HTML.  
+Each language contains multiple levels and is also associated with the user through `user_languages`, where the user's accumulated experience in that language is stored.
 
-**Progress** 
-Represents the amount of work the user has put into the app, which is translated by the amount of lessons completed succesfully.
-This progress is represented by the percentage of exercises completed. 
+**Level**  
+Represents a stage of progression inside a language. Each level has an order, an experience reward, and a number of lives.  
+A level contains multiple lessons and exercises, and it is also tracked per user through `user_levels`.
 
-**Lesson** 
-Each lesson covers a topic about a programming language, containing teorethical demonstrations and pratical exercises. 
-Each lesson contains various exercises. 
+**Lesson**  
+Represents a learning unit inside a level. Each lesson includes a title, educational content, and a difficulty value.  
+Lessons provide the theoretical and practical structure that helps the user progress through the language.
 
-**Exercise**
-Represents a practical task within a lesson that allows the user to apply learned concepts.
-Each exercise includes a problem statement and an expected solution, helping the user practice and validate their understanding.
+**Exercise**  
+Represents a practical task associated with a level. Each exercise has a problem statement, a solution, and a difficulty.  
+Exercises are used to reinforce the concepts introduced throughout the learning path.
 
-**Language**
-Represents a programming language available in the app, such as Python, C++, or HTML.
-Each language is composed of multiple lessons organized by topic and difficulty level.
+**User**  
+Represents a child using the Ucode application. A user has a username and an avatar, and progresses through languages and levels over time.  
+Users can also earn badges as they achieve milestones in the platform.
 
-**Badge**
-Represents an achievement earned by the user for completing specific milestones, such as finishing lessons or reaching certain progress levels.
-Badges serve as a motivational element, encouraging continued learning and engagement.
+**UserLanguage**  
+Represents the relationship between a user and a language. This entity stores the experience points (`xp`) accumulated by the user in a specific language.  
+It allows the application to track language-specific progress independently.
+
+**UserLevel**  
+Represents the progress of a user in a specific level. It stores information such as score, percentage of completion, and whether the level is completed.  
+This entity is responsible for tracking how far the user has progressed in each level.
+
+**Badge**  
+Represents an achievement available in the application. Badges are associated with the user through `user_badges` and work as rewards for important milestones.  
+They reinforce motivation and encourage continuous learning.
+
+**UserBadge**  
+Represents the association between a user and a badge. It records when a badge was earned through the `earned_at` attribute.  
+This entity allows the system to keep a history of the user's achievements.
 
 <!-- 
 To better understand the context of the software system, it is useful to have a simple UML class diagram with all and only the key concepts (names, attributes) and relationships involved of the problem domain addressed by your app. 
@@ -200,7 +211,31 @@ It can be beneficial to present the system in a horizontal decomposition, defini
 Example of _UML package diagram_ showing a _logical view_ of the Eletronic Ticketing System (to be accompanied by a short description of each package):
 
 ![LogicalView](https://user-images.githubusercontent.com/9655877/160585416-b1278ad7-18d7-463c-b8c6-afa4f7ac7639.png)
--->
+-->   
+
+<img width="671" height="545" alt="packagesuml" src="https://github.com/user-attachments/assets/33486d05-0e55-43ae-a6f3-5bc75eb46cb2" />  
+
+
+**User Interface** 
+The top-level package responsible for the entire presentation layer of the application. It includes all screens (views), navigation between them, and reusable UI components. It is also the only point of direct contact with the final client and depends on every other package to get data and trigger actions. Contains no business logic, since it assigns everything to underlying packages. 
+
+**Authentication** 
+Manages the user's identity within the app. It is responsible for new user registration, the login process and session management. It provides the User package with the authenticated identity, serving as an entry point before any interaction with the user data. 
+
+**User** 
+Represents the central user data model. It contains three core entities: Users (profile data), UserLanguages (the languages the user is learning/has learned), and UserLevels (the user's current level in every language). It is the most referenced package across the system, serving as the basis for performance calculations and gamification logic.
+
+**Performance Calculations** 
+Responsible for all computation of user performance metrics. It produces three types of output: a progress overview (how far the user has advanced), detailed statistics (level scores, completed exercises, etc.), and rankings (the user's position relative to others). It consumes data from the User package and accesses the persistence layer through Data Access.
+
+**Learning** 
+The main educational content package of the application. It manages Level (difficulty levels), Exercises (individual exercises), Lessons (theoretical content), and Languages (the languages available on the platform). It is conusmed by the UI thorugh the User package to deliver content to the user, and feeds the Gamification package with progress events that trigger rewards.
+
+**Gamification** 
+Implements the motivation and reward system of the application. It manages Badges (unlockable achievements), Experience Points (points accumulated through activity), and Lives (a mechanism that limit consecutive errors). It receives events from Learning and User to update the user's state, persisting everything through Data Access.
+
+**Data Access** 
+The data persistence infrastructure layer. It is the only package that communicates directly with the database. It abstracts all other packages from storage details such as queries, ORM mappings, and transactions. Every package that needs to read or write data does so exclusively through this package, allowing the separation of concerns and making it possible to swap the underlying database technology without impacting the rest of the architecture.
 
 
 ### Physical architecture
@@ -212,7 +247,32 @@ It should describe also the technologies considered and justify the selections m
 Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic Ticketing System (please notice that, instead of software components, one should represent their physical/executable manifestations for deployment, called artifacts in UML; the diagram should be accompanied by a short description of each node and artifact):
 
 ![DeploymentView](https://user-images.githubusercontent.com/9655877/160592491-20e85af9-0758-4e1e-a704-0db1be3ee65d.png)
--->
+-->  
+<img width="771" height="321" alt="deploymentuml" src="https://github.com/user-attachments/assets/f13f36f6-bdd2-43c3-ad17-afc7b13be399" /> 
+
+**«device» Mobile / Tablet (Android / iOS)** 
+The client-side node represents the physical device on which the application runs, either a smartphone or tablet. This dual-platform support is made possible by the choice of Flutter as the development framework, which eliminates the need to maintain separate codebases for each operating system.
+
+Within this device, the deployable unit is the **«artifact» Ucode App**, which packages five components: 
+ * **UI Layer** - renders all screens and navigation, built using Flutter's widget tree;
+ * **Lesson Engine** - controls the structure and order of the lessons, determining which content is presented to the user and in what order;
+ * **Exercise Engine** - handles the execution of individual exercises, including input validation and answer evaluation;
+ * **Progress Tracker** - maintains and updates the user's learning state locally, tracking the completed lessons, badges and experience pooints before synchronising with the backend;
+ * **Cache Manager** - manages local data caching, reducing unnecessary network requests.
+
+
+
+  **«server» Supabase (Cloud)** 
+The server-side node is a managed cloud instance of Supabase. The choice of Supabase as the backend is justified by its ability to provide the three services the app requires - authentication, relational data storage and file storage - without having to build and maintain a custom backend. 
+
+It contains three components: 
+ * **Supabase Auth** - manages user authentication, registration, login and session token insurance and validation;
+ * **Supabase Database** - database that contains all core application data: users, languages, lessons, exercises, progress records, gamification state and rankings;
+ * **Supabase Storage** - an object storage service for binary assets such as audio files, images or any media content used within lessons and exercises.
+
+
+
+The two nodes are connected via a single bidirectional HTTPS / Internet link. All communication between the Flutter client and the Supabase backend is conducted over this encrypted channel.
 
 
 ### Vertical prototype
