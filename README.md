@@ -310,7 +310,7 @@ We also created views for each sprint.
     * Start building the code execution simulator/engine.
 
 #### 📦 Release Management
-* **[v1.0.0-vertical-prototype]():** Includes the functional APK and the core navigation structure.
+* **[v1.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v1.0.0):** Includes the functional APK and the core navigation structure.
 
 
 ### Sprint 1
