@@ -239,7 +239,7 @@ Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic
 -->  
 <img width="771" height="321" alt="deploymentuml" src="https://github.com/user-attachments/assets/f13f36f6-bdd2-43c3-ad17-afc7b13be399" /> 
 
-**«device» Mobile / Tablet (Android / iOS)** 
+- **«device» Mobile / Tablet (Android / iOS)** 
 The client-side node represents the physical device on which the application runs, either a smartphone or tablet. This dual-platform support is made possible by the choice of Flutter as the development framework, which eliminates the need to maintain separate codebases for each operating system.
 
 Within this device, the deployable unit is the **«artifact» Ucode App**, which packages five components: 
@@ -254,7 +254,7 @@ Within this device, the deployable unit is the **«artifact» Ucode App**, which
   
 
 
-**«server» Supabase (Cloud)** 
+- **«server» Supabase (Cloud)** 
 The server-side node is a managed cloud instance of Supabase. The choice of Supabase as the backend is justified by its ability to provide the three services the app requires - authentication, relational data storage and file storage - without having to build and maintain a custom backend. 
 
 It contains three components: 
