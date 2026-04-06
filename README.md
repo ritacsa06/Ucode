@@ -320,7 +320,7 @@ We created our to track of all tasks.
 
 We also created views for each sprint.
 <div align="center">
-    <img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 20 56 43" src="https://github.com/user-attachments/assets/cf17f829-a063-4256-8643-0cb4f896612f" />
+    <img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 21 30 16" src="https://github.com/user-attachments/assets/69c7841a-7370-4f8a-a16f-b1bf53f535ca" />
     <p>
         <i>Sprint 0 backlog</i>
     </p>
