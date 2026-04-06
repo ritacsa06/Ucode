@@ -7,6 +7,18 @@ import 'package:ucode/providers/current_user_level_provider.dart';
 
 void main() {
   group('NavBar Acceptance Tests', () {
+    setUp(() {
+      final binding = TestWidgetsFlutterBinding.ensureInitialized();
+      binding.window.physicalSizeTestValue = const Size(1080, 1920);
+      binding.window.devicePixelRatioTestValue = 1.0;
+    });
+
+    // Limpa depois do teste
+    tearDown(() {
+      final binding = TestWidgetsFlutterBinding.ensureInitialized();
+      binding.window.clearPhysicalSizeTestValue();
+      binding.window.clearDevicePixelRatioTestValue();
+    });
     testWidgets('Must show correct page when clicking icons of NavBar', (
       WidgetTester tester,
     ) async {
