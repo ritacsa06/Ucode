@@ -7,22 +7,17 @@ import 'package:ucode/view/level_path/level_path_view.dart';
 import 'package:ucode/view/level_path/widgets/button.dart';
 
 void main() {
-  setUp(() {
-    final binding = TestWidgetsFlutterBinding.ensureInitialized();
-    binding.window.physicalSizeTestValue = const Size(1080, 1920);
-    binding.window.devicePixelRatioTestValue = 1.0;
-  });
-
-  // Limpa depois do teste
-  tearDown(() {
-    final binding = TestWidgetsFlutterBinding.ensureInitialized();
-    binding.window.clearPhysicalSizeTestValue();
-    binding.window.clearDevicePixelRatioTestValue();
-  });
-
   testWidgets('LevelPathView must render list of levels and appBar', (
     WidgetTester tester,
   ) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 1.0;
+
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
