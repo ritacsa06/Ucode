@@ -200,7 +200,10 @@ It can be beneficial to present the system in a horizontal decomposition, defini
 Example of _UML package diagram_ showing a _logical view_ of the Eletronic Ticketing System (to be accompanied by a short description of each package):
 
 ![LogicalView](https://user-images.githubusercontent.com/9655877/160585416-b1278ad7-18d7-463c-b8c6-afa4f7ac7639.png)
--->
+-->   
+
+<img width="671" height="545" alt="packagesuml" src="https://github.com/user-attachments/assets/33486d05-0e55-43ae-a6f3-5bc75eb46cb2" />
+
 
 
 ### Physical architecture
