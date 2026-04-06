@@ -285,8 +285,22 @@ To validate our architectural, design, and technological decisions, we implement
     * **Riverpod (State Management):** Reactive providers for level states (`Locked`, `Unlocked`, `Completed`) and selected languages.
     * **Architecture:** Clean separation between UI components and business logic, verified by automated tests.
 * **Snapshot & Demo:**
-    ![Vertical Prototype Snapshot]()
-    *🎥 [Click here to watch the Vertical Prototype Demo Video](SUBSTITUI_PELO_LINK_DO_VIDEO_OU_GIF)*
+
+      
+  <div align="center">
+      <img width="200" height="2532" alt="IMG_0698" src="https://github.com/user-attachments/assets/6c2725f4-a283-4b18-bcbc-05a1af0d736d" />
+    <p>
+        <i>Vertical Prototype Snapschot</i>
+    </p>
+    </div>
+
+            
+  **Demo Presentation**
+  
+  https://github.com/user-attachments/assets/f105bef4-909c-4c0d-a14b-abd0e09a5306
+
+
+       
 
 ---
 
@@ -295,20 +309,30 @@ To validate our architectural, design, and technological decisions, we implement
 ### Sprint 0
 
 #### 📋 Sprint Planning & Backlog
-We created our [GitHub Projects Global Board](<img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 20 56 35" src="https://github.com/user-attachments/assets/5b5b737d-162c-491b-a372-f7e95adddfc6" />
-) to track of all tasks.
+We created our to track of all tasks.
+
+<div align="center">
+    <img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 20 56 35" src="https://github.com/user-attachments/assets/5b5b737d-162c-491b-a372-f7e95adddfc6" />
+    <p>
+        <i>Global backlog</i>
+    </p>
+</div>
 
 We also created views for each sprint.
-[sprint 0 views](<img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 20 56 43" src="https://github.com/user-attachments/assets/cf17f829-a063-4256-8643-0cb4f896612f" />
-)
+<div align="center">
+    <img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 20 56 43" src="https://github.com/user-attachments/assets/cf17f829-a063-4256-8643-0cb4f896612f" />
+    <p>
+        <i>Sprint 0 backlog</i>
+    </p>
+</div>
 
 #### 🔄 Sprint 0 Retrospective
-* **Did well:** * Successful integration of **GitHub Actions** for CI/CD (Format + Linter + Tests).
+* **Did well:** Successful integration of **GitHub Actions** for CI/CD (Format + Linter + Tests).
     * High-fidelity UI implementation of the Level Path according to Figma mockups.
     * Clean architecture using Riverpod for scalable state management.
 * **Do differently:** * We spent significant time debugging widget tests for specific screen sizes; in the next sprint, we will standardize the test resolution earlier. 
-* **Puzzles:** * We are still evaluating if we should use cache for keeping the current Level of the user.
-* **Improvements for Next Sprint:** * Implement the transition logic to open a specific level.
+* **Puzzles:**  We are still evaluating if we should use cache for keeping the current Level of the user.
+* **Improvements for Next Sprint:**  Implement the transition logic to open a specific level.
     * Start building the code execution simulator/engine.
 
 #### 📦 Release Management
