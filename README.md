@@ -247,7 +247,11 @@ Within this device, the deployable unit is the **«artifact» Ucode App**, which
  * **Lesson Engine** - controls the structure and order of the lessons, determining which content is presented to the user and in what order;
  * **Exercise Engine** - handles the execution of individual exercises, including input validation and answer evaluation;
  * **Progress Tracker** - maintains and updates the user's learning state locally, tracking the completed lessons, badges and experience pooints before synchronising with the backend;
- * **Cache Manager** - manages local data caching, reducing unnecessary network requests.  
+ * **Cache Manager** - manages local data caching, reducing unnecessary network requests.
+
+
+
+  
 
 
 **«server» Supabase (Cloud)** 
