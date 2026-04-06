@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/providers/current_language_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/providers/current_user_level_provider.dart';
+import 'package:ucode/view/level_path/widgets/button.dart';
+import 'package:ucode/widgets/app_bar.dart';
 
 class LevelPathView extends ConsumerStatefulWidget {
   const LevelPathView({super.key});
@@ -38,7 +40,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
   @override
   Widget build(BuildContext context) {
     final currentLanguage = ref.watch(currentLanguageProvider);
-    final currentLevel = ref.watch(currentUserLevelProvider);
+    final levels = ref.watch(currentUserLevelProvider);
 
     return currentLanguage.when(
       loading: () => Image.asset('assets/images/loadingPage.png'),
@@ -46,35 +48,14 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
       data: (language) {
         final languageName = language.$2;
 
-        return currentLevel.when(
+        return levels.when(
           loading: () => Image.asset('assets/images/loadingPage.png'),
           error: (err, stack) =>
               Scaffold(body: Center(child: Text('ERRO: $err'))),
-          data: (level) {
+          data: (currentLevel) {
             return Scaffold(
               extendBody: true,
-              appBar: AppBar(
-                backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
-                elevation: 2,
-                centerTitle: false,
-                titleSpacing: 20,
-                title: Image.asset(
-                  'assets/icon/WritingLogo.png',
-                  height: 30,
-                  fit: BoxFit.contain,
-                ),
-                actions: [
-                  Padding(
-                    padding: EdgeInsets.only(right: 30),
-                    child: CircleAvatar(
-                      radius: 17,
-                      backgroundColor: Colors.orangeAccent,
-                      backgroundImage: AssetImage('assets/images/avatar.png'),
-                    ),
-                  ),
-                ],
-              ),
-              //bottomNavigationBar: NavBar(),
+              appBar: CustomAppBar(),
               body: Container(
                 width: double.infinity,
                 height: double.infinity,
@@ -139,6 +120,21 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                           ),
                         ),
                       ),
+                      SizedBox(height: 28),
+                      ...List.generate(10, (index) {
+                        int level = index + 1;
+
+                        Alignment align = Alignment.center;
+                        if (level % 4 == 2) align = const Alignment(-0.5, 0);
+                        if (level % 4 == 0) align = const Alignment(0.5, 0);
+
+                        return Padding(padding: const EdgeInsets.symmetric(vertical: 20),
+                        child: Align(
+                          alignment: align,
+                          child: Button(level: level, isCompleted: level < currentLevel, isCurrentLevel: level == currentLevel),
+                        ),
+                        );
+                      })
                     ],
                   ),
                 ),

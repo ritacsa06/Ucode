@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ucode/widgets/nav_bar.dart';
+import 'package:ucode/app/main_screen.dart';
 
 void main() {
   group('NavBar Acceptance Tests', () {
     testWidgets('Must show correct page when clicking icons of NavBar', (
       WidgetTester tester,
     ) async {
-      await tester.pumpWidget(const MaterialApp(home: NavBar()));
+      await tester.pumpWidget(const MaterialApp(home: MainScreen()));
 
       expect(
         find.text('Learn'),
@@ -42,7 +42,7 @@ void main() {
     testWidgets('Check if color of the icon changes when selected', (
       WidgetTester tester,
     ) async {
-      await tester.pumpWidget(const MaterialApp(home: NavBar()));
+      await tester.pumpWidget(const MaterialApp(home: MainScreen()));
 
       final learnIcon = tester.widget<ImageIcon>(find.byType(ImageIcon).at(0));
       expect(learnIcon.color, Colors.white);
