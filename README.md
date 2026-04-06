@@ -237,8 +237,30 @@ Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic
 
 ![DeploymentView](https://user-images.githubusercontent.com/9655877/160592491-20e85af9-0758-4e1e-a704-0db1be3ee65d.png)
 -->  
-<img width="771" height="321" alt="deploymentuml" src="https://github.com/user-attachments/assets/f13f36f6-bdd2-43c3-ad17-afc7b13be399" />
+<img width="771" height="321" alt="deploymentuml" src="https://github.com/user-attachments/assets/f13f36f6-bdd2-43c3-ad17-afc7b13be399" /> 
 
+**«device» Mobile / Tablet (Android / iOS)** 
+The client-side node represents the physical device on which the application runs, either a smartphone or tablet. This dual-platform support is made possible by the choice of Flutter as the development framework, which eliminates the need to maintain separate codebases for each operating system.
+
+Within this device, the deployable unit is the **«artifact» Ucode App**, which packages five components: 
+ * **UI Layer** - renders all screens and navigation, built using Flutter's widget tree;
+ * **Lesson Engine** - controls the structure and order of the lessons, determining which content is presented to the user and in what order;
+ * **Exercise Engine** - handles the execution of individual exercises, including input validation and answer evaluation;
+ * **Progress Tracker** - maintains and updates the user's learning state locally, tracking the completed lessons, badges and experience pooints before synchronising with the backend;
+ * **Cache Manager** - manages local data caching, reducing unnecessary network requests.  
+
+
+**«server» Supabase (Cloud)** 
+The server-side node is a managed cloud instance of Supabase. The choice of Supabase as the backend is justified by its ability to provide the three services the app requires - authentication, relational data storage and file storage - without having to build and maintain a custom backend. 
+
+It contains three components: 
+ * **Supabase Auth** - manages user authentication, registration, login and session token insurance and validation;
+ * **Supabase Database** - database that contains all core application data: users, languages, lessons, exercises, progress records, gamification state and rankings;
+ * **Supabase Storage** - an object storage service for binary assets such as audio files, images or any media content used within lessons and exercises.
+
+
+
+The two nodes are connected via a single bidirectional HTTPS / Internet link. All communication between the Flutter client and the Supabase backend is conducted over this encrypted channel.
 
 
 ### Vertical prototype
