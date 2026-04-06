@@ -326,6 +326,8 @@ We also created views for each sprint.
     </p>
 </div>
 
+The final backlog reflects the result we obtained on our forms, where we focused on the potencial users of our app [See results of the forms](https://docs.google.com/spreadsheets/d/1DNWB9G9IQKqKmMNApiF2PQnkUz7eOrp6LIGEWV38gbk/edit?usp=sharing)
+
 #### 🔄 Sprint 0 Retrospective
 * **Did well:** Successful integration of **GitHub Actions** for CI/CD (Format + Linter + Tests).
     * High-fidelity UI implementation of the Level Path according to Figma mockups.
