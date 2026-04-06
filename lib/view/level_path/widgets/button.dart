@@ -13,26 +13,41 @@ class Button extends StatelessWidget {
   final bool isCompleted;
   final bool isCurrentLevel;
 
-  MaterialColor getColor() {
+  Color getTextColor() {
     if (isCurrentLevel) {
       return Colors.green;
     } else if (!isCompleted) {
-      return Colors.grey;
+      return Colors.grey[800]!; // Agora podes usar qualquer tom!
     }
     return Colors.amber;
+  }
+
+  MaterialColor getButtonColor() {
+    if (isCurrentLevel) {
+      return Colors.amber;
+    } else if (isCompleted) {
+      return Colors.amber;
+    }
+    return Colors.grey;
   }
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: () {},
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.transparent,
+        shadowColor: Colors.transparent,
+        padding: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ).copyWith(elevation: ButtonStyleButton.allOrNull(0.0)),
       child: Container(
         width: 80,
         height: 80,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: Colors.transparent,
-          border: Border.all(color: isCompleted ? Colors.yellow : Colors.grey),
+          border: Border.all(color: getButtonColor()),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Container(
@@ -40,7 +55,7 @@ class Button extends StatelessWidget {
           height: 70,
 
           decoration: BoxDecoration(
-            color: isCompleted ? Colors.yellow : Colors.grey,
+            color: getButtonColor(),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Center(
@@ -48,7 +63,7 @@ class Button extends StatelessWidget {
               level.toString(),
               style: GoogleFonts.poppins(
                 fontSize: 35,
-                color: getColor(),
+                color: getTextColor(),
                 fontWeight: FontWeight.bold,
               ),
             ),

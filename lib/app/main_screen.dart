@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:ucode/view/level_path/level_path_view.dart';
 
-class NavBar extends StatefulWidget {
-  const NavBar({super.key});
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
 
   @override
-  State<NavBar> createState() => _NavBarState();
+  State<MainScreen> createState() => _MainScreenState();
 }
 
-class _NavBarState extends State<NavBar> {
+class _MainScreenState extends State<MainScreen> {
   int currentPageIndex = 0;
 
   Widget _buildNavItem(int index, String assetPath) {
@@ -36,6 +37,7 @@ class _NavBarState extends State<NavBar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       backgroundColor: const Color(0xFF0D1117),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.only(left: 20, right: 20, bottom: 24),
@@ -58,9 +60,7 @@ class _NavBarState extends State<NavBar> {
       body: IndexedStack(
         index: currentPageIndex,
         children: const [
-          Center(
-            child: Text('Learn', style: TextStyle(color: Colors.white)),
-          ),
+          Center(child: LevelPathView()),
           Center(
             child: Text('Leaderboard', style: TextStyle(color: Colors.white)),
           ),
