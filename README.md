@@ -312,7 +312,7 @@ To validate our architectural, design, and technological decisions, we implement
 We created our to track of all tasks.
 
 <div align="center">
-    <img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 20 56 35" src="https://github.com/user-attachments/assets/5b5b737d-162c-491b-a372-f7e95adddfc6" />
+    <img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 21 28 30" src="https://github.com/user-attachments/assets/74a89170-ed18-41f2-9744-fd894a655381" />
     <p>
         <i>Global backlog</i>
     </p>
