@@ -11,6 +11,19 @@ class LevelPathView extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<LevelPathView> createState() => _LevelPathViewState();
+
+  static String getLanguageIcon(String language) {
+    switch (language) {
+      case 'Python':
+        return 'assets/icon/python.png';
+      case 'C++':
+        return 'assets/icon/cpp.png';
+      case 'HTML':
+        return 'assets/icon/HTML.png';
+      default:
+        return 'assets/icon/python.png';
+    }
+  }
 }
 
 class _LevelPathViewState extends ConsumerState<LevelPathView> {
@@ -22,19 +35,6 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
   @override
   void dispose() {
     super.dispose();
-  }
-
-  String getLanguageIcon(String language) {
-    switch (language) {
-      case 'Python':
-        return 'assets/icon/python.png';
-      case 'C++':
-        return 'assets/icon/cpp.png';
-      case 'HTML':
-        return 'assets/icon/HTML.png';
-      default:
-        return 'assets/icon/python.png';
-    }
   }
 
   @override
@@ -91,7 +91,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Image.asset(
-                                    getLanguageIcon(languageName),
+                                    LevelPathView.getLanguageIcon(languageName),
                                     height: 20,
                                   ),
                                   SizedBox(width: 14),
@@ -128,13 +128,18 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                         if (level % 4 == 2) align = const Alignment(-0.5, 0);
                         if (level % 4 == 0) align = const Alignment(0.5, 0);
 
-                        return Padding(padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: Align(
-                          alignment: align,
-                          child: Button(level: level, isCompleted: level < currentLevel, isCurrentLevel: level == currentLevel),
-                        ),
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          child: Align(
+                            alignment: align,
+                            child: Button(
+                              level: level,
+                              isCompleted: level < currentLevel,
+                              isCurrentLevel: level == currentLevel,
+                            ),
+                          ),
                         );
-                      })
+                      }),
                     ],
                   ),
                 ),

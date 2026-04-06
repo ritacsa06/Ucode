@@ -14,13 +14,13 @@ class Button extends StatelessWidget {
   final bool isCurrentLevel;
 
   Color getTextColor() {
-  if (isCurrentLevel) {
-    return Colors.green;
-  } else if (!isCompleted) {
-    return Colors.grey[800]!; // Agora podes usar qualquer tom!
+    if (isCurrentLevel) {
+      return Colors.green;
+    } else if (!isCompleted) {
+      return Colors.grey[800]!; // Agora podes usar qualquer tom!
+    }
+    return Colors.amber;
   }
-  return Colors.amber;
-}
 
   MaterialColor getButtonColor() {
     if (isCurrentLevel) {
@@ -36,13 +36,11 @@ class Button extends StatelessWidget {
     return ElevatedButton(
       onPressed: () {},
       style: ElevatedButton.styleFrom(
-    backgroundColor: Colors.transparent, 
-    shadowColor: Colors.transparent,    
-    padding: EdgeInsets.zero,          
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(20),
-    ),
-  ).copyWith(elevation: ButtonStyleButton.allOrNull(0.0)),
+        backgroundColor: Colors.transparent,
+        shadowColor: Colors.transparent,
+        padding: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ).copyWith(elevation: ButtonStyleButton.allOrNull(0.0)),
       child: Container(
         width: 80,
         height: 80,
