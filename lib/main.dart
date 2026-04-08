@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ucode/app/main_screen.dart';
+import 'package:ucode/app/language_selection_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,13 +15,21 @@ Future<void> main() async {
     url: dotenv.env['SUPABASE_URL']!,
     anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
   );
-  runApp(const ProviderScope(child: MyApp()));
+
+  final prefs = await SharedPreferences.getInstance();
+  final bool languageAlreadySelected =
+      prefs.getBool('language_selected') ?? false;
+
+  runApp(ProviderScope(
+    child: MyApp(showLanguageSelection: !languageAlreadySelected),
+  ));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool showLanguageSelection;
 
-  // This widget is the root of your application.
+  const MyApp({super.key, required this.showLanguageSelection});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -40,9 +50,11 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: MainScreen(),
+      home: showLanguageSelection
+          ? const LanguageSelectionScreen()
+          : const MainScreen(),
     );
   }
-}
+}  
