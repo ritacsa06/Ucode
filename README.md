@@ -138,35 +138,46 @@ At the end, it is good to add a rough indication of the value of the user story 
 
 <p align="center" justify="center">
   <img src="assets/images/DomainModel.png" 
-  alt="The diagram represents the structure of the Ucode language learning app. 
-       Users are children learning programming languages such as Python, C++, and HTML. 
-       The app organizes content into lessons, which include exercises. 
-       Users can track their progress and earn badges for achievements."/>
+  alt="The diagram represents the structure of the Ucode learning app. 
+       Users learn programming languages through levels, lessons, and exercises. 
+       Their progress is tracked per level and language, and badges can be earned as achievements."/>
 </p>
 
-**User** 
-Represents a child using the Ucode app. Contains essential information such as name and age.  
-A user can track progress in lessons and earn badges as they complete exercises and achievements.  
+**Language**  
+Represents a programming language available in the application, such as Python, C++, or HTML.  
+Each language contains multiple levels and is also associated with the user through `user_languages`, where the user's accumulated experience in that language is stored.
 
-**Progress** 
-Represents the amount of work the user has put into the app, which is translated by the amount of lessons completed succesfully.
-This progress is represented by the percentage of exercises completed. 
+**Level**  
+Represents a stage of progression inside a language. Each level has an order, an experience reward, and a number of lives.  
+A level contains multiple lessons and exercises, and it is also tracked per user through `user_levels`.
 
-**Lesson** 
-Each lesson covers a topic about a programming language, containing teorethical demonstrations and pratical exercises. 
-Each lesson contains various exercises. 
+**Lesson**  
+Represents a learning unit inside a level. Each lesson includes a title, educational content, and a difficulty value.  
+Lessons provide the theoretical and practical structure that helps the user progress through the language.
 
-**Exercise**
-Represents a practical task within a lesson that allows the user to apply learned concepts.
-Each exercise includes a problem statement and an expected solution, helping the user practice and validate their understanding.
+**Exercise**  
+Represents a practical task associated with a level. Each exercise has a problem statement, a solution, and a difficulty.  
+Exercises are used to reinforce the concepts introduced throughout the learning path.
 
-**Language**
-Represents a programming language available in the app, such as Python, C++, or HTML.
-Each language is composed of multiple lessons organized by topic and difficulty level.
+**User**  
+Represents a child using the Ucode application. A user has a username and an avatar, and progresses through languages and levels over time.  
+Users can also earn badges as they achieve milestones in the platform.
 
-**Badge**
-Represents an achievement earned by the user for completing specific milestones, such as finishing lessons or reaching certain progress levels.
-Badges serve as a motivational element, encouraging continued learning and engagement.
+**UserLanguage**  
+Represents the relationship between a user and a language. This entity stores the experience points (`xp`) accumulated by the user in a specific language.  
+It allows the application to track language-specific progress independently.
+
+**UserLevel**  
+Represents the progress of a user in a specific level. It stores information such as score, percentage of completion, and whether the level is completed.  
+This entity is responsible for tracking how far the user has progressed in each level.
+
+**Badge**  
+Represents an achievement available in the application. Badges are associated with the user through `user_badges` and work as rewards for important milestones.  
+They reinforce motivation and encourage continuous learning.
+
+**UserBadge**  
+Represents the association between a user and a badge. It records when a badge was earned through the `earned_at` attribute.  
+This entity allows the system to keep a history of the user's achievements.
 
 <!-- 
 To better understand the context of the software system, it is useful to have a simple UML class diagram with all and only the key concepts (names, attributes) and relationships involved of the problem domain addressed by your app. 
@@ -200,7 +211,31 @@ It can be beneficial to present the system in a horizontal decomposition, defini
 Example of _UML package diagram_ showing a _logical view_ of the Eletronic Ticketing System (to be accompanied by a short description of each package):
 
 ![LogicalView](https://user-images.githubusercontent.com/9655877/160585416-b1278ad7-18d7-463c-b8c6-afa4f7ac7639.png)
--->
+-->   
+
+<img width="671" height="545" alt="packagesuml" src="https://github.com/user-attachments/assets/33486d05-0e55-43ae-a6f3-5bc75eb46cb2" />  
+
+
+**User Interface** 
+The top-level package responsible for the entire presentation layer of the application. It includes all screens (views), navigation between them, and reusable UI components. It is also the only point of direct contact with the final client and depends on every other package to get data and trigger actions. Contains no business logic, since it assigns everything to underlying packages. 
+
+**Authentication** 
+Manages the user's identity within the app. It is responsible for new user registration, the login process and session management. It provides the User package with the authenticated identity, serving as an entry point before any interaction with the user data. 
+
+**User** 
+Represents the central user data model. It contains three core entities: Users (profile data), UserLanguages (the languages the user is learning/has learned), and UserLevels (the user's current level in every language). It is the most referenced package across the system, serving as the basis for performance calculations and gamification logic.
+
+**Performance Calculations** 
+Responsible for all computation of user performance metrics. It produces three types of output: a progress overview (how far the user has advanced), detailed statistics (level scores, completed exercises, etc.), and rankings (the user's position relative to others). It consumes data from the User package and accesses the persistence layer through Data Access.
+
+**Learning** 
+The main educational content package of the application. It manages Level (difficulty levels), Exercises (individual exercises), Lessons (theoretical content), and Languages (the languages available on the platform). It is conusmed by the UI thorugh the User package to deliver content to the user, and feeds the Gamification package with progress events that trigger rewards.
+
+**Gamification** 
+Implements the motivation and reward system of the application. It manages Badges (unlockable achievements), Experience Points (points accumulated through activity), and Lives (a mechanism that limit consecutive errors). It receives events from Learning and User to update the user's state, persisting everything through Data Access.
+
+**Data Access** 
+The data persistence infrastructure layer. It is the only package that communicates directly with the database. It abstracts all other packages from storage details such as queries, ORM mappings, and transactions. Every package that needs to read or write data does so exclusively through this package, allowing the separation of concerns and making it possible to swap the underlying database technology without impacting the rest of the architecture.
 
 
 ### Physical architecture
@@ -212,41 +247,124 @@ It should describe also the technologies considered and justify the selections m
 Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic Ticketing System (please notice that, instead of software components, one should represent their physical/executable manifestations for deployment, called artifacts in UML; the diagram should be accompanied by a short description of each node and artifact):
 
 ![DeploymentView](https://user-images.githubusercontent.com/9655877/160592491-20e85af9-0758-4e1e-a704-0db1be3ee65d.png)
--->
+-->  
+<img width="771" height="321" alt="deploymentuml" src="https://github.com/user-attachments/assets/f13f36f6-bdd2-43c3-ad17-afc7b13be399" /> 
+
+**«device» Mobile / Tablet (Android / iOS)** 
+The client-side node represents the physical device on which the application runs, either a smartphone or tablet. This dual-platform support is made possible by the choice of Flutter as the development framework, which eliminates the need to maintain separate codebases for each operating system.
+
+Within this device, the deployable unit is the **«artifact» Ucode App**, which packages five components: 
+ * **UI Layer** - renders all screens and navigation, built using Flutter's widget tree;
+ * **Lesson Engine** - controls the structure and order of the lessons, determining which content is presented to the user and in what order;
+ * **Exercise Engine** - handles the execution of individual exercises, including input validation and answer evaluation;
+ * **Progress Tracker** - maintains and updates the user's learning state locally, tracking the completed lessons, badges and experience pooints before synchronising with the backend;
+ * **Cache Manager** - manages local data caching, reducing unnecessary network requests.
 
 
-### Vertical prototype
-<!--
-To help on validating all the architectural, design and technological decisions made, we usually implement a vertical prototype, a thin vertical slice of the system integrating as much technologies we can.
 
-In this subsection please describe which feature, or part of it, you have implemented, and how, together with a snapshot of the user interface, if applicable.
+  **«server» Supabase (Cloud)** 
+The server-side node is a managed cloud instance of Supabase. The choice of Supabase as the backend is justified by its ability to provide the three services the app requires - authentication, relational data storage and file storage - without having to build and maintain a custom backend. 
 
-At this phase, instead of a complete user story, you can simply implement a small part of a feature that demonstrates thay you can use the technology, for example, show a screen with the app credits (name and authors).
--->
+It contains three components: 
+ * **Supabase Auth** - manages user authentication, registration, login and session token insurance and validation;
+ * **Supabase Database** - database that contains all core application data: users, languages, lessons, exercises, progress records, gamification state and rankings;
+ * **Supabase Storage** - an object storage service for binary assets such as audio files, images or any media content used within lessons and exercises.
 
-## Project management
-<!--
-Software project management is the art and science of planning and leading software projects, in which software projects are planned, implemented, monitored and controlled.
 
-In the context of ESOF, we recommend each team to adopt a set of project management practices and tools capable of registering tasks, assigning tasks to team members, adding estimations to tasks, monitor tasks progress, and therefore being able to track their projects.
 
-Common practices of managing agile software development with Scrum are: backlog management, release management, estimation, Sprint planning, Sprint development, acceptance tests, and Sprint retrospectives.
+The two nodes are connected via a single bidirectional HTTPS / Internet link. All communication between the Flutter client and the Supabase backend is conducted over this encrypted channel.
 
-You can find below information and references related with the project management: 
+---
 
-* Backlog management: Product backlog and Sprint backlog in a [Github Projects board](https://github.com/orgs/FEUP-LEIC-ES-2023-24/projects/64);
-* Release management: [v0](#), v1, v2, v3, ...;
-* Sprint planning and retrospectives: 
-  * plans: screenshots of Github Projects board at begin and end of each Sprint;
-  * retrospectives: meeting notes in a document in the repository, addressing the following questions:
-    * Did well: things we did well and should continue;
-    * Do differently: things we should do differently and how;
-    * Puzzles: things we don’t know yet if they are right or wrong… 
-    * list of a few improvements to implement next Sprint;
+## Testing
 
--->
+### 🤖 CI/CD and Quality Assurance
+We implemented a robust **GitHub Actions Workflow** that triggers on every push to `main` and all Pull Requests. This ensures:
+* **Automated Testing:** Execution of all Unit and Widget tests.
+* **Static Analysis:** Code quality assessment using `flutter analyze` to enforce best practices and linting rules.
+* **Build Validation:** Verification that the application compiles correctly for Android (Deployment Readiness).
+
+---
+
+## 📱 Vertical Prototype
+
+To validate our architectural, design, and technological decisions, we implemented a "thin vertical slice" of the **uCode Learning Experience**. 
+
+* **Feature Implemented:** The **Dynamic Level Path (The "Snake")**. This is the core engine of our app, where users visualize their progress through different programming languages.
+* **Technologies Integrated:** * **Flutter (UI):** Custom widgets for the level progression map.
+    * **Riverpod (State Management):** Reactive providers for level states (`Locked`, `Unlocked`, `Completed`) and selected languages.
+    * **Architecture:** Clean separation between UI components and business logic, verified by automated tests.
+
+### 🐛 Bug Tracking, Fixes & Improvements
+
+As part of our commitment to code quality, we documented the main issues identified during the development of this Vertical Prototype and the respective improvements implemented.
+
+| Type | Description | Resolution / Status |
+| :--- | :--- | :--- |
+| **Bug** | **NavBar visibility on Loading Screen:** The navigation bar appears overlaying the initial loading animation. | **Status:** Identified. To be resolved in Sprint 1 by implementing a conditional visibility logic based on the app's initialization state. |
+| **Bug** | **Icon Overflow:** NavBar icons were causing overflow errors on smaller device screens (e.g., Nexus 5). | **Fixed:** Replaced fixed dimensions with `Flexible` widgets and standardized `ImageIcon` sizing. |
+| **Defect** | **Navigation State Loss:** Switching between tabs (Home/Profile) was resetting the scroll position of the Level Path. | **Fixed:** Implemented `IndexedStack` in `MainScreen` to persist the state of all tabs in memory. |
+| **Fix** | **Test Environment Mismatch:** Widget tests were failing in GitHub Actions due to default headless resolution. | **Fixed:** Added explicit `tester.view.physicalSize` configuration to the test setup to simulate real devices. |
+| **Improvement** | **State Management Refactoring:** Hardcoded language and level data were making the UI rigid. | **Improved:** Migrated to a reactive architecture using **Riverpod Providers** for dynamic data flow. |
+| **Improvement** | **Modern Color API:** The project was using deprecated opacity methods for icon states. | **Improved:** Updated to the latest Flutter 3.27+ `withValues` API for better performance and consistency. |
+
+
+* **Snapshot & Demo:**
+
+      
+  <div align="center">
+      <img width="200" height="2532" alt="IMG_0698" src="https://github.com/user-attachments/assets/6c2725f4-a283-4b18-bcbc-05a1af0d736d" />
+    <p>
+        <i>Vertical Prototype Snapschot</i>
+    </p>
+    </div>
+
+            
+  **Demo Presentation**
+  
+  https://github.com/user-attachments/assets/f105bef4-909c-4c0d-a14b-abd0e09a5306
+
+
+       
+
+---
+
+## 🚀 Project Management
 
 ### Sprint 0
+
+#### 📋 Sprint Planning & Backlog
+We created our to track of all tasks.
+
+<div align="center">
+    <img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 21 28 30" src="https://github.com/user-attachments/assets/74a89170-ed18-41f2-9744-fd894a655381" />
+    <p>
+        <i>Global backlog</i>
+    </p>
+</div>
+
+We also created views for each sprint.
+<div align="center">
+    <img width="1470" height="956" alt="Captura de ecrã 2026-04-06, às 21 30 16" src="https://github.com/user-attachments/assets/69c7841a-7370-4f8a-a16f-b1bf53f535ca" />
+    <p>
+        <i>Sprint 0 backlog</i>
+    </p>
+</div>
+
+The final backlog reflects the result we obtained on our forms, where we focused on the potencial users of our app [See results of the forms](https://docs.google.com/spreadsheets/d/1DNWB9G9IQKqKmMNApiF2PQnkUz7eOrp6LIGEWV38gbk/edit?usp=sharing)
+
+#### 🔄 Sprint 0 Retrospective
+* **Did well:** Successful integration of **GitHub Actions** for CI/CD (Format + Linter + Tests).
+    * High-fidelity UI implementation of the Level Path according to Figma mockups.
+    * Clean architecture using Riverpod for scalable state management.
+* **Do differently:** * We spent significant time debugging widget tests for specific screen sizes; in the next sprint, we will standardize the test resolution earlier. 
+* **Puzzles:**  We are still evaluating if we should use cache for keeping the current Level of the user.
+* **Improvements for Next Sprint:**  Implement the transition logic to open a specific level.
+    * Start building the code execution simulator/engine.
+
+#### 📦 Release Management
+* **[v1.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v1.0.0):** Includes the functional APK and the core navigation structure.
+
 
 ### Sprint 1
 

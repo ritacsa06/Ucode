@@ -54,3 +54,5 @@ macos/Pods/
 
 # Generated splash
 web/splash/
+
+.env
