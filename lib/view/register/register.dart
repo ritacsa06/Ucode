@@ -47,7 +47,7 @@ class _RegisterPageState extends State<RegisterPageView> {
     setState(() {
       errorMessage = message;
     });
-    Future.delayed(Duration(seconds: 5), () {
+    Future.delayed(Duration(seconds: 2), () {
       if (mounted) setState(() => errorMessage = null);
     });
   }
@@ -68,10 +68,13 @@ class _RegisterPageState extends State<RegisterPageView> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Center(
+              SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+                ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    SizedBox(height: 80),
                     // logo, textfields, botão...
                     Image.asset(
                       'assets/icon/WritingLogo.png',
