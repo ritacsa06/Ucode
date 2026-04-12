@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/providers/register_provider.dart';
 import 'package:ucode/view/register/widgets/custom_text_field.dart';
 import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/widgets/custom_button.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-class RegisterPageView extends StatefulWidget {
+class RegisterPageView extends ConsumerStatefulWidget {
   const RegisterPageView({super.key});
 
   @override
-  State<RegisterPageView> createState() => _RegisterPageState();
+  ConsumerState<RegisterPageView> createState() => _RegisterPageState();
 }
 
-class _RegisterPageState extends State<RegisterPageView> {
+class _RegisterPageState extends ConsumerState<RegisterPageView> {
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -54,6 +55,15 @@ class _RegisterPageState extends State<RegisterPageView> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<AsyncValue<void>>(registerProvider, (previous, next) {
+      if (next.hasError) showError('Error creating the account');
+      if (!next.isLoading &&
+          !next.hasError &&
+          next.hasValue &&
+          previous?.isLoading == true) {
+        Navigator.pushReplacementNamed(context, '/home');
+      }
+    });
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -121,52 +131,18 @@ class _RegisterPageState extends State<RegisterPageView> {
                       textColor: _isFormFilled
                           ? Color.fromRGBO(50, 84, 131, 1.0)
                           : Color.fromRGBO(117, 117, 117, 1.0),
-                      onPressed: () async {
-                        final name = nameController.text;
-                        final email = emailController.text;
-                        final password = passwordController.text;
+                      onPressed: _isFormFilled
+                          ? () async {
+                              final name = nameController.text.trim();
+                              final email = emailController.text.trim();
+                              final password = passwordController.text.trim();
 
-                        if (name.isEmpty || email.isEmpty || password.isEmpty) {
-                          setState(() {
-                            showError('Please fill in all fields');
-                          });
-                          return;
-                        }
-
-                        final supabase = Supabase.instance.client;
-
-                        try {
-                          final response = await supabase.auth.signUp(
-                            email: email,
-                            password: password,
-                          );
-
-                          if (response.user != null) {
-                            final userId = response.user?.id;
-
-                            await supabase.from('users').insert({
-                              'id': userId,
-                              'name': name,
-                            });
-                          } else {
-                            setState(() {
-                              showError('Error creating the account');
-                            });
-                          }
-                        } on AuthApiException catch (error) {
-                          setState(() {
-                            if (error.code == 'user_already_exists') {
-                              showError('Email already registred');
-                            } else {
-                              showError('Error creating the account');
+                              // Chama o registo e deixa o ref.listen tratar do resto
+                              ref
+                                  .read(registerProvider.notifier)
+                                  .register(name, email, password);
                             }
-                          });
-                        } catch (error) {
-                          setState(() {
-                            showError('Unexpected error');
-                          });
-                        }
-                      },
+                          : null,
                     ),
                   ],
                 ),
