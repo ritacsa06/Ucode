@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
-import 'package:ucode/view/register/register.dart';
+import 'package:ucode/view/login/login.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,10 +43,10 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       routes: {
-        '/register': (_) => const RegisterPageView(),
+        '/login': (_) => LoginScreen(onLoginSuccess: () => const MainScreen()),
         '/home': (_) => const MainScreen(),
       },
-      home: RegisterPageView(),
+      home: LoginScreen(onLoginSuccess: () => const MainScreen()),
     );
   }
 }

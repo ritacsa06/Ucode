@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:ucode/view/level_path/login/widgets/error_message.dart';
-import 'package:ucode/view/level_path/login/widgets/custom_text_field.dart';
+import 'package:ucode/view/register/widgets/error_message.dart';
+import 'package:ucode/view/register/widgets/custom_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   final Widget Function() onLoginSuccess;
@@ -18,6 +18,19 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   bool _isLoading = false;
   String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailController.addListener(_clearErrorMessage);
+    _passwordController.addListener(_clearErrorMessage);
+  }
+
+  void _clearErrorMessage() {
+    if (_errorMessage != null) {
+      setState(() => _errorMessage = null);
+    }
+  }
 
   @override
   void dispose() {
@@ -118,18 +131,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               const SizedBox(height: 50),
                               CustomTextField(
                                 hintText: 'email',
-                                keyboardType: TextInputType.emailAddress,
                                 controller: _emailController,
-                                onChanged: (_) =>
-                                    setState(() => _errorMessage = null),
                               ),
                               const SizedBox(height: 10),
                               CustomTextField(
                                 hintText: 'password',
                                 obscureText: true,
                                 controller: _passwordController,
-                                onChanged: (_) =>
-                                    setState(() => _errorMessage = null),
                               ),
                               const SizedBox(height: 40),
                               SizedBox(
