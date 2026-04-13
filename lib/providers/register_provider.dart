@@ -18,19 +18,31 @@ class RegisterNotifier extends Notifier<AsyncValue<void>> {
         password: password,
       );
 
-      if (response.user != null) {
-        final userId = response.user?.id;
+      final user = response.user;
 
-        await supabase.from('users').insert({'id': userId, 'username': name});
-
-        state = const AsyncData(null);
-      } else {
-        state = AsyncError('Error creating the account', StackTrace.current);
+      if(user != null && user.identities != null && user.identities!.isEmpty){
+        state = AsyncError('User already exists', StackTrace.current);
+        return;
       }
+
+      if(user != null){
+        await supabase.from('users').insert({
+          'id': user.id,
+          'username': name,
+        });
+      
+        state = AsyncData(null);
+        return;
+      }
+
     } on AuthApiException catch (error) {
-      state = AsyncError(error, StackTrace.current);
+      if (error.message.contains('already registered') || error.statusCode == '422') {
+        state = AsyncError('User already exists', StackTrace.current);
+      } else {
+        state = AsyncError(error.message, StackTrace.current);
+      }
     } catch (error) {
-      state = AsyncError(error, StackTrace.current);
+      state = AsyncError('An unexpected error occurred', StackTrace.current);
     }
   }
 }

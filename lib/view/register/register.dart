@@ -56,7 +56,7 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
   @override
   Widget build(BuildContext context) {
     ref.listen<AsyncValue<void>>(registerProvider, (previous, next) {
-      if (next.hasError) showError('Error creating the account');
+      if (next.hasError) showError(next.error.toString());
       if (!next.isLoading &&
           !next.hasError &&
           next.hasValue &&
@@ -122,15 +122,15 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                     SizedBox(height: 72),
                     CustomButton(
                       key: const Key('subitButton'),
-                      text: 'Start Learning!',
+                      text: 'Register!',
                       width: 290,
                       height: 45,
                       buttonColor: _isFormFilled
                           ? Color.fromRGBO(255, 214, 71, 1.0)
-                          : Color.fromRGBO(201, 201, 201, 1.0),
+                          : Color.fromRGBO(128, 127, 127, 1),
                       textColor: _isFormFilled
                           ? Color.fromRGBO(50, 84, 131, 1.0)
-                          : Color.fromRGBO(117, 117, 117, 1.0),
+                          : Color.fromRGBO(65, 64, 64, 1),
                       onPressed: _isFormFilled
                           ? () async {
                               final name = nameController.text.trim();
@@ -142,7 +142,28 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                                   .read(registerProvider.notifier)
                                   .register(name, email, password);
                             }
-                          : null,
+                          : () {showError('Please fill all the forms');}
+                    ),
+                    SizedBox(height: 40),
+                    Center(
+                      child: Text(
+                        'Have an account already?',
+                        style: GoogleFonts.poppins(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        )
+                      ),
+                    ),
+                    Center(
+                      child: Text(
+                        'Login here',
+                        style: GoogleFonts.poppins(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: Color.fromRGBO(255, 214, 71, 1.0),
+                        )
+                      ),
                     ),
                   ],
                 ),
