@@ -142,7 +142,9 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                                   .read(registerProvider.notifier)
                                   .register(name, email, password);
                             }
-                          : () {showError('Please fill all the forms');}
+                          : () {
+                              showError('Please fill all the forms');
+                            },
                     ),
                     SizedBox(height: 40),
                     Center(
@@ -152,7 +154,7 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
-                        )
+                        ),
                       ),
                     ),
                     Center(
@@ -162,7 +164,7 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           color: Color.fromRGBO(255, 214, 71, 1.0),
-                        )
+                        ),
                       ),
                     ),
                   ],
