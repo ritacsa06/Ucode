@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/view/register/widgets/custom_text_field.dart';
+import 'package:ucode/widgets/custom_button.dart';
 
 class LoginScreen extends StatefulWidget {
   final Widget Function() onLoginSuccess;
@@ -17,19 +17,21 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isLoading = false;
-  String? _errorMessage;
+  String? errorMessage;
 
   @override
   void initState() {
     super.initState();
-    _emailController.addListener(_clearErrorMessage);
-    _passwordController.addListener(_clearErrorMessage);
+    _emailController.addListener(_onTextChanged);
+    _passwordController.addListener(_onTextChanged);
   }
 
-  void _clearErrorMessage() {
-    if (_errorMessage != null) {
-      setState(() => _errorMessage = null);
-    }
+  void _onTextChanged() {
+    setState(() {
+      if (errorMessage != null) {
+        errorMessage = null;
+      }
+    });
   }
 
   @override
@@ -39,58 +41,17 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  Future<void> _handleLogin() async {
-    final email = _emailController.text.trim();
-    final password = _passwordController.text.trim();
-
-    if (email.isEmpty || password.isEmpty) {
-      setState(() => _errorMessage = 'Please enter your email and password.');
-      return;
-    }
-
+  void showError(String message) {
     setState(() {
-      _isLoading = true;
-      _errorMessage = null;
+      errorMessage = message;
     });
-
-    try {
-      await Supabase.instance.client.auth.signInWithPassword(
-        email: email,
-        password: password,
-      );
-
-      if (!mounted) return;
-
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => widget.onLoginSuccess()),
-      );
-    } on AuthException catch (e) {
-      if (!mounted) return;
-
-      final message = switch (e.statusCode) {
-        '400' => 'Incorrect password. Please try again.',
-        '422' => 'Invalid email format.',
-        _ => switch (e.message.toLowerCase()) {
-            String m when m.contains('invalid login credentials') =>
-              'Incorrect password. Please try again.',
-            String m when m.contains('user not found') =>
-              'No account found with that email.',
-            String m when m.contains('email not confirmed') =>
-              'Please verify your email address before logging in.',
-            String m when m.contains('too many requests') =>
-              'Too many attempts. Please wait a moment and try again.',
-            _ => 'Login failed. Please try again.',
-          },
-      };
-
-      setState(() => _errorMessage = message);
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _errorMessage = 'An unexpected error occurred. Please try again.');
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
+    Future.delayed(Duration(seconds: 2), () {
+      if (mounted) setState(() => errorMessage = null);
+    });
   }
+
+  bool get _isFormFilled =>
+      _emailController.text.isNotEmpty && _passwordController.text.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +71,11 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 children: [
                   const SizedBox(height: 100),
-                  Image.asset('assets/icon/WritingLogo.png', height: 60),
+                  Image.asset(
+                    'assets/icon/WritingLogo.png',
+                    width: 290,
+                    height: 72,
+                  ),
                   Expanded(
                     child: Center(
                       child: SingleChildScrollView(
@@ -140,40 +105,29 @@ class _LoginScreenState extends State<LoginScreen> {
                                 controller: _passwordController,
                               ),
                               const SizedBox(height: 40),
-                              SizedBox(
-                                width: 350,
-                                height: 60,
-                                child: ElevatedButton(
-                                  onPressed: _isLoading ? null : _handleLogin,
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFFE7C24F),
-                                    foregroundColor: const Color(0xFF1A2A4A),
-                                    disabledBackgroundColor:
-                                        const Color(0xFFE7C24F)
-                                            .withValues(alpha: 0.6),
-                                    elevation: 0,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(38),
-                                    ),
-                                  ),
-                                  child: _isLoading
-                                      ? const SizedBox(
-                                          width: 22,
-                                          height: 22,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2.5,
-                                            color: Color(0xFF1A2A4A),
-                                          ),
-                                        )
-                                      : Text(
-                                          'Login',
-                                          style: GoogleFonts.poppins(
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                ),
+                              CustomButton(
+                                text: 'Login',
+                                width: 290,
+                                height: 45,
+                                buttonColor: _isFormFilled
+                                    ? Color.fromRGBO(255, 214, 71, 1.0)
+                                    : Color.fromRGBO(128, 127, 127, 1),
+                                textColor: _isFormFilled
+                                    ? Color.fromRGBO(50, 84, 131, 1.0)
+                                    : Color.fromRGBO(65, 64, 64, 1),
+                                onPressed: _isFormFilled
+                                    ? () {
+                                        showError('Please fill all the forms');
+                                      }
+                                    : null,
                               ),
+                              if (errorMessage != null)
+                                Positioned(
+                                  bottom: 0,
+                                  left: 0,
+                                  right: 0,
+                                  child: ErrorMessage(text: errorMessage!),
+                                ),
                             ],
                           ),
                         ),
@@ -184,13 +138,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-          if (_errorMessage != null)
-            Positioned(
-              bottom: 0,
-              left: 0,
-              right: 0,
-              child: ErrorMessage(text: _errorMessage!),
-            ),
         ],
       ),
     );
