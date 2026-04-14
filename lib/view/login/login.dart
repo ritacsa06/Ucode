@@ -16,7 +16,6 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _isLoading = false;
   String? errorMessage;
 
   @override
@@ -120,6 +119,27 @@ class _LoginScreenState extends State<LoginScreen> {
                                         showError('Please fill all the forms');
                                       }
                                     : null,
+                              ),
+                              SizedBox(height: 40),
+                              Center(
+                                child: Text(
+                                  'Don’t have an account yet?',
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                              Center(
+                                child: Text(
+                                  'Register here',
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color.fromRGBO(255, 214, 71, 1.0),
+                                  ),
+                                ),
                               ),
                               if (errorMessage != null)
                                 Positioned(
