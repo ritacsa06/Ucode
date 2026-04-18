@@ -5,7 +5,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/register/register_view.dart';
-import 'package:ucode/view/sign_in/sign_in_view.dart';
+import 'package:ucode/view/welcome/welcome_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,9 +48,9 @@ class MyApp extends StatelessWidget {
         '/login': (_) => LoginScreen(onLoginSuccess: () => const MainScreen()),
         '/register': (_) => const RegisterPageView(),
         '/home': (_) => const MainScreen(),
-        '/signIn': (_) => const SignInPageView(),
+        '/signIn': (_) => const WelcomeView(),
       },
-      home: SignInPageView(),
+      home: WelcomeView(),
     );
   }
 }

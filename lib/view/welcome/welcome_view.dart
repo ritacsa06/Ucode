@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
-class SignInPageView extends StatelessWidget {
-  const SignInPageView({super.key});
+class WelcomeView extends StatelessWidget {
+  const WelcomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +17,7 @@ class SignInPageView extends StatelessWidget {
             fit: BoxFit.cover,
           ),
         ),
+        child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
@@ -68,6 +69,7 @@ class SignInPageView extends StatelessWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );
