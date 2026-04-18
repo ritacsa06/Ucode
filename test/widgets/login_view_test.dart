@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
-import 'package:ucode/view/register/widgets/custom_text_field.dart';
+import 'package:ucode/widgets/custom_text_field.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
 void main() {

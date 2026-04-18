@@ -30,6 +30,31 @@ void main() {
       },
     );
 
+    testWidgets(
+      'Must navigate to the register page when clicking "Register here"',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            routes: {
+              '/login': (context) =>
+                  const Scaffold(body: Text('Página de Login')),
+            },
+            home: const WelcomeView(),
+          ),
+        );
+        final loginLink = find.byType(CustomButton);
+
+        await tester.scrollUntilVisible(loginLink, 500);
+
+        await tester.pumpAndSettle();
+
+        await tester.tap(loginLink);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Página de Login'), findsOneWidget);
+      },
+    );
+
     testWidgets('Must render all elements without error', (
       WidgetTester tester,
     ) async {

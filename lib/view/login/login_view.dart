@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/view/register/widgets/error_message.dart';
-import 'package:ucode/view/register/widgets/custom_text_field.dart';
+import 'package:ucode/widgets/custom_text_field.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
 class LoginScreen extends StatefulWidget {
