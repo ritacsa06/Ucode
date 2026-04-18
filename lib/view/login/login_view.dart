@@ -137,6 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               Center(
                                 child: TextButton(
+                                  key: const Key('register_button'),
                                   onPressed: () =>
                                       Navigator.pushNamed(context, '/register'),
                                   child: Text(
