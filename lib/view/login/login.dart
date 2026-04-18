@@ -118,7 +118,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ? () {
                                         showError('Please fill all the forms');
                                       }
-                                    : null,
+                                    : () {
+                                        showError(
+                                          'Please fill in all the forms',
+                                        );
+                                      },
                               ),
                               SizedBox(height: 40),
                               Center(
@@ -132,22 +136,19 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
                               Center(
-                                child: Text(
-                                  'Register here',
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color.fromRGBO(255, 214, 71, 1.0),
+                                child: TextButton(
+                                  onPressed: () =>
+                                      Navigator.pushNamed(context, '/register'),
+                                  child: Text(
+                                    'Register here',
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color.fromRGBO(255, 214, 71, 1.0),
+                                    ),
                                   ),
                                 ),
                               ),
-                              if (errorMessage != null)
-                                Positioned(
-                                  bottom: 0,
-                                  left: 0,
-                                  right: 0,
-                                  child: ErrorMessage(text: errorMessage!),
-                                ),
                             ],
                           ),
                         ),
@@ -158,6 +159,13 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
+          if (errorMessage != null)
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: ErrorMessage(text: errorMessage!),
+            ),
         ],
       ),
     );
