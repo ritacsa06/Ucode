@@ -43,7 +43,9 @@ class WelcomeView extends StatelessWidget {
                 height: 45,
                 buttonColor: Color.fromRGBO(255, 214, 71, 1.0),
                 textColor: Color.fromRGBO(50, 84, 131, 1.0),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushNamed(context, '/login');
+                },
               ),
               SizedBox(height: 20),
               Text(
