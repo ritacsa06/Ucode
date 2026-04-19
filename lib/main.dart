@@ -3,9 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
+import 'package:ucode/view/exercises/exercises_view.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
+
+final Map<String, WidgetBuilder> simpleRoutes = {
+  '/login': (context) => LoginScreen(onLoginSuccess: () => const MainScreen()),
+  '/register': (context) => const RegisterPageView(),
+  '/home': (context) => const MainScreen(),
+  '/signIn': (context) => const WelcomeView(),
+};
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,11 +52,19 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      routes: {
-        '/login': (_) => LoginScreen(onLoginSuccess: () => const MainScreen()),
-        '/register': (_) => const RegisterPageView(),
-        '/home': (_) => const MainScreen(),
-        '/signIn': (_) => const WelcomeView(),
+      onGenerateRoute: (settings) {
+        if (simpleRoutes.containsKey(settings.name)) {
+          return MaterialPageRoute(builder: simpleRoutes[settings.name]!);
+        }
+
+        if (settings.name == '/exercises') {
+          final args = settings.arguments as ({int level, String language});
+
+          return MaterialPageRoute(
+            builder: (context) =>
+                ExercisesView(level: args.level, language: args.language),
+          );
+        }
       },
       home: WelcomeView(),
     );

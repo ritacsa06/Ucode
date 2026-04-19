@@ -123,6 +123,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                       SizedBox(height: 28),
                       ...List.generate(10, (index) {
                         int level = index + 1;
+                        final bool isLocked = currentLevel > level;
 
                         Alignment align = Alignment.center;
                         if (level % 4 == 2) align = const Alignment(-0.5, 0);
@@ -136,6 +137,18 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                               level: level,
                               isCompleted: level < currentLevel,
                               isCurrentLevel: level == currentLevel,
+                              onPressed: () {
+                                if (!isLocked) {
+                                  Navigator.pushNamed(
+                                    context,
+                                    '/exercises',
+                                    arguments: (
+                                      level: level,
+                                      language: languageName,
+                                    ),
+                                  );
+                                }
+                              },
                             ),
                           ),
                         );

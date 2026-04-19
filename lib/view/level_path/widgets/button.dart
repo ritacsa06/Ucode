@@ -7,11 +7,13 @@ class Button extends StatelessWidget {
     required this.level,
     required this.isCompleted,
     required this.isCurrentLevel,
+    required this.onPressed,
   });
 
   final int level;
   final bool isCompleted;
   final bool isCurrentLevel;
+  final Function() onPressed;
 
   Color getTextColor() {
     if (isCurrentLevel) {
