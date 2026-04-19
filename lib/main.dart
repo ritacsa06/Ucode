@@ -6,6 +6,7 @@ import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
+import 'package:ucode/providers/auth_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,17 +17,22 @@ Future<void> main() async {
     url: dotenv.env['SUPABASE_URL']!,
     anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
   );
+
+  runApp(const ProviderScope(child: MyApp()));
+
   await Supabase.instance.client.auth
       .signOut(); // this will be deleted in the future
   runApp(const ProviderScope(child: MyApp()));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authStateProvider);
+
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
@@ -53,7 +59,24 @@ class MyApp extends StatelessWidget {
         '/home': (_) => const MainScreen(),
         '/signIn': (_) => const WelcomeView(),
       },
-      home: WelcomeView(),
+      home: authState.when(
+        data: (state) {
+          // Se houver sessão ativa no Supabase (cache), vai para a MainScreen
+          if (state.session != null) {
+            return const MainScreen();
+          }
+          // Caso contrário, mostra o Welcome/Login
+          return const WelcomeView();
+        },
+        // Mostrado durante o pequeno delay de leitura do disco
+        loading: () => const Scaffold(
+          body: Center(
+            child: CircularProgressIndicator(color: Color(0xFF1A3A6B)),
+          ),
+        ),
+        // Caso ocorra um erro inesperado na inicialização
+        error: (err, stack) => const WelcomeView(),
+      ),
     );
   }
 }
