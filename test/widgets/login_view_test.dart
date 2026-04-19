@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart'; // 1. Add this import
 import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/widgets/custom_text_field.dart';
@@ -11,12 +12,15 @@ void main() {
       'Must navigate to the register page when clicking "Register here"',
       (WidgetTester tester) async {
         await tester.pumpWidget(
-          MaterialApp(
-            routes: {
-              '/register': (context) =>
-                  const Scaffold(body: Text('Página de Registo')),
-            },
-            home: LoginScreen(onLoginSuccess: () => const MainScreen()),
+          ProviderScope(
+            // 2. Wrap with ProviderScope
+            child: MaterialApp(
+              routes: {
+                '/register': (context) =>
+                    const Scaffold(body: Text('Página de Registo')),
+              },
+              home: LoginScreen(onLoginSuccess: () => const MainScreen()),
+            ),
           ),
         );
 
@@ -40,15 +44,16 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: LoginScreen(onLoginSuccess: () => const MainScreen()),
+        ProviderScope(
+          // 2. Wrap with ProviderScope
+          child: MaterialApp(
+            home: LoginScreen(onLoginSuccess: () => const MainScreen()),
+          ),
         ),
       );
 
       expect(find.byType(Image), findsWidgets);
-
       expect(find.byType(CustomTextField), findsAtLeast(2));
-
       expect(find.byType(CustomButton), findsOneWidget);
     });
 
@@ -60,8 +65,11 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: LoginScreen(onLoginSuccess: () => const MainScreen()),
+        ProviderScope(
+          // 2. Wrap with ProviderScope
+          child: MaterialApp(
+            home: LoginScreen(onLoginSuccess: () => const MainScreen()),
+          ),
         ),
       );
 

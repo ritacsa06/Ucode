@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/widgets/custom_text_field.dart';
 import 'package:ucode/widgets/custom_button.dart';
+import 'package:ucode/providers/login_provider.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   final Widget Function() onLoginSuccess;
 
   const LoginScreen({super.key, required this.onLoginSuccess});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   String? errorMessage;
@@ -21,15 +23,13 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
-    _emailController.addListener(_onTextChanged);
-    _passwordController.addListener(_onTextChanged);
+    _emailController.addListener(_updateState);
+    _passwordController.addListener(_updateState);
   }
 
-  void _onTextChanged() {
+  void _updateState() {
     setState(() {
-      if (errorMessage != null) {
-        errorMessage = null;
-      }
+      if (errorMessage != null) errorMessage = null;
     });
   }
 
@@ -54,6 +54,19 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<AsyncValue<void>>(loginProvider, (previous, next) {
+      if (next.hasError) {
+        showError(next.error.toString());
+      }
+
+      if (!next.isLoading &&
+          !next.hasError &&
+          next.hasValue &&
+          previous?.isLoading == true) {
+        Navigator.pushReplacementNamed(context, '/home');
+      }
+    });
+
     return Scaffold(
       body: Stack(
         children: [
@@ -116,7 +129,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                     : Color.fromRGBO(65, 64, 64, 1),
                                 onPressed: _isFormFilled
                                     ? () {
-                                        showError('Please fill all the forms');
+                                        final email = _emailController.text
+                                            .trim();
+                                        final password = _passwordController
+                                            .text
+                                            .trim();
+
+                                        ref
+                                            .read(loginProvider.notifier)
+                                            .login(email, password);
                                       }
                                     : () {
                                         showError(
