@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
-import 'package:ucode/view/register/register.dart';
+import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/select_language/language_selection_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/register/register_view.dart';
