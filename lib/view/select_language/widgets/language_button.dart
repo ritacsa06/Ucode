@@ -7,7 +7,7 @@ class LanguageButton extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  const LanguageButton({
+  const LanguageButton({super.key, 
     required this.name,
     required this.iconPath,
     required this.isSelected,
@@ -23,14 +23,10 @@ class LanguageButton extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 20),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
         decoration: BoxDecoration(
-          color: isSelected
-              ? const Color(0xFF2A4A8A)
-              : const Color(0xFF1A2A4A),
+          color: isSelected ? const Color(0xFF2A4A8A) : const Color(0xFF1A2A4A),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected
-                ? Colors.white54
-                : Colors.transparent,
+            color: isSelected ? Colors.white54 : Colors.transparent,
             width: 1.5,
           ),
         ),
@@ -49,7 +45,7 @@ class LanguageButton extends StatelessWidget {
               iconPath,
               width: 32,
               height: 32,
-              errorBuilder: (_, __, ___) => const SizedBox(width: 32),
+              errorBuilder: (_, _, _) => const SizedBox(width: 32),
             ),
           ],
         ),

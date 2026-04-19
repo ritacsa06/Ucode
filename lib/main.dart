@@ -6,9 +6,7 @@ import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/select_language/language_selection_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
-import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
-
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,7 +48,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/login': (_) => LoginScreen(onLoginSuccess: () => const MainScreen()),
         '/register': (_) => const RegisterPageView(),
-        '/language':(_) => LanguageSelectionScreen(),
+        '/language': (_) => LanguageSelectionScreen(),
         '/home': (_) => const MainScreen(),
         '/signIn': (_) => const WelcomeView(),
       },

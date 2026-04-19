@@ -15,9 +15,10 @@ class LanguageSelectionScreen extends ConsumerStatefulWidget {
       _LanguageSelectionScreenState();
 }
 
-class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScreen> {
-
-  final List<Map<String, dynamic>> _languages = [   // 👈 aqui
+class _LanguageSelectionScreenState
+    extends ConsumerState<LanguageSelectionScreen> {
+  final List<Map<String, dynamic>> _languages = [
+    // 👈 aqui
     {'name': 'Python', 'icon': 'assets/icon/python.png'},
     {'name': 'C++', 'icon': 'assets/icon/cpp.png'},
     {'name': 'HTML', 'icon': 'assets/icon/HTML.png'},
@@ -37,7 +38,7 @@ class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScree
 
   @override
   Widget build(BuildContext context) {
-  final selectedLanguage = ref.watch(languageProvider);
+    final selectedLanguage = ref.watch(languageProvider);
     return Scaffold(
       appBar: CustomAppBar(),
       body: Container(
@@ -47,10 +48,7 @@ class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScree
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF1A3A6B),
-              Color(0xFF0D7A6B),
-            ],
+            colors: [Color(0xFF1A3A6B), Color(0xFF0D7A6B)],
           ),
         ),
         child: SafeArea(
@@ -59,7 +57,6 @@ class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScree
             child: Column(
               children: [
                 const SizedBox(height: 32),
-
 
                 Text(
                   'Please select a language\nto start your journey!',
@@ -73,14 +70,18 @@ class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScree
 
                 const SizedBox(height: 60),
 
-                ..._languages.map((lang) => LanguageButton(
-                      name: lang['name'] as String,
-                      iconPath: lang['icon'] as String,
-                      isSelected: selectedLanguage == lang['name'],
-                      onTap: () {
-                       ref.read(languageProvider.notifier).selectLanguage(lang['name']);
-                      },
-                    )),
+                ..._languages.map(
+                  (lang) => LanguageButton(
+                    name: lang['name'] as String,
+                    iconPath: lang['icon'] as String,
+                    isSelected: selectedLanguage == lang['name'],
+                    onTap: () {
+                      ref
+                          .read(languageProvider.notifier)
+                          .selectLanguage(lang['name']);
+                    },
+                  ),
+                ),
 
                 const Spacer(),
 
