@@ -61,7 +61,7 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
           !next.hasError &&
           next.hasValue &&
           previous?.isLoading == true) {
-        Navigator.pushReplacementNamed(context, '/home');
+        Navigator.pushReplacementNamed(context, '/language');
       }
     });
     return Scaffold(

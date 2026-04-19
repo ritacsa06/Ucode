@@ -11,6 +11,9 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+desktop.ini
+pubspec.yaml
+pubspec.lock
 
 # IntelliJ related
 *.iml
