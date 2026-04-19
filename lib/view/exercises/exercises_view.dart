@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/providers/exercises_provider.dart';
+import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';
 
 class ExercisesView extends ConsumerStatefulWidget {
   const ExercisesView({super.key, required this.level, required this.language});
@@ -57,7 +58,7 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
                   onNext: () => _goToNextPage(index, exercises.length),
                 );
               } else {
-                return TrueOrFalseView(
+                return MultipleChoiceView(
                   exercise: ex,
                   onNext: () => _goToNextPage(index, exercises.length),
                 );
