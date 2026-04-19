@@ -4,30 +4,32 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ucode/view/select_language/widgets/language_button.dart';
 import 'package:ucode/widgets/app_bar.dart';
 import 'package:ucode/widgets/custom_button.dart';
+import 'package:ucode/providers/language_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class LanguageSelectionScreen extends StatefulWidget {
+class LanguageSelectionScreen extends ConsumerStatefulWidget {
   const LanguageSelectionScreen({super.key});
 
   @override
-  State<LanguageSelectionScreen> createState() =>
+  ConsumerState<LanguageSelectionScreen> createState() =>
       _LanguageSelectionScreenState();
 }
 
-class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
-  String? _selectedLanguage;
+class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScreen> {
 
-  final List<Map<String, dynamic>> _languages = [
+  final List<Map<String, dynamic>> _languages = [   // 👈 aqui
     {'name': 'Python', 'icon': 'assets/icon/python.png'},
     {'name': 'C++', 'icon': 'assets/icon/cpp.png'},
     {'name': 'HTML', 'icon': 'assets/icon/HTML.png'},
   ];
 
   Future<void> _onStartLearning() async {
-    if (_selectedLanguage == null) return;
+    final selectedLanguage = ref.read(languageProvider);
+    if (selectedLanguage == null) return;
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('language_selected', true);
-    await prefs.setString('selected_language', _selectedLanguage!);
+    await prefs.setString('selected_language', selectedLanguage);
 
     if (!mounted) return;
     Navigator.pushReplacementNamed(context, '/home');
@@ -35,6 +37,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
+  final selectedLanguage = ref.watch(languageProvider);
     return Scaffold(
       appBar: CustomAppBar(),
       body: Container(
@@ -73,11 +76,9 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                 ..._languages.map((lang) => LanguageButton(
                       name: lang['name'] as String,
                       iconPath: lang['icon'] as String,
-                      isSelected: _selectedLanguage == lang['name'],
+                      isSelected: selectedLanguage == lang['name'],
                       onTap: () {
-                        setState(() {
-                          _selectedLanguage = lang['name'] as String;
-                        });
+                       ref.read(languageProvider.notifier).selectLanguage(lang['name']);
                       },
                     )),
 
@@ -89,7 +90,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                   height: 45,
                   buttonColor: const Color(0xFFFFD647),
                   textColor: const Color(0xFF00346F),
-                  onPressed: _selectedLanguage == null ? null : _onStartLearning,
+                  onPressed: selectedLanguage == null ? null : _onStartLearning,
                 ),
 
                 const SizedBox(height: 40),
