@@ -5,12 +5,14 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/view/register/register.dart';
 import 'package:ucode/view/select_language/language_selection_screen.dart';
+import 'package:ucode/view/login/login_view.dart';
+import 'package:ucode/view/register/register_view.dart';
+import 'package:ucode/view/welcome/welcome_view.dart';
+
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await dotenv.load(fileName: ".env");
-
   await Supabase.initialize(
     url: dotenv.env['SUPABASE_URL']!,
     anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
@@ -23,11 +25,10 @@ Future<void> main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'ucode',
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -47,11 +48,13 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       routes: {
+        '/login': (_) => LoginScreen(onLoginSuccess: () => const MainScreen()),
         '/register': (_) => const RegisterPageView(),
         '/language':(_) => LanguageSelectionScreen(),
         '/home': (_) => const MainScreen(),
+        '/signIn': (_) => const WelcomeView(),
       },
-      home: RegisterPageView(),
+      home: WelcomeView(),
     );
   }
 }
