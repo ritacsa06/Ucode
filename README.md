@@ -137,8 +137,7 @@ At the end, it is good to add a rough indication of the value of the user story 
 ### Domain model
 
 <p align="center" justify="center">
-  <img src="assets/images/DomainModel.png" 
-  alt="The diagram represents the structure of the Ucode learning app. 
+  <img width="3198" height="1391" src="https://github.com/user-attachments/assets/9d4759fa-11df-48de-9893-8359ca5ab4fa" alt="The diagram represents the structure of the Ucode learning app. 
        Users learn programming languages through levels, lessons, and exercises. 
        Their progress is tracked per level and language, and badges can be earned as achievements."/>
 </p>
@@ -313,7 +312,7 @@ As part of our commitment to code quality, we documented the main issues identif
 
       
   <div align="center">
-      <img width="200" height="2532" alt="IMG_0698" src="https://github.com/user-attachments/assets/6c2725f4-a283-4b18-bcbc-05a1af0d736d" />
+      <img width="200" height="500" alt="IMG_0698" src="https://github.com/user-attachments/assets/6c2725f4-a283-4b18-bcbc-05a1af0d736d" />
     <p>
         <i>Vertical Prototype Snapschot</i>
     </p>
@@ -370,8 +369,126 @@ The final backlog reflects the result we obtained on our forms, where we focused
 #### 📦 Release Management
 * **[v1.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v1.0.0):** Includes the functional APK and the core navigation structure.
 
+#### Sprint Review: Sprint 0 🚀
+
+#### Overview
+
+Sprint 0 aimed to establish the foundation of the project by setting up the technical base, aligning the team, and defining the essential requirements. We are pleased to report that **100% of the proposed objectives were successfully completed**, fully meeting all expectations for this initial phase.
+
+---
+
+#### Sprint Goals
+
+For this initial cycle, the team committed to the following goals:
+
+- **Architecture Definition:**  
+  Structuring the project's foundation.
+
+- **Environment Setup:**  
+  Configuring Supabase, integrating it with Flutter, and setting up CI/CD tools.
+
+- **Initial UI/UX:**  
+  Designing the first critical interfaces (level path page).
+
+- **Requirements Gathering:**  
+  Detailing the main User Stories in the backlog.
+
+---
+
+#### Achieved Results
+
+We overcame initial technical challenges and delivered:
+
+- ✅ **Operational Database:**  
+  User, level, and language tables configured in Supabase with Row Level Security (RLS) applied.
+
+- ✅ **Riverpod Integration:**  
+  Implementation of providers for global state management.
+
+- ✅ **Functional Navigation:**  
+  Navigate to level path page.
+
+- ✅ **UI Componentization:**  
+  Creation of reusable and styled widgets (custom buttons and inputs).
+
+---
+
+#### Conclusion
+
+Sprint 0 was completed **with no pending items (carry-over)**. Delivering all planned requirements allows us to start Sprint 1 with a solid foundation, reducing technical risks and ensuring alignment with product needs.
+
+---
+
+#### 📌 Final Status
+**Successfully Completed**
+
+--- 
 
 ### Sprint 1
+
+#### Sprint Review: Sprint 1 🚀
+
+#### 1. Sprint Planning Summary
+
+Sprint 1 began with an in-person planning session, with guidance from the professor. Based on the *Yesterday's Weather* from Sprint 0 and the availability of reusable widgets, the team (5 members) committed to a total estimate of **75 story points**. Issues were prioritized and distributed, maintaining the practice of pairing on critical tasks.
+
+---
+
+#### 2. Product Increment Status (Definition of Done)
+
+We successfully delivered the core foundations of user access and the learning experience:
+
+- ✅ **User Management:**  
+  Login, Register, and Welcome Page fully functional and integrated.
+
+- ✅ **Onboarding Flow:**  
+  Automatic redirection to language selection after registration *(minor bugs identified for future fixes)*.
+
+- ✅ **Learning Engine (Practice):**  
+  Implementation of functional exercise pages by level.
+
+---
+
+#### 3. Flow Management and Velocity
+
+- **Work in Progress (WiP):**  
+  Strong control over workflow was maintained, ensuring no more than **5 Pull Requests (PRs)** were open simultaneously, in line with the policy of avoiding paused or scattered work.
+
+- **Velocity vs. Delivery:**  
+  Despite an optimistic plan of 75 points, the sprint ended with an overall delay. Items such as theory pages, lives logic, and progress persistence were not completed and will carry over to the next sprint.
+
+---
+
+#### 4. Sprint Retrospective (Critical Reflection)
+
+During the internal discussion:
+
+- **Problem Identification:**  
+  The team formally acknowledged the delay in the schedule.
+
+- **Analysis:**  
+  While WiP was well controlled, the complexity of gamification logic (lives and progress) was underestimated.
+
+- **Improvement Point:**  
+  The need to accelerate execution was discussed, but no immediate corrective impact was achieved during this sprint. This will be the **top priority at the start of Sprint 2**.
+
+---
+
+#### 5. Metrics Status (Dashboard)
+
+| Metric                     | Status        | Notes                                                                 |
+|--------------------------|--------------|----------------------------------------------------------------------|
+| Estimates                | Completed     | 75 total story points defined during Planning.                       |
+| WiP Control              | ✅ Excellent  | Maximum of 5 active PRs for 5 team members.                          |
+| Stakeholder Review       | ✅ Completed  | Demonstration of login and exercise pages.                           |
+| Product Increment        | ⚠️ Partial    | User features completed; gamification features still pending.        |
+
+---
+
+#### 6. Product Backlog of Sprint 1
+<img width="1470" height="956" alt="Captura de ecrã 2026-04-20, às 20 21 24" src="https://github.com/user-attachments/assets/7ec7990e-a7ce-4f0d-a143-73ab1d87e748" />
+
+
 
 ### Sprint 2
 
