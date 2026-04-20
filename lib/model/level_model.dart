@@ -15,7 +15,7 @@ class LevelModel {
     return LevelModel(
       id: map['id'] as String,
       languageId: map['language_id'] as String,
-      order: map['order'] as int,
+      order: map['level_order'] as int,
       experience: map['experience'] as int,
     );
   }

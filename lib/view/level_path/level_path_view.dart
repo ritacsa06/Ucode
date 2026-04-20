@@ -46,7 +46,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
       loading: () => Image.asset('assets/images/loadingPage.png'),
       error: (err, stack) => Scaffold(body: Center(child: Text('ERRO: $err'))),
       data: (language) {
-        final languageName = language.$2;
+        final languageName = language.name;
 
         return levels.when(
           loading: () => Image.asset('assets/images/loadingPage.png'),
@@ -123,7 +123,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                       SizedBox(height: 28),
                       ...List.generate(10, (index) {
                         int level = index + 1;
-                        final bool isLocked = currentLevel > level;
+                        final bool isLocked = currentLevel.order < level;
 
                         Alignment align = Alignment.center;
                         if (level % 4 == 2) align = const Alignment(-0.5, 0);
@@ -135,8 +135,8 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                             alignment: align,
                             child: Button(
                               level: level,
-                              isCompleted: level < currentLevel,
-                              isCurrentLevel: level == currentLevel,
+                              isCompleted: level < currentLevel.order,
+                              isCurrentLevel: level == currentLevel.order,
                               onPressed: () {
                                 if (!isLocked) {
                                   Navigator.pushNamed(

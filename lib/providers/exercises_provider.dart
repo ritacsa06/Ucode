@@ -13,17 +13,17 @@ final exercisesProvider =
       final response = await supabase
           .from('exercises')
           .select('''
-        id, 
-        type, 
-        problem_statement, 
-        content,
-        level_id,
-        levels!inner(
-          order,
-          languages!inner(name)
-        )
-      ''')
-          .eq('levels.order', args.levelOrder)
+      id, 
+      type, 
+      problem_statement, 
+      content,
+      level_id,
+      levels!inner(
+        level_order, 
+        languages!inner(name)
+      )
+    ''')
+          .eq('levels.level_order', args.levelOrder)
           .eq('levels.languages.name', args.languageName)
           .limit(5);
 

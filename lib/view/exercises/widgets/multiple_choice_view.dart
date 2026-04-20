@@ -45,6 +45,7 @@ class _MultipleChoiceViewState extends State<MultipleChoiceView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 60),
+                  Spacer(),
                   Text(
                     widget.exercise.problemStatement,
                     style: GoogleFonts.poppins(

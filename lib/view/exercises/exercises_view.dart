@@ -23,6 +23,8 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
         curve: Curves.easeInOut,
       );
     } else {
+      ref.invalidate(currentUserLevelProvider);
+      
       Navigator.pushNamed(context, '/home');
     }
   }
