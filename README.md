@@ -325,7 +325,12 @@ As part of our commitment to code quality, we documented the main issues identif
   https://github.com/user-attachments/assets/f105bef4-909c-4c0d-a14b-abd0e09a5306
 
 
-       
+---
+
+## 🤖 AI Collaboration
+This project follows a collaborative development model with AI assistance. Detailed documentation of tools used, specific challenges solved, and PBI tracking can be found in the [AI Collaboration Log](docs/mockups/AI_collaboration.md).
+
+All AI-assisted commits are labeled with `[MisterAI]`.      
 
 ---
 
