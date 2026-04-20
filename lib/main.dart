@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
+import 'package:ucode/model/level_model.dart';
 import 'package:ucode/view/exercises/exercises_view.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/register/register_view.dart';
@@ -61,7 +62,7 @@ class MyApp extends StatelessWidget {
         }
 
         if (settings.name == '/exercises') {
-          final args = settings.arguments as ({int level, String language});
+          final args = settings.arguments as ({LevelModel level, String language});
 
           return MaterialPageRoute(
             builder: (context) =>

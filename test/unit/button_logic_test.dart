@@ -5,7 +5,7 @@ import 'package:ucode/view/level_path/widgets/button.dart';
 void main() {
   group('Button Logic Unit Tests', () {
     test('Must return green for the current level', () {
-      const button = Button(level: 1, isCompleted: false, isCurrentLevel: true);
+      const button = Button(level: 1, isCompleted: false, isCurrentLevel: true, onPressed: () {  },);
       expect(button.getTextColor(), Colors.green);
     });
 

@@ -17,11 +17,11 @@ class Button extends StatelessWidget {
 
   Color getTextColor() {
     if (isCurrentLevel) {
-      return Colors.green;
+      return Color.fromRGBO(28, 69, 56, 1.0);
     } else if (!isCompleted) {
       return Colors.grey[800]!; // Agora podes usar qualquer tom!
     }
-    return Colors.amber;
+    return Color.fromRGBO(176, 105, 6, 1.0);
   }
 
   MaterialColor getButtonColor() {

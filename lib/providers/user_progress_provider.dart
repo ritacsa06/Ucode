@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:ucode/model/level_model.dart';
+import 'package:ucode/providers/current_language_provider.dart';
+import 'package:ucode/providers/current_user_level_provider.dart';
 
 class UserProgressProvider extends Notifier<AsyncValue<void>> {
   @override
@@ -20,7 +22,26 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
         'user_id': userId,
         'level_id': level.id,
         'completed': true,
-      });
+      },
+      onConflict: 'user_id,level_id',
+      );
+
+
+      final userLangData = await supabase
+          .from('user_languages')
+          .select('xp')
+          .eq('user_id', userId)
+          .eq('language_id', level.languageId)
+          .maybeSingle();
+
+      if(userLangData != null)
+      {int currentXp = (userLangData['xp'] ?? 0) as int;
+
+      await supabase
+          .from('user_languages')
+          .update({'xp': currentXp + level.experience})
+          .eq('user_id', userId)
+          .eq('language_id', level.languageId);}
 
       final nextLevelResponse = await supabase
           .from('levels')
@@ -36,8 +57,13 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
           'user_id': userId,
           'level_id': nextLevelId,
           'completed': false,
-        });
+        },
+        onConflict: 'user_id,level_id',
+        );
       }
+
+      ref.invalidate(currentUserLevelProvider);
+      ref.invalidate(currentLanguageProvider);
 
       state = AsyncData(null);
     } catch (error) {

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ucode/model/level_model.dart';
+import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/providers/exercises_provider.dart';
+import 'package:ucode/providers/user_progress_provider.dart';
 import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';
 
 class ExercisesView extends ConsumerStatefulWidget {
   const ExercisesView({super.key, required this.level, required this.language});
 
-  final int level;
+  final LevelModel level;
   final String language;
 
   @override
@@ -16,16 +19,24 @@ class ExercisesView extends ConsumerStatefulWidget {
 class _ExercisesViewState extends ConsumerState<ExercisesView> {
   final PageController _pageController = PageController();
 
-  void _goToNextPage(int currentIndex, int totalItems) {
+  void _goToNextPage(int currentIndex, int totalItems) async {
     if (currentIndex < totalItems - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 400),
         curve: Curves.easeInOut,
       );
     } else {
-      ref.invalidate(currentUserLevelProvider);
+      try {
+      debugPrint("Finalizando nível: ${widget.level.order}");
       
-      Navigator.pushNamed(context, '/home');
+      await ref.read(userProgressNotifierProvider.notifier).updateLevel(widget.level);
+      
+      if (mounted) {
+        Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+      }
+    } catch (e) {
+      debugPrint("Erro ao atualizar progresso: $e");
+    }
     }
   }
 
@@ -33,7 +44,7 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
   Widget build(BuildContext context) {
     final exercisesData = ref.watch(
       exercisesProvider((
-        levelOrder: widget.level,
+        levelOrder: widget.level.order,
         languageName: widget.language,
       )),
     );
