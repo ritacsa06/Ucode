@@ -63,7 +63,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           !next.hasError &&
           next.hasValue &&
           previous?.isLoading == true) {
-        Navigator.pushReplacementNamed(context, '/select_language');
+        Navigator.pushReplacementNamed(context, '/home');
       }
     });
 
