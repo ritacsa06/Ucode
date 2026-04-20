@@ -28,7 +28,6 @@
 
 ### 🐛 Known Issues / Bugs (Fixed/Known Issues)
 - **Navigation Bug:** Page stacking issue identified (incorrect use of `pushNamed`). To be fixed in the next Sprint using `pushReplacement`.
-- **Progress Persistence:** User progress across different languages shows synchronization issues.
 - **Gamification:** Theory pages and lives system postponed to Sprint 2 due to implementation delays.
 
 ### 📦 Documentation
