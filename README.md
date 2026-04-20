@@ -485,7 +485,43 @@ During the internal discussion:
 
 ---
 
-#### 6. Product Backlog of Sprint 1
+#### 8. 🐞 Bug Report & Technical Impediments (Sprint 1)
+
+During the development of core features, two critical issues were identified that impact both user experience and data integrity:
+
+---
+
+##### 1. Progress Persistence Failure (Cross-Language)
+
+It was detected that user progress (completed levels and current state) is not being properly persisted in Supabase when switching languages.
+
+- **Impact:**  
+  Users lose track of their progress when switching between technologies (e.g., from Python to C++), resulting in an inconsistent learning experience.
+
+- **Probable Cause:**  
+  Lack of synchronization in the upsert operation on the `user_levels` table or missing RLS (Row Level Security) policies allowing updates to existing records during context switching.
+
+---
+
+##### 2. Navigation Stack Management (Memory Leak / UX Issue)
+
+Navigation between the language selection screen and the Home screen is currently handled using `Navigator.pushNamed`, which is unnecessarily stacking pages in the navigation stack.
+
+- **Impact:**  
+  Users are able to navigate back to configuration screens that should no longer be accessible, and it may also lead to unnecessary memory usage.
+
+- **Proposed Solution:**  
+  Replace current navigation calls with:
+  - `Navigator.pushReplacementNamed`, or  
+  - `Navigator.pushNamedAndRemoveUntil`  
+
+  This ensures the navigation stack is properly cleared after the initial selection, keeping only the Home screen as the base.
+
+---
+
+---
+
+#### 7. Product Backlog of Sprint 1
 <img width="1470" height="956" alt="Captura de ecrã 2026-04-20, às 20 21 24" src="https://github.com/user-attachments/assets/7ec7990e-a7ce-4f0d-a143-73ab1d87e748" />
 
 
