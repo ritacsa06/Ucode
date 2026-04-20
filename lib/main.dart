@@ -5,8 +5,9 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/view/exercises/exercises_view.dart';
-import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/register/register_view.dart';
+import 'package:ucode/view/select_language/language_selection_screen.dart';
+import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
 
 final Map<String, WidgetBuilder> simpleRoutes = {
@@ -14,6 +15,7 @@ final Map<String, WidgetBuilder> simpleRoutes = {
   '/register': (context) => const RegisterPageView(),
   '/home': (context) => const MainScreen(),
   '/signIn': (context) => const WelcomeView(),
+  '/select_language': (context) => const LanguageSelectionScreen(),
 };
 
 Future<void> main() async {

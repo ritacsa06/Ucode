@@ -16,11 +16,14 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
     final supabase = Supabase.instance.client;
 
     try {
-      // final userId = '232bb686-96bd-4b6f-bc12-ca6f3987be1b';
-      final testerIdcpp = '0f5ef646-55d4-4ef8-9946-6269a9d8d4a1';
+      final userId = supabase.auth.currentUser?.id;
+
+      if (userId == null) {
+        throw Exception('Utilizador não autenticado no Supabase');
+      }
 
       await supabase.from('user_levels').upsert({
-        'user_id': testerIdcpp,
+        'user_id': userId,
         'level_id': level.id,
         'completed': true,
       }, onConflict: 'user_id,level_id');
@@ -28,7 +31,7 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
       final userLangData = await supabase
           .from('user_languages')
           .select('xp')
-          .eq('user_id', testerIdcpp)
+          .eq('user_id', userId)
           .eq('language_id', level.languageId)
           .maybeSingle();
 
@@ -38,7 +41,7 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
         await supabase
             .from('user_languages')
             .update({'xp': currentXp + level.experience})
-            .eq('user_id', testerIdcpp)
+            .eq('user_id', userId)
             .eq('language_id', level.languageId);
       }
 
@@ -53,7 +56,7 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
         final nextLevelId = nextLevelResponse['id'];
 
         await supabase.from('user_levels').upsert({
-          'user_id': testerIdcpp,
+          'user_id': userId,
           'level_id': nextLevelId,
           'completed': false,
         }, onConflict: 'user_id,level_id');
@@ -63,8 +66,8 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
       ref.invalidate(currentLanguageProvider);
 
       state = AsyncData(null);
-    } catch (error) {
-      state = AsyncError('Error updating level', StackTrace.current);
+    } catch (error, stack) {
+      state = AsyncError(error, stack);
     }
   }
 }

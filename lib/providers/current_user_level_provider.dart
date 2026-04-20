@@ -6,8 +6,11 @@ import 'package:ucode/providers/current_language_provider.dart';
 
 final currentUserLevelProvider = FutureProvider<LevelModel>((ref) async {
   final supabase = Supabase.instance.client;
-  //final testerId = '232bb686-96bd-4b6f-bc12-ca6f3987be1b';
-  final testerIdcpp = '0f5ef646-55d4-4ef8-9946-6269a9d8d4a1';
+  final userId = supabase.auth.currentUser?.id;
+
+  if (userId == null) {
+    throw Exception('Utilizador não autenticado no Supabase');
+  }
 
   final LanguageModel language = await ref.watch(
     currentLanguageProvider.future,
@@ -24,7 +27,7 @@ final currentUserLevelProvider = FutureProvider<LevelModel>((ref) async {
         experience
       )
     ''')
-      .eq('user_id', testerIdcpp)
+      .eq('user_id', userId)
       .eq('levels.language_id', language.id)
       .order('level_order', referencedTable: 'levels', ascending: true);
 
