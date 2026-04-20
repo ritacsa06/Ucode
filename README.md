@@ -491,19 +491,7 @@ During the development of core features, two critical issues were identified tha
 
 ---
 
-##### 1. Progress Persistence Failure (Cross-Language)
-
-It was detected that user progress (completed levels and current state) is not being properly persisted in Supabase when switching languages.
-
-- **Impact:**  
-  Users lose track of their progress when switching between technologies (e.g., from Python to C++), resulting in an inconsistent learning experience.
-
-- **Probable Cause:**  
-  Lack of synchronization in the upsert operation on the `user_levels` table or missing RLS (Row Level Security) policies allowing updates to existing records during context switching.
-
----
-
-##### 2. Navigation Stack Management (Memory Leak / UX Issue)
+##### 1. Navigation Stack Management (Memory Leak / UX Issue)
 
 Navigation between the language selection screen and the Home screen is currently handled using `Navigator.pushNamed`, which is unnecessarily stacking pages in the navigation stack.
 
