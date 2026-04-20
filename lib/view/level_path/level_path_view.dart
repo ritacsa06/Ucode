@@ -149,10 +149,12 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
 
                             // Lógica de alinhamento em "S"
                             Alignment align = Alignment.center;
-                            if (levelItem.order % 4 == 2)
+                            if (levelItem.order % 4 == 2) {
                               align = const Alignment(-0.5, 0);
-                            if (levelItem.order % 4 == 0)
+                            }
+                            if (levelItem.order % 4 == 0) {
                               align = const Alignment(0.5, 0);
+                            }
 
                             return Padding(
                               padding: const EdgeInsets.symmetric(vertical: 20),
@@ -178,7 +180,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                                 ),
                               ),
                             );
-                          }).toList(),
+                          }),
                           const SizedBox(height: 100),
                         ],
                       ),

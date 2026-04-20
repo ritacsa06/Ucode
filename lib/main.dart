@@ -70,6 +70,7 @@ class MyApp extends StatelessWidget {
                 ExercisesView(level: args.level, language: args.language),
           );
         }
+        return null;
       },
       home: WelcomeView(),
     );

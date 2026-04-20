@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/model/level_model.dart';
-import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/providers/exercises_provider.dart';
 import 'package:ucode/providers/user_progress_provider.dart';
 import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';

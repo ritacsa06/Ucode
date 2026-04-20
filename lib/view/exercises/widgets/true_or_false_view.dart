@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/model/exercises_model.dart';
-import 'package:ucode/view/exercises/widgets/custom_option_button.dart';
 import 'package:ucode/view/exercises/widgets/true_or_false_option_button.dart';
 import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/widgets/custom_button.dart';
@@ -57,9 +56,7 @@ class _TrueOrFalseViewState extends State<TrueOrFalseView> {
                   ),
                   SizedBox(height: 40),
                   Row(
-                    children: List.generate(2, (
-                      index,
-                    ) {
+                    children: List.generate(2, (index) {
                       final isSelected = _selectedIndex == index;
                       return Expanded(
                         child: Padding(
