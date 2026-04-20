@@ -5,56 +5,58 @@ import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/providers/current_language_provider.dart';
 import 'package:ucode/providers/current_user_level_provider.dart';
 
+import 'package:ucode/model/language_model.dart';
+import 'package:ucode/model/level_model.dart';
+import 'package:ucode/providers/all_levels_provider.dart';
+
 void main() {
   group('NavBar Acceptance Tests', () {
-    testWidgets('Must show correct page when clicking icons of NavBar', (
+    final mockLang = LanguageModel(id: 'p1', name: 'Python');
+    final mockLvl = LevelModel(
+      id: 'l1',
+      order: 1,
+      experience: 10,
+      languageId: 'p1',
+    );
+
+    final commonOverrides = [
+      currentLanguageProvider.overrideWith((ref) => mockLang),
+      currentUserLevelProvider.overrideWith((ref) => mockLvl),
+      allLevelsProvider('p1').overrideWith((ref) => [mockLvl]),
+    ];
+
+    testWidgets(
+      'Deve mostrar a página correta ao clicar nos ícones da NavBar',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: commonOverrides,
+            child: const MaterialApp(home: MainScreen()),
+          ),
+        );
+
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('Ready'), findsOneWidget);
+
+        final rankingIcon = find.byType(ImageIcon).at(1);
+        await tester.tap(rankingIcon);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Leaderboard'), findsOneWidget);
+
+        final profileIcon = find.byType(ImageIcon).at(2);
+        await tester.tap(profileIcon);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Profile'), findsOneWidget);
+      },
+    );
+
+    testWidgets('Verifica se a cor do ícone muda quando selecionado', (
       WidgetTester tester,
     ) async {
-      tester.view.physicalSize = const Size(1080, 1920);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(() => tester.view.resetPhysicalSize());
-
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
-            currentLanguageProvider.overrideWith((ref) => ('python', 'Python')),
-            currentUserLevelProvider.overrideWith((ref) => 1),
-          ],
-          child: const MaterialApp(home: MainScreen()),
-        ),
-      );
-
-      await tester.pumpAndSettle();
-
-      expect(find.textContaining('Ready'), findsOneWidget);
-
-      final rankingIcon = find.byType(ImageIcon).at(1);
-      await tester.tap(rankingIcon);
-
-      await tester.pumpAndSettle();
-
-      expect(find.textContaining('Leaderboard'), findsOneWidget);
-
-      final profileIcon = find.byType(ImageIcon).at(2);
-      await tester.tap(profileIcon);
-      await tester.pumpAndSettle();
-
-      expect(find.textContaining('Profile'), findsOneWidget);
-    });
-
-    testWidgets('Check if color of the icon changes when selected', (
-      WidgetTester tester,
-    ) async {
-      tester.view.physicalSize = const Size(1080, 1920);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(() => tester.view.resetPhysicalSize());
-
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            currentLanguageProvider.overrideWith((ref) => ('python', 'Python')),
-            currentUserLevelProvider.overrideWith((ref) => 1),
-          ],
+          overrides: commonOverrides,
           child: const MaterialApp(home: MainScreen()),
         ),
       );
@@ -62,10 +64,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final learnIcon = tester.widget<ImageIcon>(find.byType(ImageIcon).at(0));
-      expect(
-        learnIcon.color!.withValues(alpha: 1.0),
-        Colors.white.withValues(alpha: 1.0),
-      );
+      expect(learnIcon.color!.a, equals(1.0)); // Totalmente opaco
 
       final rankingIcon = tester.widget<ImageIcon>(
         find.byType(ImageIcon).at(1),

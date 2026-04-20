@@ -3,14 +3,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
+import 'package:ucode/model/level_model.dart';
+import 'package:ucode/view/exercises/exercises_view.dart';
 import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/select_language/language_selection_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
 
+final Map<String, WidgetBuilder> simpleRoutes = {
+  '/login': (context) => LoginScreen(onLoginSuccess: () => const MainScreen()),
+  '/register': (context) => const RegisterPageView(),
+  '/home': (context) => const MainScreen(),
+  '/signIn': (context) => const WelcomeView(),
+};
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await dotenv.load(fileName: ".env");
+
   await Supabase.initialize(
     url: dotenv.env['SUPABASE_URL']!,
     anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
@@ -23,10 +34,11 @@ Future<void> main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ucode',
+      title: 'Flutter Demo',
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -45,12 +57,21 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      routes: {
-        '/login': (_) => LoginScreen(onLoginSuccess: () => const MainScreen()),
-        '/register': (_) => const RegisterPageView(),
-        '/language': (_) => LanguageSelectionScreen(),
-        '/home': (_) => const MainScreen(),
-        '/signIn': (_) => const WelcomeView(),
+      onGenerateRoute: (settings) {
+        if (simpleRoutes.containsKey(settings.name)) {
+          return MaterialPageRoute(builder: simpleRoutes[settings.name]!);
+        }
+
+        if (settings.name == '/exercises') {
+          final args =
+              settings.arguments as ({LevelModel level, String language});
+
+          return MaterialPageRoute(
+            builder: (context) =>
+                ExercisesView(level: args.level, language: args.language),
+          );
+        }
+        return null;
       },
       home: WelcomeView(),
     );
