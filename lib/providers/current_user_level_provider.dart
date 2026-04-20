@@ -8,9 +8,9 @@ final currentUserLevelProvider = FutureProvider<LevelModel>((ref) async {
   final supabase = Supabase.instance.client;
   final userId = supabase.auth.currentUser?.id;
 
-      if (userId == null) {
-        throw Exception('Utilizador não autenticado no Supabase');
-      }
+  if (userId == null) {
+    throw Exception('Utilizador não autenticado no Supabase');
+  }
 
   final LanguageModel language = await ref.watch(
     currentLanguageProvider.future,

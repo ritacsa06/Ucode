@@ -7,9 +7,9 @@ final currentLanguageProvider = FutureProvider<LanguageModel>((ref) async {
 
   final userId = supabase.auth.currentUser?.id;
 
-      if (userId == null) {
-        throw Exception('Utilizador não autenticado no Supabase');
-      }
+  if (userId == null) {
+    throw Exception('Utilizador não autenticado no Supabase');
+  }
 
   final data = await supabase
       .from('users')

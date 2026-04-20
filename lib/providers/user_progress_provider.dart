@@ -67,7 +67,6 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
 
       state = AsyncData(null);
     } catch (error, stack) {
-      print('DEBUG PROGRESS: $error');
       state = AsyncError(error, stack);
     }
   }

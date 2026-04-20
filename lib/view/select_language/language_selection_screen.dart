@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ucode/providers/language_selection_provider.dart';
 import 'package:ucode/view/select_language/widgets/language_button.dart';
-import 'package:ucode/widgets/app_bar.dart';
 import 'package:ucode/widgets/custom_button.dart';
-import 'package:ucode/providers/language_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class LanguageSelectionScreen extends ConsumerStatefulWidget {
@@ -42,13 +39,10 @@ class _LanguageSelectionScreenState
     if (_selectedIndex == null) return;
     final selectedLangId = _languages[_selectedIndex!]['id'].toString();
 
-    debugPrint('1. Vai iniciar a chamada ao provider...');
-
     try {
       await ref
           .read(languageSelectionProvider.notifier)
           .selectInitialLanguage(selectedLangId);
-      debugPrint('2. Chamada ao provider concluída!');
     } catch (e) {
       debugPrint('Erro apanhado no catch: $e');
     }
@@ -57,10 +51,7 @@ class _LanguageSelectionScreenState
 
     final state = ref.read(languageSelectionProvider);
 
-    debugPrint('3. Estado atual: ${state.runtimeType}');
-
     if (!state.hasError) {
-      debugPrint('4. A tentar navegar para /home...');
       Navigator.pushReplacementNamed(context, '/home');
     } else {
       debugPrint('Erro no estado: ${state.error}');
@@ -97,7 +88,6 @@ class _LanguageSelectionScreenState
                 ),
                 const SizedBox(height: 60),
 
-                // Lista de botões usando o index local
                 ...List.generate(_languages.length, (index) {
                   final lang = _languages[index];
                   return Padding(
@@ -116,7 +106,6 @@ class _LanguageSelectionScreenState
                 }),
 
                 const SizedBox(height: 80),
-                // Botão de submissão
                 CustomButton(
                   text: 'Start Learning',
                   width: 327,
