@@ -16,7 +16,7 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
     final supabase = Supabase.instance.client;
 
     try {
-      final userId = '232bb686-96bd-4b6f-bc12-ca6f3987be1b';
+      // final userId = '232bb686-96bd-4b6f-bc12-ca6f3987be1b';
       final testerIdcpp = '0f5ef646-55d4-4ef8-9946-6269a9d8d4a1';
 
       await supabase.from('user_levels').upsert({
