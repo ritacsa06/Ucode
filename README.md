@@ -287,41 +287,18 @@ We implemented a robust **GitHub Actions Workflow** that triggers on every push 
 
 ## 📱 Vertical Prototype
 
-To validate our architectural, design, and technological decisions, we implemented a "thin vertical slice" of the **uCode Learning Experience**. 
-
-* **Feature Implemented:** The **Dynamic Level Path (The "Snake")**. This is the core engine of our app, where users visualize their progress through different programming languages.
-* **Technologies Integrated:** * **Flutter (UI):** Custom widgets for the level progression map.
-    * **Riverpod (State Management):** Reactive providers for level states (`Locked`, `Unlocked`, `Completed`) and selected languages.
-    * **Architecture:** Clean separation between UI components and business logic, verified by automated tests.
-
-### 🐛 Bug Tracking, Fixes & Improvements
-
-As part of our commitment to code quality, we documented the main issues identified during the development of this Vertical Prototype and the respective improvements implemented.
-
-| Type | Description | Resolution / Status |
-| :--- | :--- | :--- |
-| **Bug** | **NavBar visibility on Loading Screen:** The navigation bar appears overlaying the initial loading animation. | **Status:** Identified. To be resolved in Sprint 1 by implementing a conditional visibility logic based on the app's initialization state. |
-| **Bug** | **Icon Overflow:** NavBar icons were causing overflow errors on smaller device screens (e.g., Nexus 5). | **Fixed:** Replaced fixed dimensions with `Flexible` widgets and standardized `ImageIcon` sizing. |
-| **Defect** | **Navigation State Loss:** Switching between tabs (Home/Profile) was resetting the scroll position of the Level Path. | **Fixed:** Implemented `IndexedStack` in `MainScreen` to persist the state of all tabs in memory. |
-| **Fix** | **Test Environment Mismatch:** Widget tests were failing in GitHub Actions due to default headless resolution. | **Fixed:** Added explicit `tester.view.physicalSize` configuration to the test setup to simulate real devices. |
-| **Improvement** | **State Management Refactoring:** Hardcoded language and level data were making the UI rigid. | **Improved:** Migrated to a reactive architecture using **Riverpod Providers** for dynamic data flow. |
-| **Improvement** | **Modern Color API:** The project was using deprecated opacity methods for icon states. | **Improved:** Updated to the latest Flutter 3.27+ `withValues` API for better performance and consistency. |
-
-
-* **Snapshot & Demo:**
-
-      
-  <div align="center">
-      <img width="200" height="500" alt="IMG_0698" src="https://github.com/user-attachments/assets/6c2725f4-a283-4b18-bcbc-05a1af0d736d" />
-    <p>
-        <i>Vertical Prototype Snapschot</i>
-    </p>
-    </div>
-
+See all info on Release section on GitHub
             
   **Demo Presentation**
   
-  https://github.com/user-attachments/assets/f105bef4-909c-4c0d-a14b-abd0e09a5306
+
+
+https://github.com/user-attachments/assets/69860654-9136-4d1a-a9f6-f57e805e3095
+
+
+https://github.com/user-attachments/assets/c06c91b9-8509-4805-8114-4c9b3be3d3ac
+
+
 
 
 ---
@@ -485,7 +462,7 @@ During the internal discussion:
 
 ---
 
-#### 8. 🐞 Bug Report & Technical Impediments (Sprint 1)
+#### 6. 🐞 Bug Report & Technical Impediments (Sprint 1)
 
 During the development of core features, two critical issues were identified that impact both user experience and data integrity:
 
@@ -507,11 +484,11 @@ Navigation between the language selection screen and the Home screen is currentl
 
 ---
 
----
-
 #### 7. Product Backlog of Sprint 1
-<img width="1470" height="956" alt="Captura de ecrã 2026-04-20, às 20 21 24" src="https://github.com/user-attachments/assets/7ec7990e-a7ce-4f0d-a143-73ab1d87e748" />
+<img width="1470" height="956" alt="Captura de ecrã 2026-04-20, às 22 14 55" src="https://github.com/user-attachments/assets/409de67b-ae31-439a-b5db-e6ba9dd0491b" />
 
+#### 📦 Release Management
+* **[v2.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v2.0.0):** Includes the functional APK and the core navigation structure.
 
 
 ### Sprint 2
