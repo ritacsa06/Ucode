@@ -7,19 +7,21 @@ class Button extends StatelessWidget {
     required this.level,
     required this.isCompleted,
     required this.isCurrentLevel,
+    required this.onPressed,
   });
 
   final int level;
   final bool isCompleted;
   final bool isCurrentLevel;
+  final Function() onPressed;
 
   Color getTextColor() {
     if (isCurrentLevel) {
-      return Colors.green;
+      return Color.fromRGBO(28, 69, 56, 1.0);
     } else if (!isCompleted) {
       return Colors.grey[800]!; // Agora podes usar qualquer tom!
     }
-    return Colors.amber;
+    return Color.fromRGBO(176, 105, 6, 1.0);
   }
 
   MaterialColor getButtonColor() {
@@ -34,7 +36,7 @@ class Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.transparent,
         shadowColor: Colors.transparent,

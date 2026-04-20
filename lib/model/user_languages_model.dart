@@ -16,7 +16,7 @@ class UserLanguagesModel {
       id: map['id'] as String,
       userId: map['user_id'] as String,
       languageId: map['language_id'] as String,
-      xp: map['xp'] as int,
+      xp: (map['xp'] ?? 0) as int,
     );
   }
 }
