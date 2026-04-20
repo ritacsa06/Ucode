@@ -10,8 +10,11 @@ class LanguageSelectionNotifier extends Notifier<AsyncValue<void>> {
     final supabase = Supabase.instance.client;
 
     try {
-      final userId = '232bb686-96bd-4b6f-bc12-ca6f3987be1b';
-      final testerIdcpp = '0f5ef646-55d4-4ef8-9946-6269a9d8d4a1';
+      final userId = supabase.auth.currentUser?.id;
+
+      if (userId == null) {
+        throw Exception('Utilizador não autenticado no Supabase');
+      }
 
       await supabase
           .from('users')
@@ -21,7 +24,7 @@ class LanguageSelectionNotifier extends Notifier<AsyncValue<void>> {
       final existingProgress = await supabase
           .from('user_levels')
           .select('id, levels!inner(language_id)')
-          .eq('user_id', testerIdcpp)
+          .eq('user_id', userId)
           .eq('levels.language_id', langId)
           .limit(1)
           .maybeSingle();
@@ -35,7 +38,7 @@ class LanguageSelectionNotifier extends Notifier<AsyncValue<void>> {
             .single();
 
         await supabase.from('user_levels').insert({
-          'user_id': testerIdcpp,
+          'user_id': userId,
           'level_id': firstLevel['id'],
           'completed': false,
         });
@@ -43,7 +46,7 @@ class LanguageSelectionNotifier extends Notifier<AsyncValue<void>> {
 
       state = const AsyncData(null);
     } catch (e, stack) {
-      state = AsyncError('Erro ao trocar de língua', stack);
+      state = AsyncError(e, stack);
     }
   }
 }

@@ -5,9 +5,10 @@ class LanguageButton extends StatelessWidget {
   final String name;
   final String iconPath;
   final bool isSelected;
-  final VoidCallback onTap;
+  final Function()? onTap;
 
-  const LanguageButton({super.key, 
+  const LanguageButton({
+    super.key,
     required this.name,
     required this.iconPath,
     required this.isSelected,
