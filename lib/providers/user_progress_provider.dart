@@ -17,31 +17,30 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
 
     try {
       final userId = '232bb686-96bd-4b6f-bc12-ca6f3987be1b';
+        final testerIdcpp = '0f5ef646-55d4-4ef8-9946-6269a9d8d4a1';
 
       await supabase.from('user_levels').upsert({
-        'user_id': userId,
+        'user_id': testerIdcpp,
         'level_id': level.id,
         'completed': true,
-      },
-      onConflict: 'user_id,level_id',
-      );
-
+      }, onConflict: 'user_id,level_id');
 
       final userLangData = await supabase
           .from('user_languages')
           .select('xp')
-          .eq('user_id', userId)
+          .eq('user_id', testerIdcpp)
           .eq('language_id', level.languageId)
           .maybeSingle();
 
-      if(userLangData != null)
-      {int currentXp = (userLangData['xp'] ?? 0) as int;
+      if (userLangData != null) {
+        int currentXp = (userLangData['xp'] ?? 0) as int;
 
-      await supabase
-          .from('user_languages')
-          .update({'xp': currentXp + level.experience})
-          .eq('user_id', userId)
-          .eq('language_id', level.languageId);}
+        await supabase
+            .from('user_languages')
+            .update({'xp': currentXp + level.experience})
+            .eq('user_id', testerIdcpp)
+            .eq('language_id', level.languageId);
+      }
 
       final nextLevelResponse = await supabase
           .from('levels')
@@ -54,12 +53,10 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
         final nextLevelId = nextLevelResponse['id'];
 
         await supabase.from('user_levels').upsert({
-          'user_id': userId,
+          'user_id': testerIdcpp,
           'level_id': nextLevelId,
           'completed': false,
-        },
-        onConflict: 'user_id,level_id',
-        );
+        }, onConflict: 'user_id,level_id');
       }
 
       ref.invalidate(currentUserLevelProvider);

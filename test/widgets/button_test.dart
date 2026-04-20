@@ -8,9 +8,14 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: Scaffold(
-            body: Button(level: 5, isCompleted: false, isCurrentLevel: true),
+            body: Button(
+              level: 5,
+              isCompleted: false,
+              isCurrentLevel: true,
+              onPressed: () {},
+            ),
           ),
         ),
       );
@@ -23,9 +28,14 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: Scaffold(
-            body: Button(level: 1, isCompleted: true, isCurrentLevel: false),
+            body: Button(
+              level: 1,
+              isCompleted: true,
+              isCurrentLevel: false,
+              onPressed: () {},
+            ),
           ),
         ),
       );
@@ -37,9 +47,14 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: Scaffold(
-            body: Button(level: 10, isCompleted: false, isCurrentLevel: false),
+            body: Button(
+              level: 10,
+              isCompleted: false,
+              isCurrentLevel: false,
+              onPressed: () {},
+            ),
           ),
         ),
       );

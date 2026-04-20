@@ -62,7 +62,8 @@ class MyApp extends StatelessWidget {
         }
 
         if (settings.name == '/exercises') {
-          final args = settings.arguments as ({LevelModel level, String language});
+          final args =
+              settings.arguments as ({LevelModel level, String language});
 
           return MaterialPageRoute(
             builder: (context) =>

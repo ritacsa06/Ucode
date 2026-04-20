@@ -39,142 +39,157 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
   }
 
   @override
-Widget build(BuildContext context) {
-  final currentLanguageAsync = ref.watch(currentLanguageProvider);
-  final currentLevelAsync = ref.watch(currentUserLevelProvider);
+  Widget build(BuildContext context) {
+    final currentLanguageAsync = ref.watch(currentLanguageProvider);
+    final currentLevelAsync = ref.watch(currentUserLevelProvider);
 
-  return currentLanguageAsync.when(
-    loading: () => Image.asset('assets/images/loadingPage.png'),
-    error: (err, stack) => Scaffold(body: Center(child: Text('ERRO: $err'))),
-    data: (language) {
-      final languageName = language.name;
-      final levelsListAsync = ref.watch(allLevelsProvider(language.id));
+    return currentLanguageAsync.when(
+      loading: () => Image.asset('assets/images/loadingPage.png'),
+      error: (err, stack) => Scaffold(body: Center(child: Text('ERRO: $err'))),
+      data: (language) {
+        final languageName = language.name;
+        final levelsListAsync = ref.watch(allLevelsProvider(language.id));
 
-      return currentLevelAsync.when(
-        loading: () => Image.asset('assets/images/loadingPage.png'),
-        error: (err, stack) => Scaffold(body: Center(child: Text('ERRO: $err'))),
-        data: (currentLevel) {
-          
-          return levelsListAsync.when(
-            loading: () => Image.asset('assets/images/loadingPage.png'),
-            error: (err, stack) => Scaffold(body: Center(child: Text('ERRO: $err'))),
-            data: (allLevels) { 
-              return Scaffold(
-                extendBody: true,
-                appBar: CustomAppBar(),
-                body: Container(
-                  width: double.infinity,
-                  height: double.infinity,
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage('assets/images/snakeBackground.png'),
-                      fit: BoxFit.cover,
+        return currentLevelAsync.when(
+          loading: () => Image.asset('assets/images/loadingPage.png'),
+          error: (err, stack) =>
+              Scaffold(body: Center(child: Text('ERRO: $err'))),
+          data: (currentLevel) {
+            return levelsListAsync.when(
+              loading: () => Image.asset('assets/images/loadingPage.png'),
+              error: (err, stack) =>
+                  Scaffold(body: Center(child: Text('ERRO: $err'))),
+              data: (allLevels) {
+                return Scaffold(
+                  extendBody: true,
+                  appBar: CustomAppBar(),
+                  body: Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage('assets/images/snakeBackground.png'),
+                        fit: BoxFit.cover,
+                      ),
                     ),
-                  ),
-                  child: RefreshIndicator(
-                    onRefresh: () async {
-                      ref.invalidate(currentLanguageProvider);
-                      ref.invalidate(currentUserLevelProvider);
-                      ref.invalidate(allLevelsProvider(language.id));
-                    },
-                    child: ListView(
-                      children: [
-                        // --- Cabeçalho ---
-                        Padding(
-                          padding: const EdgeInsets.only(top: 14, left: 20),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                padding: const EdgeInsets.all(10),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 10),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Image.asset(
-                                      LevelPathView.getLanguageIcon(languageName),
-                                      height: 20,
-                                    ),
-                                    const SizedBox(width: 14),
-                                    Text(
-                                      languageName,
-                                      style: GoogleFonts.poppins(
-                                        color: const Color.fromRGBO(28, 69, 56, 1),
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 15,
+                    child: RefreshIndicator(
+                      onRefresh: () async {
+                        ref.invalidate(currentLanguageProvider);
+                        ref.invalidate(currentUserLevelProvider);
+                        ref.invalidate(allLevelsProvider(language.id));
+                      },
+                      child: ListView(
+                        children: [
+                          // --- Cabeçalho ---
+                          Padding(
+                            padding: const EdgeInsets.only(top: 14, left: 20),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: ElevatedButton(
+                                onPressed: () {},
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  padding: const EdgeInsets.all(10),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Image.asset(
+                                        LevelPathView.getLanguageIcon(
+                                          languageName,
+                                        ),
+                                        height: 20,
                                       ),
-                                    ),
-                                  ],
+                                      const SizedBox(width: 14),
+                                      Text(
+                                        languageName,
+                                        style: GoogleFonts.poppins(
+                                          color: const Color.fromRGBO(
+                                            28,
+                                            69,
+                                            56,
+                                            1,
+                                          ),
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 15,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 28),
-                        Center(
-                          child: Text(
-                            'Ready to learn?',
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 24,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 28),
-
-                        // --- LISTA DINÂMICA DE NÍVEIS ---
-                        ...allLevels.map((levelItem) {
-                          // Lógica de bloqueio e progresso
-                          final bool isLocked = levelItem.order > currentLevel.order;
-                          final bool isCompleted = levelItem.order < currentLevel.order;
-                          final bool isCurrent = levelItem.order == currentLevel.order;
-
-                          // Lógica de alinhamento em "S"
-                          Alignment align = Alignment.center;
-                          if (levelItem.order % 4 == 2) align = const Alignment(-0.5, 0);
-                          if (levelItem.order % 4 == 0) align = const Alignment(0.5, 0);
-
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 20),
-                            child: Align(
-                              alignment: align,
-                              child: Button(
-                                level: levelItem.order,
-                                isCompleted: isCompleted,
-                                isCurrentLevel: isCurrent,
-                                onPressed: () {
-                                  if (!isLocked) {
-                                    Navigator.pushNamed(
-                                      context,
-                                      '/exercises',
-                                      // Passamos o objeto levelItem inteiro!
-                                      arguments: (
-                                        level: levelItem,
-                                        language: language.name,
-                                      ),
-                                    );
-                                  }
-                                },
+                          const SizedBox(height: 28),
+                          Center(
+                            child: Text(
+                              'Ready to learn?',
+                              style: GoogleFonts.poppins(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 24,
                               ),
                             ),
-                          );
-                        }).toList(),
-                        const SizedBox(height: 100),
-                      ],
+                          ),
+                          const SizedBox(height: 28),
+
+                          // --- LISTA DINÂMICA DE NÍVEIS ---
+                          ...allLevels.map((levelItem) {
+                            // Lógica de bloqueio e progresso
+                            final bool isLocked =
+                                levelItem.order > currentLevel.order;
+                            final bool isCompleted =
+                                levelItem.order < currentLevel.order;
+                            final bool isCurrent =
+                                levelItem.order == currentLevel.order;
+
+                            // Lógica de alinhamento em "S"
+                            Alignment align = Alignment.center;
+                            if (levelItem.order % 4 == 2)
+                              align = const Alignment(-0.5, 0);
+                            if (levelItem.order % 4 == 0)
+                              align = const Alignment(0.5, 0);
+
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 20),
+                              child: Align(
+                                alignment: align,
+                                child: Button(
+                                  level: levelItem.order,
+                                  isCompleted: isCompleted,
+                                  isCurrentLevel: isCurrent,
+                                  onPressed: () {
+                                    if (!isLocked) {
+                                      Navigator.pushNamed(
+                                        context,
+                                        '/exercises',
+                                        // Passamos o objeto levelItem inteiro!
+                                        arguments: (
+                                          level: levelItem,
+                                          language: language.name,
+                                        ),
+                                      );
+                                    }
+                                  },
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                          const SizedBox(height: 100),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              );
-            },
-          );
-        },
-      );
-    },
-  );
-}
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
 }

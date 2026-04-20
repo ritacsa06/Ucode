@@ -5,6 +5,7 @@ import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/providers/exercises_provider.dart';
 import 'package:ucode/providers/user_progress_provider.dart';
 import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';
+import 'package:ucode/view/exercises/widgets/true_or_false_view.dart';
 
 class ExercisesView extends ConsumerStatefulWidget {
   const ExercisesView({super.key, required this.level, required this.language});
@@ -27,16 +28,18 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
       );
     } else {
       try {
-      debugPrint("Finalizando nível: ${widget.level.order}");
-      
-      await ref.read(userProgressNotifierProvider.notifier).updateLevel(widget.level);
-      
-      if (mounted) {
-        Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+        debugPrint("Finalizando nível: ${widget.level.order}");
+
+        await ref
+            .read(userProgressNotifierProvider.notifier)
+            .updateLevel(widget.level);
+
+        if (mounted) {
+          Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+        }
+      } catch (e) {
+        debugPrint("Erro ao atualizar progresso: $e");
       }
-    } catch (e) {
-      debugPrint("Erro ao atualizar progresso: $e");
-    }
     }
   }
 
@@ -71,7 +74,7 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
                   onNext: () => _goToNextPage(index, exercises.length),
                 );
               } else {
-                return MultipleChoiceView(
+                return TrueOrFalseView(
                   exercise: ex,
                   onNext: () => _goToNextPage(index, exercises.length),
                 );
