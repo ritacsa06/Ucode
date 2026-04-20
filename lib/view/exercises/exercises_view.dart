@@ -27,8 +27,6 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
       );
     } else {
       try {
-        debugPrint("Finalizando nível: ${widget.level.order}");
-
         await ref
             .read(userProgressNotifierProvider.notifier)
             .updateLevel(widget.level);
