@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/widgets/custom_button.dart';
 
 class WrongAnswerBar extends StatelessWidget {
   const WrongAnswerBar({super.key, required this.onReviewTheory});
@@ -26,28 +27,13 @@ class WrongAnswerBar extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 14),
-          SizedBox(
+          CustomButton(
+            text: 'Review Theory',
             width: double.infinity,
-            child: ElevatedButton(
-              onPressed: onReviewTheory,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFDD835), // yellow
-                foregroundColor: const Color(0xFF1A1A2E),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                elevation: 0,
-              ),
-              child: Text(
-                'Review Theory',
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 15,
-                ),
-              ),
-            ),
+            height: 14,
+            buttonColor: const Color(0xFFFDD835),
+            textColor: const Color(0xFF1A1A2E),
+            onPressed: onReviewTheory,
           ),
         ],
       ),
