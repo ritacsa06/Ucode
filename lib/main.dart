@@ -30,16 +30,11 @@ Future<void> main() async {
   );
 
   runApp(const ProviderScope(child: MyApp()));
-
-  await Supabase.instance.client.auth
-      .signOut(); // this will be deleted in the future
-  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authStateProvider);
@@ -47,21 +42,6 @@ class MyApp extends ConsumerWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       onGenerateRoute: (settings) {
@@ -82,20 +62,16 @@ class MyApp extends ConsumerWidget {
       },
       home: authState.when(
         data: (state) {
-          // Se houver sessão ativa no Supabase (cache), vai para a MainScreen
           if (state.session != null) {
             return const MainScreen();
           }
-          // Caso contrário, mostra o Welcome/Login
           return const WelcomeView();
         },
-        // Mostrado durante o pequeno delay de leitura do disco
         loading: () => const Scaffold(
           body: Center(
             child: CircularProgressIndicator(color: Color(0xFF1A3A6B)),
           ),
         ),
-        // Caso ocorra um erro inesperado na inicialização
         error: (err, stack) => const WelcomeView(),
       ),
     );
