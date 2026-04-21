@@ -4,8 +4,10 @@ import 'package:ucode/model/exercises_model.dart';
 import 'package:ucode/view/exercises/widgets/custom_option_button.dart';
 import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/widgets/custom_button.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ucode/providers/lives_provider.dart';
 
-class MultipleChoiceView extends StatefulWidget {
+class MultipleChoiceView extends ConsumerStatefulWidget {
   const MultipleChoiceView({
     super.key,
     required this.exercise,
@@ -16,10 +18,10 @@ class MultipleChoiceView extends StatefulWidget {
   final VoidCallback onNext;
 
   @override
-  State<MultipleChoiceView> createState() => _MultipleChoiceViewState();
+  ConsumerState<MultipleChoiceView> createState() => _MultipleChoiceViewState();
 }
 
-class _MultipleChoiceViewState extends State<MultipleChoiceView> {
+class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
   int? _selectedIndex;
   String? errorMessage;
 
@@ -88,11 +90,20 @@ class _MultipleChoiceViewState extends State<MultipleChoiceView> {
                           ? Color.fromRGBO(50, 84, 131, 1.0)
                           : Color.fromRGBO(65, 64, 64, 1),
                       onPressed: _selectedIndex != null
-                          ? _selectedIndex == widget.exercise.correctAnswerIndex
-                                ? widget.onNext
-                                : () {
-                                    showError('Wrong');
-                                  }
+                          ? () {
+                              if (_selectedIndex ==
+                                  widget.exercise.correctAnswerIndex) {
+                                widget.onNext();
+                              } else {
+                                ref.read(livesProvider.notifier).state--;
+
+                                if (ref.read(livesProvider) <= 0) {
+                                  ref.read(livesProvider.notifier).state = 3;
+                                } else {
+                                  showError('Wrong');
+                                }
+                              }
+                            }
                           : () {
                               showError('Please fill all the forms');
                             },
