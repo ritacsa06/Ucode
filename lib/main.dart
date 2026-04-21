@@ -9,6 +9,7 @@ import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/select_language/language_selection_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
+import 'package:ucode/view/theory/theory_view.dart';
 
 final Map<String, WidgetBuilder> simpleRoutes = {
   '/login': (context) => LoginScreen(onLoginSuccess: () => const MainScreen()),
