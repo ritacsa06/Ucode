@@ -1,31 +1,52 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:ucode/model/language_model.dart';
+import 'package:ucode/model/level_model.dart';
 import 'package:ucode/providers/current_language_provider.dart';
 
-final currentUserLevelProvider = FutureProvider<int>((ref) async {
+final currentUserLevelProvider = FutureProvider<LevelModel>((ref) async {
   final supabase = Supabase.instance.client;
+  final userId = supabase.auth.currentUser?.id;
 
-  final testerId = '232bb686-96bd-4b6f-bc12-ca6f3987be1b';
+  if (userId == null) {
+    throw Exception('Utilizador não autenticado no Supabase');
+  }
 
-  final (langId, langName) = await ref.watch(currentLanguageProvider.future);
+  final LanguageModel language = await ref.watch(
+    currentLanguageProvider.future,
+  );
 
   final data = await supabase
       .from('user_levels')
-      .select('completed, levels(order, language_id)')
-      .eq('user_id', testerId)
-      .eq('levels.language_id', langId)
-      .order('order', referencedTable: 'levels', ascending: true)
-      .limit(1);
+      .select('''
+      completed, 
+      levels!inner (
+        id,
+        language_id,
+        level_order,
+        experience
+      )
+    ''')
+      .eq('user_id', userId)
+      .eq('levels.language_id', language.id)
+      .order('level_order', referencedTable: 'levels', ascending: true);
 
   if (data.isEmpty) {
-    return 1;
+    final firstLevel = await supabase
+        .from('levels')
+        .select()
+        .eq('language_id', language.id)
+        .eq('level_order', 1)
+        .single();
+
+    return LevelModel.fromMap(firstLevel);
   }
 
   for (var row in data) {
-    if (row['is_completed'] == false) {
-      return row['levels']['order'] as int;
+    if (row['completed'] == false) {
+      return LevelModel.fromMap(row['levels']);
     }
   }
 
-  return data.last['levels']['order'] as int;
+  return LevelModel.fromMap(data.last['levels']);
 });

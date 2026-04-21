@@ -5,22 +5,33 @@ import 'package:ucode/view/level_path/widgets/button.dart';
 void main() {
   group('Button Logic Unit Tests', () {
     test('Must return green for the current level', () {
-      const button = Button(level: 1, isCompleted: false, isCurrentLevel: true);
-      expect(button.getTextColor(), Colors.green);
+      var button = Button(
+        level: 1,
+        isCompleted: false,
+        isCurrentLevel: true,
+        onPressed: () {},
+      );
+      expect(button.getTextColor(), Color.fromRGBO(28, 69, 56, 1.0));
     });
 
     test('Must return grey for locked level', () {
-      const button = Button(
+      var button = Button(
         level: 5,
         isCompleted: false,
         isCurrentLevel: false,
+        onPressed: () {},
       );
       expect(button.getTextColor(), Colors.grey[800]);
     });
 
     test('Must return yellow for completed level', () {
-      const button = Button(level: 5, isCompleted: true, isCurrentLevel: false);
-      expect(button.getTextColor(), Colors.amber);
+      var button = Button(
+        level: 5,
+        isCompleted: true,
+        isCurrentLevel: false,
+        onPressed: () {},
+      );
+      expect(button.getTextColor(), Color.fromRGBO(176, 105, 6, 1.0));
     });
   });
 }

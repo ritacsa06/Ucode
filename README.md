@@ -137,8 +137,7 @@ At the end, it is good to add a rough indication of the value of the user story 
 ### Domain model
 
 <p align="center" justify="center">
-  <img src="assets/images/DomainModel.png" 
-  alt="The diagram represents the structure of the Ucode learning app. 
+  <img width="3198" height="1391" src="https://github.com/user-attachments/assets/9d4759fa-11df-48de-9893-8359ca5ab4fa" alt="The diagram represents the structure of the Ucode learning app. 
        Users learn programming languages through levels, lessons, and exercises. 
        Their progress is tracked per level and language, and badges can be earned as achievements."/>
 </p>
@@ -288,44 +287,26 @@ We implemented a robust **GitHub Actions Workflow** that triggers on every push 
 
 ## 📱 Vertical Prototype
 
-To validate our architectural, design, and technological decisions, we implemented a "thin vertical slice" of the **uCode Learning Experience**. 
-
-* **Feature Implemented:** The **Dynamic Level Path (The "Snake")**. This is the core engine of our app, where users visualize their progress through different programming languages.
-* **Technologies Integrated:** * **Flutter (UI):** Custom widgets for the level progression map.
-    * **Riverpod (State Management):** Reactive providers for level states (`Locked`, `Unlocked`, `Completed`) and selected languages.
-    * **Architecture:** Clean separation between UI components and business logic, verified by automated tests.
-
-### 🐛 Bug Tracking, Fixes & Improvements
-
-As part of our commitment to code quality, we documented the main issues identified during the development of this Vertical Prototype and the respective improvements implemented.
-
-| Type | Description | Resolution / Status |
-| :--- | :--- | :--- |
-| **Bug** | **NavBar visibility on Loading Screen:** The navigation bar appears overlaying the initial loading animation. | **Status:** Identified. To be resolved in Sprint 1 by implementing a conditional visibility logic based on the app's initialization state. |
-| **Bug** | **Icon Overflow:** NavBar icons were causing overflow errors on smaller device screens (e.g., Nexus 5). | **Fixed:** Replaced fixed dimensions with `Flexible` widgets and standardized `ImageIcon` sizing. |
-| **Defect** | **Navigation State Loss:** Switching between tabs (Home/Profile) was resetting the scroll position of the Level Path. | **Fixed:** Implemented `IndexedStack` in `MainScreen` to persist the state of all tabs in memory. |
-| **Fix** | **Test Environment Mismatch:** Widget tests were failing in GitHub Actions due to default headless resolution. | **Fixed:** Added explicit `tester.view.physicalSize` configuration to the test setup to simulate real devices. |
-| **Improvement** | **State Management Refactoring:** Hardcoded language and level data were making the UI rigid. | **Improved:** Migrated to a reactive architecture using **Riverpod Providers** for dynamic data flow. |
-| **Improvement** | **Modern Color API:** The project was using deprecated opacity methods for icon states. | **Improved:** Updated to the latest Flutter 3.27+ `withValues` API for better performance and consistency. |
-
-
-* **Snapshot & Demo:**
-
-      
-  <div align="center">
-      <img width="200" height="2532" alt="IMG_0698" src="https://github.com/user-attachments/assets/6c2725f4-a283-4b18-bcbc-05a1af0d736d" />
-    <p>
-        <i>Vertical Prototype Snapschot</i>
-    </p>
-    </div>
-
+See all info on Release section on GitHub
             
   **Demo Presentation**
   
-  https://github.com/user-attachments/assets/f105bef4-909c-4c0d-a14b-abd0e09a5306
 
 
-       
+https://github.com/user-attachments/assets/69860654-9136-4d1a-a9f6-f57e805e3095
+
+
+https://github.com/user-attachments/assets/c06c91b9-8509-4805-8114-4c9b3be3d3ac
+
+
+
+
+---
+
+## 🤖 AI Collaboration
+This project follows a collaborative development model with AI assistance. Detailed documentation of tools used, specific challenges solved, and PBI tracking can be found in the [AI Collaboration Log](docs/mockups/AI_collaboration.md).
+
+All AI-assisted commits are labeled with `[MisterAI]`.      
 
 ---
 
@@ -365,8 +346,150 @@ The final backlog reflects the result we obtained on our forms, where we focused
 #### 📦 Release Management
 * **[v1.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v1.0.0):** Includes the functional APK and the core navigation structure.
 
+#### Sprint Review: Sprint 0 🚀
+
+#### Overview
+
+Sprint 0 aimed to establish the foundation of the project by setting up the technical base, aligning the team, and defining the essential requirements. We are pleased to report that **100% of the proposed objectives were successfully completed**, fully meeting all expectations for this initial phase.
+
+---
+
+#### Sprint Goals
+
+For this initial cycle, the team committed to the following goals:
+
+- **Architecture Definition:**  
+  Structuring the project's foundation.
+
+- **Environment Setup:**  
+  Configuring Supabase, integrating it with Flutter, and setting up CI/CD tools.
+
+- **Initial UI/UX:**  
+  Designing the first critical interfaces (level path page).
+
+- **Requirements Gathering:**  
+  Detailing the main User Stories in the backlog.
+
+---
+
+#### Achieved Results
+
+We overcame initial technical challenges and delivered:
+
+- ✅ **Operational Database:**  
+  User, level, and language tables configured in Supabase with Row Level Security (RLS) applied.
+
+- ✅ **Riverpod Integration:**  
+  Implementation of providers for global state management.
+
+- ✅ **Functional Navigation:**  
+  Navigate to level path page.
+
+- ✅ **UI Componentization:**  
+  Creation of reusable and styled widgets (custom buttons and inputs).
+
+---
+
+#### Conclusion
+
+Sprint 0 was completed **with no pending items (carry-over)**. Delivering all planned requirements allows us to start Sprint 1 with a solid foundation, reducing technical risks and ensuring alignment with product needs.
+
+---
+
+#### 📌 Final Status
+**Successfully Completed**
+
+--- 
 
 ### Sprint 1
+
+#### Sprint Review: Sprint 1 🚀
+
+#### 1. Sprint Planning Summary
+
+Sprint 1 began with an in-person planning session, with guidance from the professor. Based on the *Yesterday's Weather* from Sprint 0 and the availability of reusable widgets, the team (5 members) committed to a total estimate of **75 story points**. Issues were prioritized and distributed, maintaining the practice of pairing on critical tasks.
+
+---
+
+#### 2. Product Increment Status (Definition of Done)
+
+We successfully delivered the core foundations of user access and the learning experience:
+
+- ✅ **User Management:**  
+  Login, Register, and Welcome Page fully functional and integrated.
+
+- ✅ **Onboarding Flow:**  
+  Automatic redirection to language selection after registration *(minor bugs identified for future fixes)*.
+
+- ✅ **Learning Engine (Practice):**  
+  Implementation of functional exercise pages by level.
+
+---
+
+#### 3. Flow Management and Velocity
+
+- **Work in Progress (WiP):**  
+  Strong control over workflow was maintained, ensuring no more than **5 Pull Requests (PRs)** were open simultaneously, in line with the policy of avoiding paused or scattered work.
+
+- **Velocity vs. Delivery:**  
+  Despite an optimistic plan of 75 points, the sprint ended with an overall delay. Items such as theory pages, lives logic, and progress persistence were not completed and will carry over to the next sprint.
+
+---
+
+#### 4. Sprint Retrospective (Critical Reflection)
+
+During the internal discussion:
+
+- **Problem Identification:**  
+  The team formally acknowledged the delay in the schedule.
+
+- **Analysis:**  
+  While WiP was well controlled, the complexity of gamification logic (lives and progress) was underestimated.
+
+- **Improvement Point:**  
+  The need to accelerate execution was discussed, but no immediate corrective impact was achieved during this sprint. This will be the **top priority at the start of Sprint 2**.
+
+---
+
+#### 5. Metrics Status (Dashboard)
+
+| Metric                     | Status        | Notes                                                                 |
+|--------------------------|--------------|----------------------------------------------------------------------|
+| Estimates                | Completed     | 75 total story points defined during Planning.                       |
+| WiP Control              | ✅ Excellent  | Maximum of 5 active PRs for 5 team members.                          |
+| Stakeholder Review       | ✅ Completed  | Demonstration of login and exercise pages.                           |
+| Product Increment        | ⚠️ Partial    | User features completed; gamification features still pending.        |
+
+---
+
+#### 6. 🐞 Bug Report & Technical Impediments (Sprint 1)
+
+During the development of core features, two critical issues were identified that impact both user experience and data integrity:
+
+---
+
+##### 1. Navigation Stack Management (Memory Leak / UX Issue)
+
+Navigation between the language selection screen and the Home screen is currently handled using `Navigator.pushNamed`, which is unnecessarily stacking pages in the navigation stack.
+
+- **Impact:**  
+  Users are able to navigate back to configuration screens that should no longer be accessible, and it may also lead to unnecessary memory usage.
+
+- **Proposed Solution:**  
+  Replace current navigation calls with:
+  - `Navigator.pushReplacementNamed`, or  
+  - `Navigator.pushNamedAndRemoveUntil`  
+
+  This ensures the navigation stack is properly cleared after the initial selection, keeping only the Home screen as the base.
+
+---
+
+#### 7. Product Backlog of Sprint 1
+<img width="1470" height="956" alt="Captura de ecrã 2026-04-20, às 22 14 55" src="https://github.com/user-attachments/assets/409de67b-ae31-439a-b5db-e6ba9dd0491b" />
+
+#### 📦 Release Management
+* **[v2.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v2.0.0):** Includes the functional APK and the core navigation structure.
+
 
 ### Sprint 2
 

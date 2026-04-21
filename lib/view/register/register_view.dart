@@ -61,7 +61,7 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
           !next.hasError &&
           next.hasValue &&
           previous?.isLoading == true) {
-        Navigator.pushReplacementNamed(context, '/home');
+        Navigator.pushReplacementNamed(context, '/select_language');
       }
     });
     return Scaffold(
@@ -158,12 +158,16 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                       ),
                     ),
                     Center(
-                      child: Text(
-                        'Login here',
-                        style: GoogleFonts.poppins(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          color: Color.fromRGBO(255, 214, 71, 1.0),
+                      child: TextButton(
+                        key: const Key('register_button'),
+                        onPressed: () => Navigator.pushNamed(context, '/login'),
+                        child: Text(
+                          'Login here',
+                          style: GoogleFonts.poppins(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: Color.fromRGBO(255, 214, 71, 1.0),
+                          ),
                         ),
                       ),
                     ),
