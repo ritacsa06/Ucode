@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ucode/model/level_model.dart';
+import 'package:ucode/model/exercises_model.dart';
+import 'package:ucode/providers/lives_provider.dart';
+import 'package:ucode/providers/exercises_provider.dart';
+import 'package:ucode/view/exercises/exercises_view.dart';
+
+void main() {
+  final mockLevel = LevelModel(
+    id: 'ed387403-f850-427a-8755-7fa617f279bc',
+    languageId: '9e9b8249-9dab-4cf7-87b4-7b77e9c75faf',
+    order: 2,
+    experience: 25,
+  );
+
+  final mockExercise = ExercisesModel(
+    id: '0556b268-94c9-4898-9ea3-72373b94317d',
+    levelId: mockLevel.id,
+    type: 'true_false',
+    problemStatement: "The 'bool' type stores text.",
+    options: ['TRUE', 'FALSE'],
+    correctAnswerIndex: 1,
+  );
+
+  testWidgets('Lives Widget Test: Decrement on wrong answer and reset logic', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          exercisesProvider((
+            levelOrder: mockLevel.order,
+            languageName: 'Dart',
+          )).overrideWith((ref) async => [mockExercise]),
+
+          livesProvider.overrideWith((ref) => 1),
+        ],
+        child: MaterialApp(
+          home: Scaffold(
+            body: ExercisesView(level: mockLevel, language: 'Dart'),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('1'), findsOneWidget);
+
+    final wrongOption = find.text('TRUE');
+    await tester.tap(wrongOption);
+    await tester.pump();
+
+    final submitButton = find.text('Submit');
+    await tester.tap(submitButton);
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('3'), findsOneWidget);
+    expect(find.text('0'), findsNothing);
+  });
+}
