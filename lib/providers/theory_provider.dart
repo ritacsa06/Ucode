@@ -1,23 +1,33 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:ucode/model/lessons_model.dart';
 
-final theoryProvider = FutureProvider.family<List<LessonsModel>, String>((ref, levelId) async {
-  // Simulamos um pequeno atraso para ver o loading (opcional)
-  await Future.delayed(const Duration(milliseconds: 500));
+final theoryProvider =
+    FutureProvider.family<
+      List<LessonsModel>,
+      ({int levelOrder, String languageName})
+    >((ref, args) async {
+      final supabase = Supabase.instance.client;
 
-  // Devolvemos uma lista com lições "falsas" para testar o layout
-  return [
-    LessonsModel(
-      id: '1',
-      levelId: levelId,
-      title: 'Variables',
-      content: 'A variable stores a value that can be used later.\n\nExample:\nname = "Alice" # string',
-    ),
-    LessonsModel(
-      id: '2',
-      levelId: levelId,
-      title: 'Dynamic Typing',
-      content: 'In Python, you can change a variable\'s value at any time!',
-    ),
-  ];
-});
+      final response = await supabase
+          .from('lessons')
+          .select('''
+        *,
+        levels!inner(
+          level_order,
+          languages!inner(
+            name
+          )
+        )
+      ''')
+          .eq('levels.level_order', args.levelOrder)
+          .eq('levels.languages.name', args.languageName);
+
+      final data = response as List<dynamic>;
+
+      final theory = data
+          .map((lesson) => LessonsModel.fromMap(lesson))
+          .toList();
+
+      return theory;
+    });

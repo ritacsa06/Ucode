@@ -11,7 +11,6 @@ class TheoryModel {
     required this.content,
   });
 
- 
   factory TheoryModel.fromMap(Map<String, dynamic> map) {
     return TheoryModel(
       id: map['id'] as String,

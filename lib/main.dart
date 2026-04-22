@@ -73,6 +73,16 @@ class MyApp extends StatelessWidget {
                 ExercisesView(level: args.level, language: args.language),
           );
         }
+
+         if (settings.name == '/theory') {
+          final args =
+              settings.arguments as ({LevelModel level, String language});
+
+          return MaterialPageRoute(
+            builder: (context) =>
+                TheoryView(level: args.level, language: args.language),
+          );
+        }
         return null;
       },
       home: WelcomeView(),
