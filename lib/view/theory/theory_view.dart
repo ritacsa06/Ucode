@@ -5,6 +5,7 @@ import 'package:riverpod/src/framework.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/providers/theory_provider.dart';
 import 'package:ucode/providers/user_progress_provider.dart';
+import 'package:ucode/view/theory/widget/lesson_view.dart';
 
 class TheoryView extends ConsumerStatefulWidget {
   const TheoryView({super.key, required this.level, required this.language});
@@ -15,7 +16,6 @@ class TheoryView extends ConsumerStatefulWidget {
   @override
   ConsumerState<TheoryView> createState() => _TheoryViewState();
 }
-
 
 class _TheoryViewState extends ConsumerState<TheoryView> {
   final PageController _pageController = PageController();
@@ -28,17 +28,17 @@ class _TheoryViewState extends ConsumerState<TheoryView> {
       );
     } else {
       try {
-        
-        Navigator.pushNamed(context, '/exercises',  arguments: (
-            level: widget.level.order,
-            language: widget.language,
-            ),);
-       
+        Navigator.pushNamed(
+          context,
+          '/exercises',
+          arguments: (level: widget.level, language: widget.language),
+        );
       } catch (e) {
         debugPrint("Erro ao atualizar progresso: $e");
       }
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final theoryData = ref.watch(
@@ -56,12 +56,18 @@ class _TheoryViewState extends ConsumerState<TheoryView> {
           if (theory.isEmpty) {
             return const Center(child: Text('An unexpected error occurred'));
           }
-           return PageView.builder(
+          final lesson = theory.first;
+
+          return PageView.builder(
             controller: _pageController,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: theory.first.content.length,
+            itemCount: lesson.pages.length,
             itemBuilder: (context, index) {
-              final ex = theory[index];
+              final les = lesson.pages[index];
+              return LessonView(
+                lesson: les,
+                onNext: () => _goToNextPage(index, lesson.pages.length),
+              );
             },
           );
         },

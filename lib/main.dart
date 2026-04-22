@@ -74,7 +74,7 @@ class MyApp extends StatelessWidget {
           );
         }
 
-         if (settings.name == '/theory') {
+        if (settings.name == '/theory') {
           final args =
               settings.arguments as ({LevelModel level, String language});
 

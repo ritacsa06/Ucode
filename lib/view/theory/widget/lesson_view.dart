@@ -3,17 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
-class LessonView extends StatelessWidget{
-   const LessonView({
-     super.key,
-     required this.lesson,
-     required this.onNext,
+class LessonView extends StatelessWidget {
+  const LessonView({super.key, required this.lesson, required this.onNext});
 
-   });
-   
-   final String lesson;
-   final VoidCallback onNext;
- 
+  final String lesson;
+  final VoidCallback onNext;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,15 +37,12 @@ class LessonView extends StatelessWidget{
 
                   Center(
                     child: CustomButton(
-                      text: 'Submit',
+                      text: 'Continue',
                       width: 290,
                       height: 45,
-                      buttonColor:
-                           Color.fromRGBO(255, 214, 71, 1.0),
-                      textColor:
-                           Color.fromRGBO(50, 84, 131, 1.0),
-                      onPressed: onNext
-                            
+                      buttonColor: Color.fromRGBO(255, 214, 71, 1.0),
+                      textColor: Color.fromRGBO(50, 84, 131, 1.0),
+                      onPressed: onNext,
                     ),
                   ),
                 ],
@@ -61,9 +53,4 @@ class LessonView extends StatelessWidget{
       ),
     );
   }
-
-
-
-
-  
 }
