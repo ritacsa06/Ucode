@@ -47,7 +47,7 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
   @override
   Widget build(BuildContext context) {
     final lives = ref.watch(livesProvider);
-    
+
     return Scaffold(
       backgroundColor: Color.fromRGBO(9, 18, 31, 1.0),
       appBar: LevelAppBar(

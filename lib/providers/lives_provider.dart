@@ -8,7 +8,7 @@ class LivesNotifier extends Notifier<int> {
 
   void loseLife() {
     if (state > 0) state--;
-    
+
     if (state == 0) {
       resetLives();
     }
@@ -17,4 +17,6 @@ class LivesNotifier extends Notifier<int> {
   void resetLives() => state = _initialLives;
 }
 
-final livesProvider = NotifierProvider<LivesNotifier, int>(() => LivesNotifier());
+final livesProvider = NotifierProvider<LivesNotifier, int>(
+  () => LivesNotifier(),
+);
