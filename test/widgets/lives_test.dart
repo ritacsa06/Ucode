@@ -7,6 +7,15 @@ import 'package:ucode/providers/lives_provider.dart';
 import 'package:ucode/providers/exercises_provider.dart';
 import 'package:ucode/view/exercises/exercises_view.dart';
 
+class TestLivesNotifier extends LivesNotifier {
+  final int initial;
+
+  TestLivesNotifier(this.initial);
+
+  @override
+  int build() => initial;
+}
+
 void main() {
   final mockLevel = LevelModel(
     id: 'ed387403-f850-427a-8755-7fa617f279bc',
@@ -35,7 +44,7 @@ void main() {
             languageName: 'Dart',
           )).overrideWith((ref) async => [mockExercise]),
 
-          livesProvider.overrideWith((ref) => 1),
+          livesProvider.overrideWith(() => TestLivesNotifier(1)),
         ],
         child: MaterialApp(
           home: Scaffold(
@@ -58,6 +67,8 @@ void main() {
     await tester.tap(submitButton);
 
     await tester.pumpAndSettle();
+
+    await tester.pump(const Duration(seconds: 3));
 
     expect(find.text('3'), findsOneWidget);
     expect(find.text('0'), findsNothing);

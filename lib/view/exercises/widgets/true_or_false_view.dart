@@ -6,6 +6,7 @@ import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/widgets/custom_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/providers/lives_provider.dart';
+import 'package:ucode/view/exercises/widgets/heart_view.dart';
 
 class TrueOrFalseView extends ConsumerStatefulWidget {
   const TrueOrFalseView({
@@ -34,10 +35,26 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
     });
   }
 
+  void _handleAnswerSubmission() {
+    if (_selectedIndex == widget.exercise.correctAnswerIndex) {
+      widget.onNext();
+    } else {
+      ref.read(livesProvider.notifier).loseLife();
+      showError('Wrong');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final lives = ref.watch(livesProvider);
+    
     return Scaffold(
       backgroundColor: Color.fromRGBO(9, 18, 31, 1.0),
+      appBar: LevelAppBar(
+        lives: lives,
+        onClose: () => Navigator.of(context).pop(),
+        progress: 0.5, // Placeholder
+      ),
       body: Stack(
         children: [
           SafeArea(
@@ -96,23 +113,8 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
                           ? Color.fromRGBO(50, 84, 131, 1.0)
                           : Color.fromRGBO(65, 64, 64, 1),
                       onPressed: _selectedIndex != null
-                          ? () {
-                              if (_selectedIndex ==
-                                  widget.exercise.correctAnswerIndex) {
-                                widget.onNext();
-                              } else {
-                                ref.read(livesProvider.notifier).state--;
-
-                                if (ref.read(livesProvider) <= 0) {
-                                  ref.read(livesProvider.notifier).state = 3;
-                                } else {
-                                  showError('Wrong');
-                                }
-                              }
-                            }
-                          : () {
-                              showError('Please fill all the forms');
-                            },
+                          ? _handleAnswerSubmission
+                          : () => showError('Please fill all the forms'),
                     ),
                   ),
                 ],
