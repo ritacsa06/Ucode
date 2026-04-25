@@ -19,7 +19,7 @@ class LevelAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
       elevation: 2,
       automaticallyImplyLeading: false,
-      
+
       // 1. The "X" button to exit
       leading: IconButton(
         icon: const Icon(Icons.close, color: Colors.white),
@@ -42,11 +42,7 @@ class LevelAppBar extends StatelessWidget implements PreferredSizeWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.favorite,
-              color: Colors.redAccent,
-              size: 24,
-            ),
+            const Icon(Icons.favorite, color: Colors.redAccent, size: 24),
             const SizedBox(width: 8),
             Text(
               '$lives',
