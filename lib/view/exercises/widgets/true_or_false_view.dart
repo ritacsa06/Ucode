@@ -12,10 +12,12 @@ class TrueOrFalseView extends ConsumerStatefulWidget {
   const TrueOrFalseView({
     super.key,
     required this.exercise,
+    required this.progress,
     required this.onNext,
   });
 
   final ExercisesModel exercise;
+  final double progress;
   final VoidCallback onNext;
 
   @override
@@ -53,7 +55,7 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
       appBar: LevelAppBar(
         lives: lives,
         onClose: () => Navigator.of(context).pop(),
-        progress: 0.5, // Placeholder
+        progress: widget.progress, // Placeholder
       ),
       body: Stack(
         children: [

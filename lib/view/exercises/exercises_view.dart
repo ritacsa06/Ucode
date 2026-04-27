@@ -68,11 +68,13 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
               if (ex.type == 'multiple-choice') {
                 return MultipleChoiceView(
                   exercise: ex,
+                  progress: 0.2 * index,
                   onNext: () => _goToNextPage(index, exercises.length),
                 );
               } else {
                 return TrueOrFalseView(
                   exercise: ex,
+                  progress: 0.2 * index,
                   onNext: () => _goToNextPage(index, exercises.length),
                 );
               }

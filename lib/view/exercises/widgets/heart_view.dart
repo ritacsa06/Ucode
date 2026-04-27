@@ -15,18 +15,15 @@ class LevelAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      // Matching the color and elevation of your CustomAppBar
-      backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
-      elevation: 2,
+      backgroundColor: const Color.fromRGBO(9, 18, 31, 1.0),
+      elevation: 0,
       automaticallyImplyLeading: false,
 
-      // 1. The "X" button to exit
       leading: IconButton(
         icon: const Icon(Icons.close, color: Colors.white),
         onPressed: onClose,
       ),
 
-      // 2. The Progress Bar placeholder
       title: ClipRRect(
         borderRadius: BorderRadius.circular(10),
         child: LinearProgressIndicator(
@@ -37,7 +34,6 @@ class LevelAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
 
-      // 3. The Lives UI
       actions: [
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -54,7 +50,7 @@ class LevelAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ],
         ),
-        const SizedBox(width: 20), // Right padding to match design
+        const SizedBox(width: 20), 
       ],
     );
   }
