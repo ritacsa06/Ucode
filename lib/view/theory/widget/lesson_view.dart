@@ -38,7 +38,7 @@ class LessonView extends StatelessWidget {
 
                   Center(
                     child: CustomButton(
-                      text: 'Continue',
+                      text: 'isLast ? 'Go to exercises!' : 'Continue',
                       width: 290,
                       height: 45,
                       buttonColor: Color.fromRGBO(255, 214, 71, 1.0),
