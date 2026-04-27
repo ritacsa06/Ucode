@@ -63,7 +63,7 @@ class _TheoryViewState extends ConsumerState<TheoryView> {
               final les = lesson.pages[index];
               return LessonView(
                 lesson: les,
-                isLast: index == lesson.pages.length,
+                isLast: index == lesson.pages.length - 1,
                 onNext: () => _goToNextPage(index, lesson.pages.length),
               );
             },
