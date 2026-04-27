@@ -7,7 +7,7 @@ class LessonView extends StatelessWidget {
   const LessonView({super.key, required this.lesson, required this.isLast, required this.onNext});
 
   final String lesson;
-  final String isLast
+  final bool isLast;
   final VoidCallback onNext;
 
   @override
@@ -38,12 +38,13 @@ class LessonView extends StatelessWidget {
 
                   Center(
                     child: CustomButton(
-                      text: 'isLast ? 'Go to exercises!' : 'Continue',
+                      text: isLast ? 'Go to exercises!' : 'Continue',
                       width: 290,
                       height: 45,
                       buttonColor: Color.fromRGBO(255, 214, 71, 1.0),
                       textColor: Color.fromRGBO(50, 84, 131, 1.0),
                       onPressed: onNext,
+                      
                     ),
                   ),
                 ],
