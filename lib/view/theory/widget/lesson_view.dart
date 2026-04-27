@@ -4,9 +4,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
 class LessonView extends StatelessWidget {
-  const LessonView({super.key, required this.lesson, required this.onNext});
+  const LessonView({super.key, required this.lesson, required this.isLast, required this.onNext});
 
   final String lesson;
+  final String isLast
   final VoidCallback onNext;
 
   @override
