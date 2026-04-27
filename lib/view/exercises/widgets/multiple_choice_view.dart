@@ -28,7 +28,6 @@ class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
   int? _selectedIndex;
   String? errorMessage;
 
-
   void showError(String message) {
     setState(() {
       errorMessage = message;
@@ -56,7 +55,7 @@ class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
       appBar: LevelAppBar(
         lives: lives,
         onClose: () => Navigator.of(context).pop(),
-        progress: widget.progress, 
+        progress: widget.progress,
       ),
       body: Stack(
         children: [
