@@ -12,10 +12,12 @@ class MultipleChoiceView extends ConsumerStatefulWidget {
   const MultipleChoiceView({
     super.key,
     required this.exercise,
+    required this.progress,
     required this.onNext,
   });
 
   final ExercisesModel exercise;
+  final double progress;
   final VoidCallback onNext;
 
   @override
@@ -25,6 +27,7 @@ class MultipleChoiceView extends ConsumerStatefulWidget {
 class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
   int? _selectedIndex;
   String? errorMessage;
+
 
   void showError(String message) {
     setState(() {
@@ -53,7 +56,7 @@ class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
       appBar: LevelAppBar(
         lives: lives,
         onClose: () => Navigator.of(context).pop(),
-        progress: 0.5, // Placeholder for now
+        progress: widget.progress, 
       ),
       body: Stack(
         children: [
