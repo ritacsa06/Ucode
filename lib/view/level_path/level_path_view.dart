@@ -168,7 +168,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                                     if (!isLocked) {
                                       Navigator.pushNamed(
                                         context,
-                                        '/exercises',
+                                        '/theory',
                                         // Passamos o objeto levelItem inteiro!
                                         arguments: (
                                           level: levelItem,

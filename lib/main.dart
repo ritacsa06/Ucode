@@ -9,6 +9,7 @@ import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/select_language/language_selection_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
+import 'package:ucode/view/theory/theory_view.dart';
 import 'package:ucode/providers/auth_provider.dart';
 
 final Map<String, WidgetBuilder> simpleRoutes = {
@@ -56,6 +57,16 @@ class MyApp extends ConsumerWidget {
           return MaterialPageRoute(
             builder: (context) =>
                 ExercisesView(level: args.level, language: args.language),
+          );
+        }
+
+        if (settings.name == '/theory') {
+          final args =
+              settings.arguments as ({LevelModel level, String language});
+
+          return MaterialPageRoute(
+            builder: (context) =>
+                TheoryView(level: args.level, language: args.language),
           );
         }
         return null;
