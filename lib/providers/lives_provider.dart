@@ -6,12 +6,10 @@ class LivesNotifier extends Notifier<int> {
   @override
   int build() => _initialLives;
 
-  void loseLife() {
-    if (state > 0) state--;
+  bool loseLife() {
+    if (state > 0) state = state - 1;
 
-    if (state == 0) {
-      resetLives();
-    }
+    return state > 0;
   }
 
   void resetLives() => state = _initialLives;

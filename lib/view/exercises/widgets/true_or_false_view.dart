@@ -41,8 +41,18 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
     if (_selectedIndex == widget.exercise.correctAnswerIndex) {
       widget.onNext();
     } else {
-      ref.read(livesProvider.notifier).loseLife();
-      showError('Wrong');
+      bool isAlive = ref.read(livesProvider.notifier).loseLife();
+
+      if (!isAlive) {
+        Future.microtask(() {
+          ref.read(livesProvider.notifier).resetLives();
+
+          // ignore: use_build_context_synchronously
+          Navigator.of(context).pop();
+        });
+      } else {
+        showError('Wrong');
+      }
     }
   }
 
