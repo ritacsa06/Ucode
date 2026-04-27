@@ -50,7 +50,7 @@ class LevelAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ],
         ),
-        const SizedBox(width: 20), 
+        const SizedBox(width: 20),
       ],
     );
   }
