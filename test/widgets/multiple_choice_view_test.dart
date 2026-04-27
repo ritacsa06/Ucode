@@ -28,7 +28,11 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            home: MultipleChoiceView(exercise: _mockExercise, progress: 0, onNext: () {}),
+            home: MultipleChoiceView(
+              exercise: _mockExercise,
+              progress: 0,
+              onNext: () {},
+            ),
           ),
         ),
       );

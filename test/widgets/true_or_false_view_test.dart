@@ -25,7 +25,11 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            home: TrueOrFalseView(exercise: _mockExercise,progress: 0, onNext: () {}),
+            home: TrueOrFalseView(
+              exercise: _mockExercise,
+              progress: 0,
+              onNext: () {},
+            ),
           ),
         ),
       );
@@ -40,7 +44,11 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            home: TrueOrFalseView(exercise: _mockExercise,progress: 0, onNext: () {}),
+            home: TrueOrFalseView(
+              exercise: _mockExercise,
+              progress: 0,
+              onNext: () {},
+            ),
           ),
         ),
       );
