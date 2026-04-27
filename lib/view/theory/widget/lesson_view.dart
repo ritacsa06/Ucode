@@ -1,10 +1,14 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
 class LessonView extends StatelessWidget {
-  const LessonView({super.key, required this.lesson, required this.isLast, required this.onNext});
+  const LessonView({
+    super.key,
+    required this.lesson,
+    required this.isLast,
+    required this.onNext,
+  });
 
   final String lesson;
   final bool isLast;
@@ -44,7 +48,6 @@ class LessonView extends StatelessWidget {
                       buttonColor: Color.fromRGBO(255, 214, 71, 1.0),
                       textColor: Color.fromRGBO(50, 84, 131, 1.0),
                       onPressed: onNext,
-                      
                     ),
                   ),
                 ],

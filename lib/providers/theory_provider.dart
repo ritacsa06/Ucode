@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:ucode/model/lessons_model.dart';
 import 'package:ucode/model/theory_model.dart';
 
 final theoryProvider =
