@@ -4,22 +4,27 @@ import 'package:ucode/model/exercises_model.dart';
 import 'package:ucode/view/exercises/widgets/custom_option_button.dart';
 import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/widgets/custom_button.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ucode/providers/lives_provider.dart';
+import 'package:ucode/view/exercises/widgets/heart_view.dart';
 
-class MultipleChoiceView extends StatefulWidget {
+class MultipleChoiceView extends ConsumerStatefulWidget {
   const MultipleChoiceView({
     super.key,
     required this.exercise,
+    required this.progress,
     required this.onNext,
   });
 
   final ExercisesModel exercise;
+  final double progress;
   final VoidCallback onNext;
 
   @override
-  State<MultipleChoiceView> createState() => _MultipleChoiceViewState();
+  ConsumerState<MultipleChoiceView> createState() => _MultipleChoiceViewState();
 }
 
-class _MultipleChoiceViewState extends State<MultipleChoiceView> {
+class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
   int? _selectedIndex;
   String? errorMessage;
 
@@ -32,10 +37,36 @@ class _MultipleChoiceViewState extends State<MultipleChoiceView> {
     });
   }
 
+  void _handleAnswerSubmission() {
+    if (_selectedIndex == widget.exercise.correctAnswerIndex) {
+      widget.onNext();
+    } else {
+      bool isAlive = ref.read(livesProvider.notifier).loseLife();
+
+      if (!isAlive) {
+        Future.microtask(() {
+          ref.read(livesProvider.notifier).resetLives();
+
+          // ignore: use_build_context_synchronously
+          Navigator.of(context).pop();
+        });
+      } else {
+        showError('Wrong');
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final lives = ref.watch(livesProvider);
+
     return Scaffold(
       backgroundColor: Color.fromRGBO(9, 18, 31, 1.0),
+      appBar: LevelAppBar(
+        lives: lives,
+        onClose: () => Navigator.of(context).pop(),
+        progress: widget.progress,
+      ),
       body: Stack(
         children: [
           SafeArea(
@@ -88,14 +119,8 @@ class _MultipleChoiceViewState extends State<MultipleChoiceView> {
                           ? Color.fromRGBO(50, 84, 131, 1.0)
                           : Color.fromRGBO(65, 64, 64, 1),
                       onPressed: _selectedIndex != null
-                          ? _selectedIndex == widget.exercise.correctAnswerIndex
-                                ? widget.onNext
-                                : () {
-                                    showError('Wrong');
-                                  }
-                          : () {
-                              showError('Please fill all the forms');
-                            },
+                          ? _handleAnswerSubmission
+                          : () => showError('Please fill all the forms'),
                     ),
                   ),
                 ],

@@ -6,6 +6,7 @@ import 'package:ucode/model/exercises_model.dart';
 import 'package:ucode/view/exercises/widgets/true_or_false_option_button.dart';
 import 'package:ucode/view/exercises/widgets/true_or_false_view.dart';
 import 'package:ucode/widgets/custom_button.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final _mockExercise = ExercisesModel(
   id: '0556b268-94c9-4898-9ea3-72373b94317d',
@@ -22,8 +23,14 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TrueOrFalseView(exercise: _mockExercise, onNext: () {}),
+        ProviderScope(
+          child: MaterialApp(
+            home: TrueOrFalseView(
+              exercise: _mockExercise,
+              progress: 0,
+              onNext: () {},
+            ),
+          ),
         ),
       );
 
@@ -35,8 +42,14 @@ void main() {
 
     testWidgets('Must select option when tapped', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TrueOrFalseView(exercise: _mockExercise, onNext: () {}),
+        ProviderScope(
+          child: MaterialApp(
+            home: TrueOrFalseView(
+              exercise: _mockExercise,
+              progress: 0,
+              onNext: () {},
+            ),
+          ),
         ),
       );
 
@@ -59,10 +72,13 @@ void main() {
       bool nextCalled = false;
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: TrueOrFalseView(
-            exercise: _mockExercise,
-            onNext: () => nextCalled = true,
+        ProviderScope(
+          child: MaterialApp(
+            home: TrueOrFalseView(
+              exercise: _mockExercise,
+              progress: 0,
+              onNext: () => nextCalled = true,
+            ),
           ),
         ),
       );

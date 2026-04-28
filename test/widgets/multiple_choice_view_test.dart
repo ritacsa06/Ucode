@@ -6,6 +6,7 @@ import 'package:ucode/model/exercises_model.dart';
 import 'package:ucode/view/exercises/widgets/custom_option_button.dart';
 import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';
 import 'package:ucode/widgets/custom_button.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final _mockExercise = ExercisesModel(
   id: '140248cb-877c-4155-8df3-c13737e5b33c',
@@ -25,8 +26,14 @@ void main() {
   group('MultipleChoiceView', () {
     testWidgets('Must render all options', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: MultipleChoiceView(exercise: _mockExercise, onNext: () {}),
+        ProviderScope(
+          child: MaterialApp(
+            home: MultipleChoiceView(
+              exercise: _mockExercise,
+              progress: 0,
+              onNext: () {},
+            ),
+          ),
         ),
       );
 
@@ -43,10 +50,13 @@ void main() {
       bool nextCalled = false;
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: MultipleChoiceView(
-            exercise: _mockExercise,
-            onNext: () => nextCalled = true,
+        ProviderScope(
+          child: MaterialApp(
+            home: MultipleChoiceView(
+              exercise: _mockExercise,
+              progress: 0,
+              onNext: () => nextCalled = true,
+            ),
           ),
         ),
       );
