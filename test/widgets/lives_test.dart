@@ -43,19 +43,47 @@ void main() {
             levelOrder: mockLevel.order,
             languageName: 'Dart',
           )).overrideWith((ref) async => [mockExercise]),
-
           livesProvider.overrideWith(() => TestLivesNotifier(1)),
         ],
         child: MaterialApp(
-          home: Scaffold(
-            body: ExercisesView(level: mockLevel, language: 'Dart'),
+          home: Consumer(
+            builder: (context, ref, child) {
+              final lives = ref.watch(livesProvider);
+
+              return Scaffold(
+                body: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('$lives', key: const Key('homeLives')),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => ExercisesView(
+                              level: mockLevel,
+                              language: 'Dart',
+                            ),
+                          ),
+                        );
+                      },
+                      child: const Text('Start'),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),
     );
 
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Start'), findsOneWidget);
+
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
 
     expect(find.text('1'), findsOneWidget);
 
@@ -67,8 +95,6 @@ void main() {
     await tester.tap(submitButton);
 
     await tester.pumpAndSettle();
-
-    await tester.pump(const Duration(seconds: 3));
 
     expect(find.text('3'), findsOneWidget);
     expect(find.text('0'), findsNothing);
