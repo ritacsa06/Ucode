@@ -274,6 +274,45 @@ It contains three components:
 The two nodes are connected via a single bidirectional HTTPS / Internet link. All communication between the Flutter client and the Supabase backend is conducted over this encrypted channel.
 
 ---
+## Setup Development Environment
+
+### Tech Stack
+- Flutter & Dart 
+- Supabase
+
+### How to run locally
+
+- Download Flutter into your machine using this link: [Install Flutter](https://docs.flutter.dev/install)
+
+- Create an account in Supabase and create all the tables the same way as we did: [Supabase](https://supabase.com/)
+
+- Clone the repository into your machine:
+
+```bash
+git clone git@github.com:LEIC-ES-2025-26-2LEIC05/T3-Ucode.git
+```
+
+- Add the API keys to your .env. Use .env.example as a example to create yours:
+
+```bash
+cp .env.example .env
+```
+
+- Get all the dependencies:
+```bash
+flutter pub get
+```
+
+- Run project:
+```bash
+flutter run
+```
+
+### Recommendations
+- VS Code or Android Studio
+- Run locally on your mobile phone
+
+---
 
 ## Testing
 
