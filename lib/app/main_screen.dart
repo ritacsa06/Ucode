@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ucode/view/level_path/level_path_view.dart';
+import 'package:ucode/view/profile/profile_view.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -65,7 +66,7 @@ class _MainScreenState extends State<MainScreen> {
             child: Text('Leaderboard', style: TextStyle(color: Colors.white)),
           ),
           Center(
-            child: Text('Profile', style: TextStyle(color: Colors.white)),
+            child: ProfileView(),
           ),
         ],
       ),

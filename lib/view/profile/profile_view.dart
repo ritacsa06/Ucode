@@ -9,8 +9,8 @@ class ProfileView extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
-        elevation: 2,
+        backgroundColor: const Color.transparent,
+        elevation: 0,
         centerTitle: false,
         titleSpacing: 20,
         title: Image.asset(
@@ -35,16 +35,14 @@ class ProfileView extends StatelessWidget {
         ],
       ),
       body: Container(
+        width: double.infinity,
+        height: double.infinity,
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color.fromRGBO(24, 59, 110, 1),
-              Color(0xFF1A6B5A),
-            ],
-          ),
-        ),
+                      image: DecorationImage(
+                        image: AssetImage('assets/images/lighterBackground.png'),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
