@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/widgets/custom_button.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
@@ -9,10 +11,10 @@ class ProfileView extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: const Color.transparent,
+        backgroundColor:  Color.fromRGBO(24, 59, 110, 1),
         elevation: 0,
         centerTitle: false,
-        titleSpacing: 20,
+        titleSpacing: 25,
         title: Image.asset(
           'assets/icon/WritingLogo.png',
           height: 30,
@@ -65,15 +67,15 @@ class ProfileView extends StatelessWidget {
                     children: [
                       // Avatar circle
                       Container(
-                        width: 110,
-                        height: 110,
+                        width: 150,
+                        height: 150,
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
                           color: Color(0xFFF5A623),
                         ),
-                        child: ClipOval(
-                          child: Image.asset(
-                            'assets/images/avatar.png',
+                        child: CircleAvatar(
+                          child: SvgPicture.asset(
+                            'assets/icon/bear.svg',
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -84,7 +86,7 @@ class ProfileView extends StatelessWidget {
                         'Name',
                         style: GoogleFonts.poppins(
                           color: Colors.white,
-                          fontSize: 24,
+                          fontSize: 25,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -95,7 +97,8 @@ class ProfileView extends StatelessWidget {
                         'user.email@gmail.com',
                       style: GoogleFonts.poppins(
                         color: Colors.white70,
-                        fontSize: 13,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -104,13 +107,17 @@ class ProfileView extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Image.asset('assets/icon/HTML.png', width: 36, height: 36),
-                          const SizedBox(width: 8),
-                          Image.asset('assets/icon/python.png', width: 36, height: 36),
-                          const SizedBox(width: 8),
-                          Image.asset('assets/icon/cpp.png', width: 36, height: 36),
+                          Image.asset('assets/icon/HTML.png', width: 25, height: 25),
+                          const SizedBox(width: 11),
+                          Image.asset('assets/icon/python.png', width: 25, height: 25),
+                          const SizedBox(width: 11),
+                          Image.asset('assets/icon/cpp.png', width: 25, height: 25),
                         ],
                       ),
+                      SizedBox(height: 28),
+                      CustomButton(text: 'Log Out', width: 200, height: 40, buttonColor: const Color.fromARGB(255, 94, 27, 94), textColor: Colors.white, onPressed: null),
+                      SizedBox(height: 20),
+                     CustomButton(text: 'Delete Account', width: 200, height: 40, buttonColor: const Color.fromARGB(255, 255, 0, 0), textColor: Colors.white, onPressed: null),
                     ],
                   ),
                 ),
