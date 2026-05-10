@@ -65,9 +65,7 @@ class _MainScreenState extends State<MainScreen> {
           Center(
             child: Text('Leaderboard', style: TextStyle(color: Colors.white)),
           ),
-          Center(
-            child: ProfileView(),
-          ),
+          Center(child: ProfileView()),
         ],
       ),
     );

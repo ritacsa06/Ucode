@@ -11,7 +11,7 @@ class ProfileView extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor:  Color.fromRGBO(24, 59, 110, 1),
+        backgroundColor: Color.fromRGBO(24, 59, 110, 1),
         elevation: 0,
         centerTitle: false,
         titleSpacing: 25,
@@ -40,11 +40,11 @@ class ProfileView extends StatelessWidget {
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage('assets/images/lighterBackground.png'),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
+          image: DecorationImage(
+            image: AssetImage('assets/images/lighterBackground.png'),
+            fit: BoxFit.cover,
+          ),
+        ),
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -52,8 +52,8 @@ class ProfileView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                'Profile',
-                style: GoogleFonts.poppins(
+                  'Profile',
+                  style: GoogleFonts.poppins(
                     color: Colors.white,
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
@@ -82,7 +82,7 @@ class ProfileView extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       // Name
-                     Text(
+                      Text(
                         'Name',
                         style: GoogleFonts.poppins(
                           color: Colors.white,
@@ -95,10 +95,10 @@ class ProfileView extends StatelessWidget {
                       // Email
                       Text(
                         'user.email@gmail.com',
-                      style: GoogleFonts.poppins(
-                        color: Colors.white70,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold
+                        style: GoogleFonts.poppins(
+                          color: Colors.white70,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -107,17 +107,43 @@ class ProfileView extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Image.asset('assets/icon/HTML.png', width: 25, height: 25),
+                          Image.asset(
+                            'assets/icon/HTML.png',
+                            width: 25,
+                            height: 25,
+                          ),
                           const SizedBox(width: 11),
-                          Image.asset('assets/icon/python.png', width: 25, height: 25),
+                          Image.asset(
+                            'assets/icon/python.png',
+                            width: 25,
+                            height: 25,
+                          ),
                           const SizedBox(width: 11),
-                          Image.asset('assets/icon/cpp.png', width: 25, height: 25),
+                          Image.asset(
+                            'assets/icon/cpp.png',
+                            width: 25,
+                            height: 25,
+                          ),
                         ],
                       ),
                       SizedBox(height: 28),
-                      CustomButton(text: 'Log Out', width: 200, height: 40, buttonColor: const Color.fromARGB(255, 94, 27, 94), textColor: Colors.white, onPressed: null),
+                      CustomButton(
+                        text: 'Log Out',
+                        width: 200,
+                        height: 40,
+                        buttonColor: const Color.fromARGB(255, 94, 27, 94),
+                        textColor: Colors.white,
+                        onPressed: null,
+                      ),
                       SizedBox(height: 20),
-                     CustomButton(text: 'Delete Account', width: 200, height: 40, buttonColor: const Color.fromARGB(255, 255, 0, 0), textColor: Colors.white, onPressed: null),
+                      CustomButton(
+                        text: 'Delete Account',
+                        width: 200,
+                        height: 40,
+                        buttonColor: const Color.fromARGB(255, 255, 0, 0),
+                        textColor: Colors.white,
+                        onPressed: null,
+                      ),
                     ],
                   ),
                 ),
