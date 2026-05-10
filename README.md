@@ -278,7 +278,10 @@ The two nodes are connected via a single bidirectional HTTPS / Internet link. Al
 
 ### Tech Stack
 - Flutter & Dart 
+- Flutter Riverpod 
 - Supabase
+
+check all the required version in pubspec.yaml
 
 ### How to run locally
 
@@ -531,6 +534,101 @@ Navigation between the language selection screen and the Home screen is currentl
 
 
 ### Sprint 2
+
+#### Sprint Review: Sprint 2 🚀
+
+#### 1. Sprint Planning Summary
+
+In the Sprint 2 planning session, the team decided that this sprint would be lighter in estimated points so that the issues from Sprint 1 would not be repeated.
+We also included the items that were not completed in Sprint 1, giving them higher priority in Sprint 2.
+The new features planned for this sprint were:
+- finishing onboarding with the addition of an avatar selection page
+- starting the profile page (showing all information except badges, which are still not implemented)
+- adding the option to change language at any time without losing progress
+- adding a percentage widget to both the exercises page and the profile page to show the user's progress in the current level and in each language, respectively.
+
+---
+
+#### 2. Product Increment Status (Definition of Done)
+
+We successfully delivered:
+
+- ✅ **Avatar Choice:**  
+  The user can now choose from a predefined set of avatars.
+
+- ✅ **Current Language Change:**  
+  A button on the main page redirects the user to the language selection page, where they can change the language they are learning.
+
+- ✅ **Progress Visible:**  
+  Progress bars are now shown on both the exercises page and the profile page.
+
+---
+
+#### 3. Flow Management and Velocity
+
+- **Work in Progress (WiP):**  
+  Strong control over workflow was maintained, ensuring no more than **3 Pull Requests (PRs)** were open simultaneously, in line with the policy of avoiding paused or scattered work.
+
+- **Velocity vs. Delivery:**  
+  Despite an optimistic plan of 55 points, the sprint ended with an overall delay. Items such as theory pages, lives logic, and progress persistence were not completed and will carry over to the next sprint.
+
+---
+
+#### 4. Sprint Retrospective (Critical Reflection)
+
+During the internal discussion:
+
+- **Problem Identification:**  
+  The team formally acknowledged that lowering the target was beneficial, as we were able to complete everything left from the previous sprint and also everything proposed for this sprint, without major stress for team members.
+
+- **Analysis:**  
+  WiP was well controlled, as was the availability of team members during this sprint.
+
+- **Improvement Point:**  
+  Hold more in-person team meetings outside class, as that is when the team is most productive.
+
+---
+
+#### 5. Metrics Status (Dashboard)
+
+| Metric                     | Status        | Notes                                                                 |
+|--------------------------|--------------|----------------------------------------------------------------------|
+| Estimates                | Completed     | 55 total story points defined during Planning.                       |
+| WiP Control              | ✅ Excellent  | Maximum of 3 active PRs for 5 team members.                          |
+| Stakeholder Review       | ✅ Completed  | Demonstration of avatar selection and profile pages                  |
+| Product Increment        | ⚠️ Partial    | User features completed; gamification features still pending.        |
+
+---
+
+#### 6. 🐞 Bug Report & Technical Impediments (Sprint 1)
+
+During the development of core features, two critical issues were identified that impact both user experience and data integrity:
+
+---
+
+##### 1. Navigation Stack Management (Memory Leak / UX Issue)
+
+Navigation between the language selection screen and the Home screen is currently handled using `Navigator.pushNamed`, which is unnecessarily stacking pages in the navigation stack.
+
+- **Impact:**  
+  Users are able to navigate back to configuration screens that should no longer be accessible, and it may also lead to unnecessary memory usage.
+
+- **Proposed Solution:**  
+  Replace current navigation calls with:
+  - `Navigator.pushReplacementNamed`, or  
+  - `Navigator.pushNamedAndRemoveUntil`  
+
+  This ensures the navigation stack is properly cleared after the initial selection, keeping only the Home screen as the base.
+
+---
+
+#### 7. Product Backlog of Sprint 1
+<img width="1470" height="956" alt="Captura de ecrã 2026-04-20, às 22 14 55" src="https://github.com/user-attachments/assets/409de67b-ae31-439a-b5db-e6ba9dd0491b" />
+
+#### 📦 Release Management
+* **[v2.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v2.0.0):** Includes the functional APK and the core navigation structure.
+
+
 
 ### Sprint 3
 
