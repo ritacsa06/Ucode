@@ -8,16 +8,23 @@ final userCacheService = UserCacheService();
 
 final userDataProvider = FutureProvider<UserModel>((ref) async {
   final cached = await userCacheService.getUserData();
-  final isNotValid = cached.savedAt == null || DateTime.now().difference(cached.savedAt!) > const Duration(hours: 24);
+  final isNotValid =
+      cached.savedAt == null ||
+      DateTime.now().difference(cached.savedAt!) > const Duration(hours: 24);
 
   if (cached.name != null && !isNotValid) {
     debugPrint('Using cached user data');
-    
-    return UserModel(id: cached.id!, username
-    : cached.name!, email: cached.email!, avatar: cached.avatarPath!, currentLanguageId: cached.currentLanguageId!);
+
+    return UserModel(
+      id: cached.id!,
+      username: cached.name!,
+      email: cached.email!,
+      avatar: cached.avatarPath!,
+      currentLanguageId: cached.currentLanguageId!,
+    );
   } else {
     await userCacheService.clearUserData();
-    
+
     final supabase = Supabase.instance.client;
     final user = supabase.auth.currentUser;
 

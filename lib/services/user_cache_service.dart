@@ -3,8 +3,8 @@ import 'package:ucode/model/user_model.dart';
 
 class UserCacheService {
   static const _keyId = 'user_id';
-  static const  _keyName = 'user_name';
-  static const  _keyEmail = 'user_email';
+  static const _keyName = 'user_name';
+  static const _keyEmail = 'user_email';
   static const _keySavedAt = 'user_saved_at';
   static const _keyAvatarPath = 'user_avatar_path';
   static const _keyCurrentLanguageId = 'user_current_language_id';
@@ -19,7 +19,17 @@ class UserCacheService {
     await prefs.setInt(_keySavedAt, DateTime.now().millisecondsSinceEpoch);
   }
 
-  Future<({String? id, String? name, String? email, String? avatarPath, String? currentLanguageId, DateTime? savedAt})> getUserData() async {
+  Future<
+    ({
+      String? id,
+      String? name,
+      String? email,
+      String? avatarPath,
+      String? currentLanguageId,
+      DateTime? savedAt,
+    })
+  >
+  getUserData() async {
     final prefs = await SharedPreferences.getInstance();
     final id = prefs.getString(_keyId);
     final name = prefs.getString(_keyName);
@@ -33,7 +43,14 @@ class UserCacheService {
       savedAt = DateTime.fromMillisecondsSinceEpoch(savedAtMillis);
     }
 
-    return (id: id, name: name, email: email, avatarPath: avatarPath, currentLanguageId: currentLanguageId, savedAt: savedAt);
+    return (
+      id: id,
+      name: name,
+      email: email,
+      avatarPath: avatarPath,
+      currentLanguageId: currentLanguageId,
+      savedAt: savedAt,
+    );
   }
 
   Future<void> clearUserData() async {
