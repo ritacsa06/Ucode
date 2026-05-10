@@ -86,7 +86,13 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: ElevatedButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    '/select_language',
+                                    arguments: (language: language),
+                                  );
+                                },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.white,
                                   padding: const EdgeInsets.all(10),
