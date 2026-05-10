@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/model/language_model.dart';
+import 'package:ucode/providers/current_language_provider.dart';
+import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/providers/language_selection_provider.dart';
 import 'package:ucode/view/select_language/widgets/language_button.dart';
 import 'package:ucode/widgets/custom_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class LanguageSelectionScreen extends ConsumerStatefulWidget {
-  const LanguageSelectionScreen({super.key});
+  final LanguageModel? language;
+
+  const LanguageSelectionScreen({super.key, this.language});
 
   @override
   ConsumerState<LanguageSelectionScreen> createState() =>
@@ -35,7 +40,21 @@ class _LanguageSelectionScreenState
     },
   ];
 
+  @override
+  void initState() {
+    super.initState();
+    // Se uma linguagem foi passada, pré-selecionar
+    if (widget.language != null) {
+      _selectedIndex = _languages.indexWhere(
+        (lang) => lang['name'] == widget.language!.name,
+      );
+    }
+  }
+
   Future<void> _onStartLearning() async {
+    ref.invalidate(currentLanguageProvider);
+    ref.invalidate(currentUserLevelProvider);
+
     if (_selectedIndex == null) return;
     final selectedLangId = _languages[_selectedIndex!]['id'].toString();
 
@@ -52,7 +71,11 @@ class _LanguageSelectionScreenState
     final state = ref.read(languageSelectionProvider);
 
     if (!state.hasError) {
-      Navigator.pushReplacementNamed(context, '/home');
+      if (widget.language == null) {
+        Navigator.pushReplacementNamed(context, '/home');
+      } else {
+        Navigator.pop(context);
+      }
     } else {
       debugPrint('Erro no estado: ${state.error}');
     }
@@ -78,7 +101,9 @@ class _LanguageSelectionScreenState
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Please select a language\nto start your journey!',
+                  widget.language == null
+                      ? 'Please select a language\nto start your journey!'
+                      : 'Please select a language\nto continue learning!',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.poppins(
                     color: Colors.white,
@@ -107,7 +132,9 @@ class _LanguageSelectionScreenState
 
                 const SizedBox(height: 80),
                 CustomButton(
-                  text: 'Start Learning',
+                  text: widget.language == null
+                      ? 'Start Learning'
+                      : 'Change Language',
                   width: 327,
                   height: 45,
                   buttonColor: const Color(0xFFFFD647),
