@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
-class ProfileView extends StatelessWidget {
+class ProfileView extends ConsumerWidget {
   const ProfileView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
@@ -61,11 +62,9 @@ class ProfileView extends StatelessWidget {
                 ),
                 const SizedBox(height: 28),
 
-                // Avatar + Info centered
                 Center(
                   child: Column(
                     children: [
-                      // Avatar circle
                       Container(
                         width: 150,
                         height: 150,
@@ -81,7 +80,6 @@ class ProfileView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      // Name
                       Text(
                         'Name',
                         style: GoogleFonts.poppins(
@@ -92,7 +90,6 @@ class ProfileView extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
 
-                      // Email
                       Text(
                         'user.email@gmail.com',
                         style: GoogleFonts.poppins(
@@ -103,7 +100,6 @@ class ProfileView extends StatelessWidget {
                       ),
                       const SizedBox(height: 14),
 
-                      // Language icons row
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -129,20 +125,78 @@ class ProfileView extends StatelessWidget {
                       SizedBox(height: 28),
                       CustomButton(
                         text: 'Log Out',
-                        width: 200,
+                        width: double.infinity,
                         height: 40,
-                        buttonColor: const Color.fromARGB(255, 94, 27, 94),
+                        buttonColor: const Color.fromARGB(255, 225, 110, 9),
                         textColor: Colors.white,
-                        onPressed: null,
+                        onPressed: () {},
                       ),
                       SizedBox(height: 20),
                       CustomButton(
                         text: 'Delete Account',
-                        width: 200,
+                        width: double.infinity,
                         height: 40,
-                        buttonColor: const Color.fromARGB(255, 255, 0, 0),
+                        buttonColor: const Color.fromARGB(255, 154, 5, 5),
                         textColor: Colors.white,
-                        onPressed: null,
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              backgroundColor: const Color(0xFF1A2A4A),
+                              title: Text(
+                                'Are you sure you want to delete your account?',
+                                style: GoogleFonts.poppins(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              content: Text(
+                                'This action cannot be undone.',
+                                style: GoogleFonts.poppins(
+                                  color: Colors.white70,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(context),
+                                  child: Text(
+                                    'Cancel',
+                                    style: GoogleFonts.poppins(
+                                      color: Colors.white70,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    // Handle delete account logic
+                                  },
+                                  child: Text(
+                                    'Delete',
+                                    style: GoogleFonts.poppins(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        'All your personal data and progress will be lost',
+                        style: GoogleFonts.poppins(
+                          color: Colors.white70,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
