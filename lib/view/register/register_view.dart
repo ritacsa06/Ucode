@@ -164,7 +164,8 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                     Center(
                       child: TextButton(
                         key: const Key('register_button'),
-                        onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+                        onPressed: () =>
+                            Navigator.pushReplacementNamed(context, '/login'),
                         child: Text(
                           'Login here',
                           style: GoogleFonts.poppins(
