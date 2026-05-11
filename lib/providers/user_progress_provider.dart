@@ -4,6 +4,8 @@ import 'package:ucode/model/level_model.dart';
 import 'package:ucode/providers/all_user_languages_provider.dart';
 import 'package:ucode/providers/current_language_provider.dart';
 import 'package:ucode/providers/current_user_level_provider.dart';
+import 'package:ucode/providers/total_xp_provider.dart';
+import 'package:ucode/providers/completed_progress_provider.dart';
 
 class UserProgressProvider extends Notifier<AsyncValue<void>> {
   @override
@@ -20,7 +22,7 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
       final userId = supabase.auth.currentUser?.id;
 
       if (userId == null) {
-        throw Exception('Utilizador não autenticado no Supabase');
+        throw Exception('User not authenticated');
       }
 
       await supabase.from('user_levels').upsert({
@@ -71,6 +73,8 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
 
       ref.invalidate(currentUserLevelProvider);
       ref.invalidate(currentLanguageProvider);
+      ref.invalidate(totalXpProvider);
+      ref.invalidate(completedProgressProvider);
       ref.invalidate(allUserLanguagesProvider);
 
       state = AsyncData(null);
