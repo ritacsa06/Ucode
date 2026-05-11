@@ -137,7 +137,7 @@ At the end, it is good to add a rough indication of the value of the user story 
 ### Domain model
 
 <p align="center" justify="center">
-  <img width="3198" height="1391" src="https://github.com/user-attachments/assets/9d4759fa-11df-48de-9893-8359ca5ab4fa" alt="The diagram represents the structure of the Ucode learning app. 
+  <img width="3198" height="1391" alt="Novo mural(4)" src="https://github.com/user-attachments/assets/f3c50b39-35f7-4f19-8892-44e62161fe79" alt="The diagram represents the structure of the Ucode learning app. 
        Users learn programming languages through levels, lessons, and exercises. 
        Their progress is tracked per level and language, and badges can be earned as achievements."/>
 </p>
