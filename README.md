@@ -622,6 +622,16 @@ Implement a Shimmer effect (Skeleton Screen) to replace the immediate rendering 
 
   This ensures a smoother, more premium user experience by visually preparing the user for the content that is about to load.
 
+##### 2. Lives do not restore between levels
+ 
+The application fails to reset the user's life count when transitioning to a new level. If a user loses lives in a previous stage, they begin the subsequent stage with the remaining balance instead of a full set.
+
+- **Impact:**  
+This creates an unintended increase in difficulty for the user, as the game's mechanics should provide a "fresh start" at the beginning of each new level.
+
+- **Proposed Solution:**  
+Update the level-transition logic to trigger a restoreLives() function or a state reset. Upon the successful completion of a level and the initialization of the next, the lives variable must be reset to its maximum value (3).
+
 ---
 
 #### 7. Product Backlog of Sprint 2
