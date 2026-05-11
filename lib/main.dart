@@ -83,15 +83,15 @@ class MyApp extends ConsumerWidget {
           );
         }
 
-        if(settings.name == '/select_avatar') {
+        if (settings.name == '/select_avatar') {
           final arguments = settings.arguments;
-          final String? avatarPath =
-              arguments is ({String avatarPath})
+          final String? avatarPath = arguments is ({String avatarPath})
               ? arguments.avatarPath
               : null;
 
           return MaterialPageRoute(
-            builder: (context) => AvatarSelectionView(selectedAvatar: avatarPath),
+            builder: (context) =>
+                AvatarSelectionView(selectedAvatar: avatarPath),
           );
         }
         return null;

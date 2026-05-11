@@ -12,8 +12,28 @@ class AvatarSelectionView extends StatefulWidget {
   State<AvatarSelectionView> createState() => _AvatarSelectionViewState();
 }
 
+final Map<String, int> avatarMap = {
+  'assets/icon/bear.svg': 0,
+  'assets/icon/deer.svg': 1,
+  'assets/icon/panda.svg': 2,
+  'assets/icon/parrot.svg': 3,
+  'assets/icon/serpent.svg': 4,
+  'assets/icon/jaguar.svg': 5,
+  'assets/icon/bird.svg': 6,
+  'assets/icon/turtle.svg': 7,
+};
+
 class _AvatarSelectionViewState extends State<AvatarSelectionView> {
   int? _selectedIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.selectedAvatar != null) {
+      _selectedIndex = avatarMap[widget.selectedAvatar!];
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -107,7 +127,7 @@ class _AvatarSelectionViewState extends State<AvatarSelectionView> {
       ),
     );
   }
-  
+
   Widget _avatarItem(int index, String assetPath) {
     final isSelected = _selectedIndex == index;
     return Container(
@@ -122,10 +142,7 @@ class _AvatarSelectionViewState extends State<AvatarSelectionView> {
         onTap: () => setState(() => _selectedIndex = index),
         child: CircleAvatar(
           backgroundColor: Colors.transparent,
-          child: SvgPicture.asset(
-            assetPath,
-            fit: BoxFit.contain,
-          ),
+          child: SvgPicture.asset(assetPath, fit: BoxFit.contain),
         ),
       ),
     );
