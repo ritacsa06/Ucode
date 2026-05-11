@@ -43,6 +43,12 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
             .update({'xp': currentXp + level.experience})
             .eq('user_id', userId)
             .eq('language_id', level.languageId);
+      } else {
+        await supabase.from('user_languages').insert({
+          'user_id': userId,
+          'language_id': level.languageId,
+          'xp': level.experience,
+        });
       }
 
       final nextLevelResponse = await supabase
