@@ -3,18 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/providers/user_data_provider.dart';
 import 'package:flutter_svg/svg.dart';
 
-
-class CustomAppBar extends ConsumerStatefulWidget implements PreferredSizeWidget {
+class CustomAppBar extends ConsumerStatefulWidget
+    implements PreferredSizeWidget {
   const CustomAppBar({super.key});
-  @override 
-  ConsumerState<CustomAppBar> createState() => _CustomAppBarState(); 
+  @override
+  ConsumerState<CustomAppBar> createState() => _CustomAppBarState();
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
 }
-  class _CustomAppBarState extends ConsumerState<CustomAppBar> { 
 
+class _CustomAppBarState extends ConsumerState<CustomAppBar> {
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(userDataProvider);
@@ -30,22 +29,26 @@ class CustomAppBar extends ConsumerStatefulWidget implements PreferredSizeWidget
           fit: BoxFit.contain,
         ),
         actions: [
-           Container(
+          Container(
             margin: EdgeInsets.only(right: 30),
-      padding: EdgeInsets.all(4),
-      
-      width: 50,
-      height: 50,
-      child: GestureDetector(
-        onTap: () {
-          Navigator.pushReplacementNamed(context, '/select_avatar', arguments: userData.avatar);
-        },
-        child: CircleAvatar(
-          backgroundColor: Colors.transparent,
-          child: SvgPicture.asset(userData.avatar, fit: BoxFit.contain),
-        ),
-      ),
-    )
+            padding: EdgeInsets.all(4),
+
+            width: 50,
+            height: 50,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pushReplacementNamed(
+                  context,
+                  '/select_avatar',
+                  arguments: userData.avatar,
+                );
+              },
+              child: CircleAvatar(
+                backgroundColor: Colors.transparent,
+                child: SvgPicture.asset(userData.avatar, fit: BoxFit.contain),
+              ),
+            ),
+          ),
         ],
       ),
       loading: () => AppBar(
@@ -113,6 +116,4 @@ class CustomAppBar extends ConsumerStatefulWidget implements PreferredSizeWidget
       ],
     );
   }
-
-
 }

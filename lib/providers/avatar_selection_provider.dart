@@ -4,6 +4,7 @@ import 'package:ucode/providers/user_data_provider.dart';
 import 'package:ucode/services/user_cache_service.dart';
 
 final userCache = UserCacheService();
+
 class AvatarSelectionNotifier extends Notifier<AsyncValue<void>> {
   @override
   AsyncValue<void> build() => const AsyncData(null);
