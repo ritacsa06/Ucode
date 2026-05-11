@@ -2,12 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ucode/view/profile/profile_view.dart';
+import 'package:ucode/model/user_model.dart';
+import 'package:ucode/providers/user_data_provider.dart';
 
 void main() {
   group('ProfileView', () {
+    final mockUserData = UserModel(
+      id: '1',
+      username: 'Test User',
+      email: 'test@example.com',
+      avatar: 'assets/icon/avatar.svg',
+      currentLanguageId: '1',
+    );
+
     // Helper widget to wrap the view with necessary providers
     Widget createTestWidget() {
       return ProviderScope(
+        overrides: [
+          userDataProvider.overrideWith((ref) => Future.value(mockUserData)),
+        ],
         child: MaterialApp(home: Scaffold(body: ProfileView())),
       );
     }
@@ -16,31 +29,37 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(Scaffold), findsWidgets);
     });
 
     testWidgets('displays Profile title text', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.text('Profile'), findsWidgets);
     });
 
     testWidgets('displays hardcoded name text', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.text('Name'), findsOneWidget);
     });
 
     testWidgets('displays hardcoded email text', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.text('user.email@gmail.com'), findsOneWidget);
     });
 
     testWidgets('displays profile avatar', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(CircleAvatar), findsOneWidget);
     });
 
     testWidgets('displays language icons row', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       // Check that at least some images are displayed (HTML, Python, C++)
       final images = find.byType(Image);
       expect(images, findsWidgets);
@@ -48,11 +67,13 @@ void main() {
 
     testWidgets('displays Log Out button', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.text('Log Out'), findsOneWidget);
     });
 
     testWidgets('displays Delete Account button', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.text('Delete Account'), findsOneWidget);
     });
 
@@ -60,6 +81,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(
         find.text('All your personal data and progress will be lost'),
         findsOneWidget,
@@ -70,6 +92,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
     });
 
@@ -77,6 +100,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       final appBar = find.byType(AppBar);
       expect(appBar, findsOneWidget);
     });
@@ -85,6 +109,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
 
       // Tap the Delete Account button
       await tester.tap(find.text('Delete Account'));
@@ -103,6 +128,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Delete Account'));
       await tester.pumpAndSettle();
@@ -115,6 +141,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Delete Account'));
       await tester.pumpAndSettle();
@@ -134,11 +161,13 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(SingleChildScrollView), findsOneWidget);
     });
 
     testWidgets('has background image decoration', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(Container), findsWidgets);
     });
 
@@ -146,11 +175,13 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(SafeArea), findsWidgets);
     });
 
     testWidgets('profile section is centered', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(Center), findsWidgets);
     });
 
@@ -158,6 +189,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(Row), findsWidgets);
     });
 
@@ -166,6 +198,7 @@ void main() {
         WidgetTester tester,
       ) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
         await tester.tap(find.text('Delete Account'));
         await tester.pumpAndSettle();
@@ -180,6 +213,7 @@ void main() {
         WidgetTester tester,
       ) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
         final profileTitle = find.text('Profile');
         expect(profileTitle, findsWidgets);
@@ -187,6 +221,7 @@ void main() {
 
       testWidgets('Name text is displayed', (WidgetTester tester) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
         final name = find.text('Name');
         expect(name, findsOneWidget);
@@ -194,6 +229,7 @@ void main() {
 
       testWidgets('Email text is displayed', (WidgetTester tester) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
         final email = find.text('user.email@gmail.com');
         expect(email, findsOneWidget);
@@ -203,6 +239,7 @@ void main() {
     group('Button States', () {
       testWidgets('Log Out button is tappable', (WidgetTester tester) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
         expect(find.text('Log Out'), findsOneWidget);
         // Button should be findable and tappable
@@ -214,6 +251,7 @@ void main() {
         WidgetTester tester,
       ) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
         expect(find.text('Delete Account'), findsOneWidget);
         await tester.tap(find.text('Delete Account'));
