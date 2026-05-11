@@ -7,6 +7,7 @@ import 'package:ucode/model/language_model.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/view/exercises/exercises_view.dart';
 import 'package:ucode/view/register/register_view.dart';
+import 'package:ucode/view/select_avatar/select_avatar_view.dart';
 import 'package:ucode/view/select_language/language_selection_screen.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
@@ -79,6 +80,18 @@ class MyApp extends ConsumerWidget {
 
           return MaterialPageRoute(
             builder: (context) => LanguageSelectionScreen(language: language),
+          );
+        }
+
+        if(settings.name == '/select_avatar') {
+          final arguments = settings.arguments;
+          final String? avatarPath =
+              arguments is ({String avatarPath})
+              ? arguments.avatarPath
+              : null;
+
+          return MaterialPageRoute(
+            builder: (context) => AvatarSelectionView(selectedAvatar: avatarPath),
           );
         }
         return null;
