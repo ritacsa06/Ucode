@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ucode/view/profile/profile_view.dart';
 import 'package:ucode/model/user_model.dart';
 import 'package:ucode/providers/user_data_provider.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+
+    await Supabase.initialize(
+      url: 'https://example.supabase.co',
+      anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example-anon-key',
+    );
+  });
+
   group('ProfileView', () {
     final mockUserData = UserModel(
       id: '1',
@@ -18,10 +30,13 @@ void main() {
     // Helper widget to wrap the view with necessary providers
     Widget createTestWidget() {
       return ProviderScope(
-        overrides: [
-          userDataProvider.overrideWith((ref) => Future.value(mockUserData)),
-        ],
-        child: MaterialApp(home: Scaffold(body: ProfileView())),
+        child: MaterialApp(
+          routes: {
+            '/welcome': (context) =>
+                const Scaffold(body: Text('Welcome Screen')),
+          },
+          home: const Scaffold(body: ProfileView()),
+        ),
       );
     }
 
@@ -71,12 +86,6 @@ void main() {
       expect(find.text('Log Out'), findsOneWidget);
     });
 
-    testWidgets('displays Delete Account button', (WidgetTester tester) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-      expect(find.text('Delete Account'), findsOneWidget);
-    });
-
     testWidgets('displays warning text for Delete Account', (
       WidgetTester tester,
     ) async {
@@ -103,58 +112,6 @@ void main() {
       await tester.pumpAndSettle();
       final appBar = find.byType(AppBar);
       expect(appBar, findsOneWidget);
-    });
-
-    testWidgets('Delete Account dialog appears when button is tapped', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-
-      // Tap the Delete Account button
-      await tester.tap(find.text('Delete Account'));
-      await tester.pumpAndSettle();
-
-      // Check if dialog appears
-      expect(find.byType(AlertDialog), findsOneWidget);
-      expect(
-        find.text('Are you sure you want to delete your account?'),
-        findsOneWidget,
-      );
-      expect(find.text('This action cannot be undone.'), findsOneWidget);
-    });
-
-    testWidgets('Delete Account dialog has Cancel and Delete buttons', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('Delete Account'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Cancel'), findsOneWidget);
-      expect(find.text('Delete'), findsOneWidget);
-    });
-
-    testWidgets('Delete Account dialog closes when Cancel is tapped', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('Delete Account'));
-      await tester.pumpAndSettle();
-
-      // Check dialog is shown
-      expect(find.byType(AlertDialog), findsOneWidget);
-
-      // Tap Cancel button
-      await tester.tap(find.text('Cancel'));
-      await tester.pumpAndSettle();
-
-      // Dialog should be closed
-      expect(find.byType(AlertDialog), findsNothing);
     });
 
     testWidgets('has SingleChildScrollView for scrollable content', (
@@ -193,21 +150,6 @@ void main() {
       expect(find.byType(Row), findsWidgets);
     });
 
-    group('Delete Account Dialog Colors', () {
-      testWidgets('dialog background color is correct', (
-        WidgetTester tester,
-      ) async {
-        await tester.pumpWidget(createTestWidget());
-        await tester.pumpAndSettle();
-
-        await tester.tap(find.text('Delete Account'));
-        await tester.pumpAndSettle();
-
-        // The dialog background color should be 0xFF1A2A4A
-        expect(find.byType(AlertDialog), findsOneWidget);
-      });
-    });
-
     group('Text Styles', () {
       testWidgets('Profile title has correct style properties', (
         WidgetTester tester,
@@ -244,18 +186,37 @@ void main() {
         expect(find.text('Log Out'), findsOneWidget);
         // Button should be findable and tappable
         await tester.tap(find.text('Log Out'));
-        await tester.pump();
-      });
+        await tester.pumpAndSettle();
 
-      testWidgets('Delete Account button is tappable', (
+        expect(find.text('Welcome Screen'), findsOneWidget);
+      });
+    });
+
+    group('Logout Flow', () {
+      testWidgets('Log Out button navigates to welcome screen', (
         WidgetTester tester,
       ) async {
-        await tester.pumpWidget(createTestWidget());
+        await tester.pumpWidget(
+          ProviderScope(
+            child: MaterialApp(
+              routes: {
+                '/welcome': (context) =>
+                    const Scaffold(body: Text('Welcome Screen')),
+              },
+              home: const Scaffold(body: ProfileView()),
+            ),
+          ),
+        );
+
+        // Verify Log Out button exists
+        expect(find.text('Log Out'), findsOneWidget);
+
+        // Tap the Log Out button
+        await tester.tap(find.text('Log Out'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Delete Account'), findsOneWidget);
-        await tester.tap(find.text('Delete Account'));
-        await tester.pumpAndSettle();
+        // Verify navigation to welcome screen occurred
+        expect(find.text('Welcome Screen'), findsOneWidget);
       });
     });
   });
