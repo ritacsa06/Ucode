@@ -93,8 +93,6 @@ void main() {
       expect(find.text('Log Out'), findsOneWidget);
     });
 
-
-
     testWidgets('displays AppBar with settings icon', (
       WidgetTester tester,
     ) async {

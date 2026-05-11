@@ -62,7 +62,10 @@ class ProfileView extends ConsumerWidget {
             ),
             child: SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 16,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -140,6 +143,7 @@ class ProfileView extends ConsumerWidget {
                               await userCache.clearUserData();
                               clearAppProvidersOnLogout(ref);
                               Navigator.pushReplacementNamed(
+                                // ignore: use_build_context_synchronously
                                 context,
                                 "/welcome",
                               );
