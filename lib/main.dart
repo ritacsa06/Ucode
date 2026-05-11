@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ucode/app/main_screen.dart';
+import 'package:ucode/model/language_model.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/view/exercises/exercises_view.dart';
 import 'package:ucode/view/register/register_view.dart';
@@ -17,7 +18,6 @@ final Map<String, WidgetBuilder> simpleRoutes = {
   '/register': (context) => const RegisterPageView(),
   '/home': (context) => const MainScreen(),
   '/signIn': (context) => const WelcomeView(),
-  '/select_language': (context) => const LanguageSelectionScreen(),
 };
 
 Future<void> main() async {
@@ -67,6 +67,18 @@ class MyApp extends ConsumerWidget {
           return MaterialPageRoute(
             builder: (context) =>
                 TheoryView(level: args.level, language: args.language),
+          );
+        }
+
+        if (settings.name == '/select_language') {
+          final arguments = settings.arguments;
+          final LanguageModel? language =
+              arguments is ({LanguageModel language})
+              ? arguments.language
+              : null;
+
+          return MaterialPageRoute(
+            builder: (context) => LanguageSelectionScreen(language: language),
           );
         }
         return null;

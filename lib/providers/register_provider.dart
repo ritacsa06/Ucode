@@ -26,7 +26,11 @@ class RegisterNotifier extends Notifier<AsyncValue<void>> {
       }
 
       if (user != null) {
-        await supabase.from('users').insert({'id': user.id, 'username': name});
+        await supabase.from('users').insert({
+          'id': user.id,
+          'username': name,
+          'email': email,
+        });
 
         state = AsyncData(null);
         return;

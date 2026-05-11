@@ -44,19 +44,19 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
     final currentLevelAsync = ref.watch(currentUserLevelProvider);
 
     return currentLanguageAsync.when(
-      loading: () => Image.asset('assets/images/loadingPage.png'),
+      loading: () => Image.asset('assets/images/snakeBackground.png'),
       error: (err, stack) => Scaffold(body: Center(child: Text('ERRO: $err'))),
       data: (language) {
         final languageName = language.name;
         final levelsListAsync = ref.watch(allLevelsProvider(language.id));
 
         return currentLevelAsync.when(
-          loading: () => Image.asset('assets/images/loadingPage.png'),
+          loading: () => Image.asset('assets/images/snakeBackground.png'),
           error: (err, stack) =>
               Scaffold(body: Center(child: Text('ERRO: $err'))),
           data: (currentLevel) {
             return levelsListAsync.when(
-              loading: () => Image.asset('assets/images/loadingPage.png'),
+              loading: () => Image.asset('assets/images/snakeBackground.png'),
               error: (err, stack) =>
                   Scaffold(body: Center(child: Text('ERRO: $err'))),
               data: (allLevels) {
@@ -86,7 +86,13 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: ElevatedButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    '/select_language',
+                                    arguments: (language: language),
+                                  );
+                                },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.white,
                                   padding: const EdgeInsets.all(10),
