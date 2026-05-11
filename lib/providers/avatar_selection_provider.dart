@@ -25,12 +25,14 @@ class AvatarSelectionNotifier extends Notifier<AsyncValue<void>> {
           .update({'avatar': avatarPath})
           .eq('id', userId);
 
+      await userCache.clearUserData();
+
       state = const AsyncData(null);
 
       ref.invalidate(userDataProvider);
-      userCache.clearUserData();
     } catch (e, stack) {
       state = AsyncError(e, stack);
+      Error.throwWithStackTrace(e, stack);
     }
   }
 }
