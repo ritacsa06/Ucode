@@ -21,56 +21,71 @@ void main() {
       authStreamController.close();
     });
 
-    test('authStateProvider should return a stream of AuthState changes', () async {
-      final mockAuthState = MockAuthState();
-      when(() => mockAuthState.session).thenReturn(null);
+    test(
+      'authStateProvider should return a stream of AuthState changes',
+      () async {
+        final mockAuthState = MockAuthState();
+        when(() => mockAuthState.session).thenReturn(null);
 
-      authStreamController.add(mockAuthState);
+        authStreamController.add(mockAuthState);
 
-      final container = ProviderContainer(
-        overrides: [
-          authStateProvider.overrideWith((ref) => authStreamController.stream),
-        ],
-      );
+        final container = ProviderContainer(
+          overrides: [
+            authStateProvider.overrideWith(
+              (ref) => authStreamController.stream,
+            ),
+          ],
+        );
 
-      final authStream = container.read(authStateProvider);
-      expect(authStream, isA<AsyncValue>());
-    });
+        final authStream = container.read(authStateProvider);
+        expect(authStream, isA<AsyncValue>());
+      },
+    );
 
-    test('authStateProvider handles authenticated state with session', () async {
-      final mockAuthState = MockAuthState();
-      final mockSession = MockSession();
+    test(
+      'authStateProvider handles authenticated state with session',
+      () async {
+        final mockAuthState = MockAuthState();
+        final mockSession = MockSession();
 
-      when(() => mockAuthState.session).thenReturn(mockSession);
+        when(() => mockAuthState.session).thenReturn(mockSession);
 
-      authStreamController.add(mockAuthState);
+        authStreamController.add(mockAuthState);
 
-      final container = ProviderContainer(
-        overrides: [
-          authStateProvider.overrideWith((ref) => authStreamController.stream),
-        ],
-      );
+        final container = ProviderContainer(
+          overrides: [
+            authStateProvider.overrideWith(
+              (ref) => authStreamController.stream,
+            ),
+          ],
+        );
 
-      final authStream = container.read(authStateProvider);
-      expect(authStream, isA<AsyncValue>());
-    });
+        final authStream = container.read(authStateProvider);
+        expect(authStream, isA<AsyncValue>());
+      },
+    );
 
-    test('authStateProvider handles unauthenticated state without session', () async {
-      final mockAuthState = MockAuthState();
+    test(
+      'authStateProvider handles unauthenticated state without session',
+      () async {
+        final mockAuthState = MockAuthState();
 
-      when(() => mockAuthState.session).thenReturn(null);
+        when(() => mockAuthState.session).thenReturn(null);
 
-      authStreamController.add(mockAuthState);
+        authStreamController.add(mockAuthState);
 
-      final container = ProviderContainer(
-        overrides: [
-          authStateProvider.overrideWith((ref) => authStreamController.stream),
-        ],
-      );
+        final container = ProviderContainer(
+          overrides: [
+            authStateProvider.overrideWith(
+              (ref) => authStreamController.stream,
+            ),
+          ],
+        );
 
-      final authStream = container.read(authStateProvider);
-      expect(authStream, isA<AsyncValue>());
-    });
+        final authStream = container.read(authStateProvider);
+        expect(authStream, isA<AsyncValue>());
+      },
+    );
 
     test('authStateProvider emits multiple states in sequence', () async {
       final unauthenticatedState = MockAuthState();
@@ -95,25 +110,30 @@ void main() {
       expect(statesList.last.session, isNotNull);
     });
 
-    test('authStateProvider maintains login state across app lifecycle', () async {
-      final authenticatedState = MockAuthState();
-      final mockSession = MockSession();
+    test(
+      'authStateProvider maintains login state across app lifecycle',
+      () async {
+        final authenticatedState = MockAuthState();
+        final mockSession = MockSession();
 
-      when(() => authenticatedState.session).thenReturn(mockSession);
+        when(() => authenticatedState.session).thenReturn(mockSession);
 
-      authStreamController.add(authenticatedState);
+        authStreamController.add(authenticatedState);
 
-      final container = ProviderContainer(
-        overrides: [
-          authStateProvider.overrideWith((ref) => authStreamController.stream),
-        ],
-      );
+        final container = ProviderContainer(
+          overrides: [
+            authStateProvider.overrideWith(
+              (ref) => authStreamController.stream,
+            ),
+          ],
+        );
 
-      final authStream = container.read(authStateProvider);
-      expect(authStream, isA<AsyncValue>());
-      
-      await Future.delayed(const Duration(milliseconds: 50));
-      expect(authStream, isA<AsyncValue>());
-    });
+        final authStream = container.read(authStateProvider);
+        expect(authStream, isA<AsyncValue>());
+
+        await Future.delayed(const Duration(milliseconds: 50));
+        expect(authStream, isA<AsyncValue>());
+      },
+    );
   });
 }

@@ -64,15 +64,14 @@ void main() {
       ];
 
       expect(languages, hasLength(3));
-      expect(languages.map((l) => l.name),
-          containsAll(['Python', 'JavaScript', 'Java']));
+      expect(
+        languages.map((l) => l.name),
+        containsAll(['Python', 'JavaScript', 'Java']),
+      );
     });
 
     test('language model maintains data integrity', () {
-      const languageData = {
-        'id': 'lang-test',
-        'name': 'Test Language',
-      };
+      const languageData = {'id': 'lang-test', 'name': 'Test Language'};
 
       final language = LanguageModel.fromMap(languageData);
 
@@ -94,4 +93,3 @@ void main() {
     });
   });
 }
-

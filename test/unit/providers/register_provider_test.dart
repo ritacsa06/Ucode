@@ -41,25 +41,27 @@ void main() {
       expect(state1.runtimeType, equals(state2.runtimeType));
     });
 
-    test('multiple provider containers maintain independent registration state', () {
-      final container1 = ProviderContainer();
-      final container2 = ProviderContainer();
+    test(
+      'multiple provider containers maintain independent registration state',
+      () {
+        final container1 = ProviderContainer();
+        final container2 = ProviderContainer();
 
-      final state1 = container1.read(registerProvider);
-      final state2 = container2.read(registerProvider);
+        final state1 = container1.read(registerProvider);
+        final state2 = container2.read(registerProvider);
 
-      expect(state1.runtimeType, equals(state2.runtimeType));
+        expect(state1.runtimeType, equals(state2.runtimeType));
 
-      container1.dispose();
-      container2.dispose();
-    });
+        container1.dispose();
+        container2.dispose();
+      },
+    );
 
     test('register method signature accepts name, email, password', () {
       final notifier = container.read(registerProvider.notifier);
-      
+
       // Verify the method exists and accepts the parameters
       expect(notifier.register, isNotNull);
     });
   });
 }
-
