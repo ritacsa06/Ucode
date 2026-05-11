@@ -22,10 +22,7 @@ class _AppRootState extends State<AppRoot> {
 
   @override
   Widget build(BuildContext context) {
-    return ProviderScope(
-      key: _providerScopeKey,
-      child: const MyApp(),
-    );
+    return ProviderScope(key: _providerScopeKey, child: const MyApp());
   }
 }
 
