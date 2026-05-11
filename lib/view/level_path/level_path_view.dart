@@ -87,7 +87,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                               alignment: Alignment.centerLeft,
                               child: ElevatedButton(
                                 onPressed: () {
-                                  Navigator.pushNamed(
+                                  Navigator.pushReplacementNamed(
                                     context,
                                     '/select_language',
                                     arguments: (language: language),
@@ -172,7 +172,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                                   isCurrentLevel: isCurrent,
                                   onPressed: () {
                                     if (!isLocked) {
-                                      Navigator.pushNamed(
+                                      Navigator.pushReplacementNamed(
                                         context,
                                         '/theory',
                                         // Passamos o objeto levelItem inteiro!

@@ -9,7 +9,7 @@ void main() {
 
       // Act & Assert
       expect(authService.signOut, isNotNull);
-      expect(authService.signOut, true);
+      expect(authService.signOut, isA<Function>());
     });
 
     test('signOut method is callable', () {

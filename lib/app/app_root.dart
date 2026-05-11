@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/app/main_app.dart';
 
+// ignore: library_private_types_in_public_api
 final GlobalKey<_AppRootState> appRootKey = GlobalKey<_AppRootState>();
 
 class AppRoot extends StatefulWidget {

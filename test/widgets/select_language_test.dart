@@ -16,7 +16,8 @@ void main() {
       final app = MaterialApp(
         home: Builder(
           builder: (context) => ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, '/select_language'),
+            onPressed: () =>
+                Navigator.pushReplacementNamed(context, '/select_language'),
             child: const Text('Go'),
           ),
         ),
@@ -62,7 +63,7 @@ void main() {
       final app = MaterialApp(
         home: Builder(
           builder: (context) => ElevatedButton(
-            onPressed: () => Navigator.pushNamed(
+            onPressed: () => Navigator.pushReplacementNamed(
               context,
               '/select_language',
               arguments: (language: language),
