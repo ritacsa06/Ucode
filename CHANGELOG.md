@@ -41,16 +41,16 @@
 - **Current Language Change:** Added a button on the main page that allows users to switch their learning language at any time without progress loss.
 - **Progress Indicators:** Implementation of progress bar widgets on both the exercises and profile pages to track level and language completion.
 - **Offline Support:** Added data caching, allowing users to view their saved progress even without an internet connection.
-- 
+  
 ### 🛠️ Technical Improvements (Changed)
--**Avatar System Refinement:** Removal of the hardcoded predefined avatar in favor of a dynamic selection system.
--**Session Persistence:** Implemented logic to ensure the user's login persists across app restarts.
--**Progress Continuity:** Data architecture update to ensure learning progress is maintained when switching between different languages.
--**User Identity Display:** The profile now dynamically retrieves and displays the user's name and email from the database.
+- **Avatar System Refinement:** Removal of the hardcoded predefined avatar in favor of a dynamic selection system.
+- **Session Persistence:** Implemented logic to ensure the user's login persists across app restarts.
+- **Progress Continuity:** Data architecture update to ensure learning progress is maintained when switching between different languages.
+- **User Identity Display:** The profile now dynamically retrieves and displays the user's name and email from the database.
 
 ### 🐛 Known Issues / Bugs (Fixed/Known Issues)
--**Visual Initialization Glitch:** The navigation bar is rendering prematurely before data fetching is completed.
--**Lives do not restore between levels:** The application fails to reset the user's life count when transitioning to a new level.
+- **Visual Initialization Glitch:** The navigation bar is rendering prematurely before data fetching is completed.
+- **Lives do not restore between levels:** The application fails to reset the user's life count when transitioning to a new level.
 
 ### 📦 Documentation
 - Updated the domain model.
