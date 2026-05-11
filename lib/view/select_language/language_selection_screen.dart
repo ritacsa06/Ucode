@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/model/language_model.dart';
+import 'package:ucode/providers/all_user_languages_provider.dart';
 import 'package:ucode/providers/current_language_provider.dart';
 import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/providers/language_selection_provider.dart';
@@ -54,6 +55,7 @@ class _LanguageSelectionScreenState
   Future<void> _onStartLearning() async {
     ref.invalidate(currentLanguageProvider);
     ref.invalidate(currentUserLevelProvider);
+    ref.invalidate(allUserLanguagesProvider);
 
     if (_selectedIndex == null) return;
     final selectedLangId = _languages[_selectedIndex!]['id'].toString();
