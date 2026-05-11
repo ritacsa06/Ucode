@@ -160,7 +160,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 child: TextButton(
                                   key: const Key('register_button'),
                                   onPressed: () =>
-                                      Navigator.pushNamed(context, '/register'),
+                                      Navigator.pushReplacementNamed(context, '/register'),
                                   child: Text(
                                     'Register here',
                                     style: GoogleFonts.poppins(
