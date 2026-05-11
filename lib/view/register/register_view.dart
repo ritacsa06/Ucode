@@ -147,7 +147,7 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                               );
                             }
                           : () {
-                              showError('se fill all the forms');
+                              showError('Please fill all the forms');
                             },
                     ),
                     SizedBox(height: 40),
