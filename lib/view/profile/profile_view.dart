@@ -3,13 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/widgets/custom_button.dart';
+import 'package:ucode/providers/user_data_provider.dart';
+
 
 class ProfileView extends ConsumerWidget {
   const ProfileView({super.key});
+  
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
+      final user = ref.watch(userDataProvider);
+
+     return user.when(
+      data: (userData) => Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         backgroundColor: Color.fromRGBO(24, 59, 110, 1),
@@ -74,7 +80,7 @@ class ProfileView extends ConsumerWidget {
                         ),
                         child: CircleAvatar(
                           child: SvgPicture.asset(
-                            'assets/icon/bear.svg',
+                            userData.avatar,
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -206,6 +212,13 @@ class ProfileView extends ConsumerWidget {
           ),
         ),
       ),
+    ),
+      loading: () => const Scaffold(
+  body: Center(child: CircularProgressIndicator()),
+),
+error: (error, stack) => Scaffold(
+  body: Center(child: Text('Erro: $error')),
+),
     );
-  }
+}
 }
