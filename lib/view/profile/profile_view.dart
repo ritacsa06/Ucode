@@ -136,6 +136,7 @@ class ProfileView extends ConsumerWidget {
                           onPressed: () {},
                         ),
                         SizedBox(height: 20),
+                        /*
                         CustomButton(
                           text: 'Delete Account',
                           width: double.infinity,
@@ -202,6 +203,7 @@ class ProfileView extends ConsumerWidget {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+                        */
                       ],
                     ),
                   ),
