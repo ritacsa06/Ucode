@@ -639,8 +639,13 @@ Update the level-transition logic to trigger a restoreLives() function or a stat
 ---
 
 #### 7. Product Backlog of Sprint 2
+**Beggining of the Sprint**
 <img width="1920" height="1080" alt="sprint2-beggining" alt="backlog at the beggining of the sprint" src="https://github.com/user-attachments/assets/b50a83bc-faa1-4cce-a6f3-a1c46daee5f0" />
+
+**Middle of the Sprint**
 <img width="1920" height="1080" alt="Sprint2middle"  alt="backlog in the middle of the sprint" src="https://github.com/user-attachments/assets/bd6c9565-7aae-4d6f-8768-d734e2d5e13f" />
+
+**End of the Sprint**
 <img width="1920" height="1080" alt="Sprint2-final"  alt="backlog at the end of the sprint" src="https://github.com/user-attachments/assets/0ff0960f-17d4-4eae-90ad-b2428cf25cae" />
 
 
