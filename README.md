@@ -280,6 +280,7 @@ The two nodes are connected via a single bidirectional HTTPS / Internet link. Al
 - Flutter & Dart 
 - Flutter Riverpod 
 - Supabase
+- SharedPreferences
 
 check all the required version in pubspec.yaml
 
@@ -463,8 +464,8 @@ We successfully delivered the core foundations of user access and the learning e
 - ✅ **Onboarding Flow:**  
   Automatic redirection to language selection after registration *(minor bugs identified for future fixes)*.
 
-- ✅ **Learning Engine (Practice):**  
-  Implementation of functional exercise pages by level.
+- ✅ **Learning Engine (Practice):** <br>
+   Implementation of functional exercise pages by level.
 
 ---
 
@@ -562,6 +563,9 @@ We successfully delivered:
 - ✅ **Progress Visible:**  
   Progress bars are now shown on both the exercises page and the profile page.
 
+- ✅ **Cached data:**
+  The user can see their saved progress without an internet connection.
+
 ---
 
 #### 3. Flow Management and Velocity
@@ -570,8 +574,8 @@ We successfully delivered:
   Strong control over workflow was maintained, ensuring no more than **3 Pull Requests (PRs)** were open simultaneously, in line with the policy of avoiding paused or scattered work.
 
 - **Velocity vs. Delivery:**  
-  Despite an optimistic plan of 55 points, the sprint ended with an overall delay. Items such as theory pages, lives logic, and progress persistence were not completed and will carry over to the next sprint.
-
+  With a realistic plan of 55 points, the sprint ended with no delay whatsoever. Everything planned plus what was behind schedule was delievered and well done.
+  
 ---
 
 #### 4. Sprint Retrospective (Critical Reflection)
@@ -596,33 +600,31 @@ During the internal discussion:
 | Estimates                | Completed     | 55 total story points defined during Planning.                       |
 | WiP Control              | ✅ Excellent  | Maximum of 3 active PRs for 5 team members.                          |
 | Stakeholder Review       | ✅ Completed  | Demonstration of avatar selection and profile pages                  |
-| Product Increment        | ⚠️ Partial    | User features completed; gamification features still pending.        |
+| Product Increment        | ✅ Completed  | Everything pending from the past sprint and this print was completed |
 
 ---
 
-#### 6. 🐞 Bug Report & Technical Impediments (Sprint 1)
+#### 6. 🐞 Bug Report & Technical Impediments (Sprint 2)
 
-During the development of core features, two critical issues were identified that impact both user experience and data integrity:
+During the development of core features, one critical issue was identified regarding the visual transition and initialization sequence of the main dashboard:
 
 ---
 
-##### 1. Navigation Stack Management (Memory Leak / UX Issue)
-
-Navigation between the language selection screen and the Home screen is currently handled using `Navigator.pushNamed`, which is unnecessarily stacking pages in the navigation stack.
+##### 1. Nav bar on the loading screen  {(Memory Leak / UX Issue)}
+ 
+The application currently renders the navigation bar immediately upon launch, before the necessary background data has been fully loaded.
 
 - **Impact:**  
-  Users are able to navigate back to configuration screens that should no longer be accessible, and it may also lead to unnecessary memory usage.
+Users see a broken or empty UI for a split second (a "flash" of the nav bar), which feels unpolished. This creates a unprofessional experience instead of a smooth transition while the app initializes its core services.
 
 - **Proposed Solution:**  
-  Replace current navigation calls with:
-  - `Navigator.pushReplacementNamed`, or  
-  - `Navigator.pushNamedAndRemoveUntil`  
+Implement a Shimmer effect (Skeleton Screen) to replace the immediate rendering of the Nav Bar and empty containers. 
 
-  This ensures the navigation stack is properly cleared after the initial selection, keeping only the Home screen as the base.
+  This ensures a smoother, more premium user experience by visually preparing the user for the content that is about to load.
 
 ---
 
-#### 7. Product Backlog of Sprint 1
+#### 7. Product Backlog of Sprint 2
 <img width="1470" height="956" alt="Captura de ecrã 2026-04-20, às 22 14 55" src="https://github.com/user-attachments/assets/409de67b-ae31-439a-b5db-e6ba9dd0491b" />
 
 #### 📦 Release Management
