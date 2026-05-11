@@ -280,6 +280,7 @@ The two nodes are connected via a single bidirectional HTTPS / Internet link. Al
 - Flutter & Dart 
 - Flutter Riverpod 
 - Supabase
+- SharedPreferences
 
 check all the required version in pubspec.yaml
 
