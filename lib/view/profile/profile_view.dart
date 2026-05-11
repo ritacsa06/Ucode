@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/services/auth_service.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
 class ProfileView extends ConsumerWidget {
@@ -129,9 +130,13 @@ class ProfileView extends ConsumerWidget {
                         height: 40,
                         buttonColor: const Color.fromARGB(255, 225, 110, 9),
                         textColor: Colors.white,
-                        onPressed: () {},
+                        onPressed: () {
+                          AuthService().signOut();
+                          Navigator.pushReplacementNamed(context, "/welcome");
+                        },
                       ),
                       SizedBox(height: 20),
+                      /* ADD THIS LATER
                       CustomButton(
                         text: 'Delete Account',
                         width: double.infinity,
@@ -189,6 +194,7 @@ class ProfileView extends ConsumerWidget {
                           );
                         },
                       ),
+                      */
                       SizedBox(height: 8),
                       Text(
                         'All your personal data and progress will be lost',

@@ -18,7 +18,7 @@ final Map<String, WidgetBuilder> simpleRoutes = {
   '/login': (context) => LoginScreen(onLoginSuccess: () => const MainScreen()),
   '/register': (context) => const RegisterPageView(),
   '/home': (context) => const MainScreen(),
-  '/signIn': (context) => const WelcomeView(),
+  '/welcome': (context) => const WelcomeView(),
 };
 
 Future<void> main() async {
