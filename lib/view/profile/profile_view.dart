@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/services/auth_service.dart';
 import 'package:ucode/providers/all_user_languages_provider.dart';
+import 'package:ucode/providers/logout_cleanup.dart';
 import 'package:ucode/providers/user_data_provider.dart';
 import 'package:ucode/widgets/custom_button.dart';
 import 'package:ucode/services/user_cache_service.dart';
@@ -136,10 +137,11 @@ class ProfileView extends ConsumerWidget {
                             height: 40,
                             buttonColor: const Color.fromARGB(255, 225, 110, 9),
                             textColor: Colors.white,
-                            onPressed: () {
-                              AuthService().signOut();
+                            onPressed: () async {
+                              await AuthService().signOut();
                               final userCache = UserCacheService();
-                              userCache.clearUserData();
+                              await userCache.clearUserData();
+                              clearAppProvidersOnLogout(ref);
                               Navigator.pushReplacementNamed(
                                 context,
                                 "/welcome",
