@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/providers/avatar_selection_provider.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
-class AvatarSelectionView extends StatefulWidget {
+class AvatarSelectionView extends ConsumerStatefulWidget {
   const AvatarSelectionView({super.key, this.selectedAvatar});
 
   final String? selectedAvatar;
 
   @override
-  State<AvatarSelectionView> createState() => _AvatarSelectionViewState();
+  ConsumerState<AvatarSelectionView> createState() => _AvatarSelectionViewState();
 }
 
 final Map<String, int> avatarMap = {
@@ -23,7 +25,7 @@ final Map<String, int> avatarMap = {
   'assets/icon/turtle.svg': 7,
 };
 
-class _AvatarSelectionViewState extends State<AvatarSelectionView> {
+class _AvatarSelectionViewState extends ConsumerState<AvatarSelectionView> {
   int? _selectedIndex;
 
   @override
@@ -31,6 +33,28 @@ class _AvatarSelectionViewState extends State<AvatarSelectionView> {
     super.initState();
     if (widget.selectedAvatar != null) {
       _selectedIndex = avatarMap[widget.selectedAvatar!];
+    }
+  }
+
+  Future<void> _onStartLearning() async {
+    if (_selectedIndex == null) return;
+
+    final selectedAvatarPath = avatarMap.entries
+        .firstWhere((entry) => entry.value == _selectedIndex)
+        .key;
+
+    try {
+      await ref
+          .read(avatarSelectionProvider.notifier)
+          .selectAvatar(selectedAvatarPath);
+
+      if (!mounted) return;
+
+      Navigator.pushNamed(context, "/home");
+    } catch (e) {
+      if (mounted) {
+        debugPrint('Erro ao guardar avatar: $e');
+      }
     }
   }
 
@@ -59,7 +83,7 @@ class _AvatarSelectionViewState extends State<AvatarSelectionView> {
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    decoration: TextDecoration.none, // remove underline
+                    decoration: TextDecoration.none, 
                   ),
                 ),
               ),
@@ -116,9 +140,7 @@ class _AvatarSelectionViewState extends State<AvatarSelectionView> {
                     ? Color.fromRGBO(50, 84, 131, 1.0)
                     : Color.fromRGBO(65, 64, 64, 1),
                 onPressed: _selectedIndex != null
-                    ? () {
-                        Navigator.pushNamed(context, "/home");
-                      }
+                    ? () => _onStartLearning()
                     : null,
               ),
             ],
