@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:ucode/model/level_model.dart';
+import 'package:ucode/providers/all_user_languages_provider.dart';
 import 'package:ucode/providers/current_language_provider.dart';
 import 'package:ucode/providers/current_user_level_provider.dart';
 
@@ -70,6 +71,7 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
 
       ref.invalidate(currentUserLevelProvider);
       ref.invalidate(currentLanguageProvider);
+      ref.invalidate(allUserLanguagesProvider);
 
       state = AsyncData(null);
     } catch (error, stack) {

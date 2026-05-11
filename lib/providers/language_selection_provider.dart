@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:ucode/providers/current_language_provider.dart';
+import 'package:ucode/providers/current_user_level_provider.dart';
 
 class LanguageSelectionNotifier extends Notifier<AsyncValue<void>> {
   @override
