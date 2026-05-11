@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ucode/providers/completed_progress_provider.dart';
 import 'package:ucode/widgets/custom_button.dart';
+import 'package:ucode/view/profile/widgets/percentage_bar.dart';
 
 class ProfileView extends ConsumerWidget {
   const ProfileView({super.key});
@@ -122,7 +124,114 @@ class ProfileView extends ConsumerWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 28),
+                      const SizedBox(height: 12),
+                      ref
+                          .watch(completedProgressProvider)
+                          .when(
+                            data: (completion) => Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      PercentageBar(
+                                        width: 173,
+                                        height: 12,
+                                        borderRadius: 20,
+                                        progress: completion.percent,
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Text(
+                                        completion.label,
+                                        style: GoogleFonts.poppins(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            loading: () => Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: const [
+                                      PercentageBar(
+                                        width: 173,
+                                        height: 12,
+                                        borderRadius: 20,
+                                        progress: 0,
+                                      ),
+                                      SizedBox(width: 10),
+                                      Text(
+                                        '0%',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    'Loading completion data...',
+                                    style: GoogleFonts.poppins(
+                                      color: Colors.white70,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            error: (error, stack) => Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: const [
+                                      PercentageBar(
+                                        width: 173,
+                                        height: 12,
+                                        borderRadius: 20,
+                                        progress: 0,
+                                      ),
+                                      SizedBox(width: 10),
+                                      Text(
+                                        '0%',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    'Failed to load completion data',
+                                    style: GoogleFonts.poppins(
+                                      color: Colors.redAccent,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      const SizedBox(height: 28),
                       CustomButton(
                         text: 'Log Out',
                         width: double.infinity,
