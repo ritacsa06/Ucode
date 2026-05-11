@@ -11,7 +11,8 @@ class AvatarSelectionView extends ConsumerStatefulWidget {
   final String? selectedAvatar;
 
   @override
-  ConsumerState<AvatarSelectionView> createState() => _AvatarSelectionViewState();
+  ConsumerState<AvatarSelectionView> createState() =>
+      _AvatarSelectionViewState();
 }
 
 final Map<String, int> avatarMap = {
@@ -83,7 +84,7 @@ class _AvatarSelectionViewState extends ConsumerState<AvatarSelectionView> {
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    decoration: TextDecoration.none, 
+                    decoration: TextDecoration.none,
                   ),
                 ),
               ),

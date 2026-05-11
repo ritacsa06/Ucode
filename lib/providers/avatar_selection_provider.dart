@@ -23,7 +23,7 @@ class AvatarSelectionNotifier extends Notifier<AsyncValue<void>> {
           .eq('id', userId);
 
       state = const AsyncData(null);
-      
+
       ref.invalidate(userDataProvider);
     } catch (e, stack) {
       state = AsyncError(e, stack);
