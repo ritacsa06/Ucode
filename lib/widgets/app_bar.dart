@@ -94,26 +94,5 @@ class _CustomAppBarState extends ConsumerState<CustomAppBar> {
         ],
       ),
     );
-    return AppBar(
-      backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
-      elevation: 2,
-      centerTitle: false,
-      titleSpacing: 20,
-      title: Image.asset(
-        'assets/icon/WritingLogo.png',
-        height: 30,
-        fit: BoxFit.contain,
-      ),
-      actions: [
-        Padding(
-          padding: EdgeInsets.only(right: 30),
-          child: CircleAvatar(
-            radius: 17,
-            backgroundColor: Colors.orangeAccent,
-            backgroundImage: AssetImage('assets/images/avatar.png'),
-          ),
-        ),
-      ],
-    );
   }
 }
