@@ -31,10 +31,11 @@ class CustomAppBar extends ConsumerStatefulWidget implements PreferredSizeWidget
         ),
         actions: [
            Container(
+            margin: EdgeInsets.only(right: 30),
       padding: EdgeInsets.all(4),
       
-      width: 30,
-      height: 30,
+      width: 50,
+      height: 50,
       child: GestureDetector(
         onTap: () {
           Navigator.pushReplacementNamed(context, '/select_avatar', arguments: userData.avatar);

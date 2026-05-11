@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:ucode/providers/user_data_provider.dart';
+import 'package:ucode/services/user_cache_service.dart';
 
+final userCache = UserCacheService();
 class AvatarSelectionNotifier extends Notifier<AsyncValue<void>> {
   @override
   AsyncValue<void> build() => const AsyncData(null);
@@ -25,6 +27,7 @@ class AvatarSelectionNotifier extends Notifier<AsyncValue<void>> {
       state = const AsyncData(null);
 
       ref.invalidate(userDataProvider);
+      userCache.clearUserData();
     } catch (e, stack) {
       state = AsyncError(e, stack);
     }

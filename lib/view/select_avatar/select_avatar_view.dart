@@ -51,7 +51,7 @@ class _AvatarSelectionViewState extends ConsumerState<AvatarSelectionView> {
 
       if (!mounted) return;
 
-      Navigator.pushNamed(context, "/home");
+      Navigator.pushReplacementNamed(context, "/home");
     } catch (e) {
       if (mounted) {
         debugPrint('Erro ao guardar avatar: $e');
