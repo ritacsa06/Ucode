@@ -50,6 +50,7 @@
 
 ### 🐛 Known Issues / Bugs (Fixed/Known Issues)
 -**Visual Initialization Glitch:** The navigation bar is rendering prematurely before data fetching is completed.
+-**Lives do not restore between levels:** The application fails to reset the user's life count when transitioning to a new level.
 
 ### 📦 Documentation
 - Updated the domain model.
