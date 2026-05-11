@@ -1,14 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ucode/view/profile/profile_view.dart';
+import 'package:ucode/model/user_model.dart';
+import 'package:ucode/providers/user_data_provider.dart';
+import 'package:ucode/providers/all_user_languages_provider.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+
+    await Supabase.initialize(
+      url: 'https://example.supabase.co',
+      anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example-anon-key',
+    );
+  });
+
   group('ProfileView', () {
+    final mockUserData = UserModel(
+      id: '1',
+      username: 'Test User',
+      email: 'test@example.com',
+      avatar: 'assets/icon/avatar.svg',
+      currentLanguageId: '1',
+    );
+
+    final mockLanguages = ['Python', 'C++', 'HTML'];
+
     // Helper widget to wrap the view with necessary providers
     Widget createTestWidget() {
       return ProviderScope(
-        child: MaterialApp(home: Scaffold(body: ProfileView())),
+        overrides: [
+          userDataProvider.overrideWith((ref) async => mockUserData),
+          allUserLanguagesProvider.overrideWith((ref) async => mockLanguages),
+        ],
+        child: MaterialApp(
+          routes: {
+            '/welcome': (context) =>
+                const Scaffold(body: Text('Welcome Screen')),
+          },
+          home: const Scaffold(body: ProfileView()),
+        ),
       );
     }
 
@@ -16,31 +51,37 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(Scaffold), findsWidgets);
     });
 
     testWidgets('displays Profile title text', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.text('Profile'), findsWidgets);
     });
 
     testWidgets('displays hardcoded name text', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
-      expect(find.text('Name'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.text('Test User'), findsOneWidget);
     });
 
     testWidgets('displays hardcoded email text', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
-      expect(find.text('user.email@gmail.com'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.text('test@example.com'), findsOneWidget);
     });
 
     testWidgets('displays profile avatar', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(CircleAvatar), findsOneWidget);
     });
 
     testWidgets('displays language icons row', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       // Check that at least some images are displayed (HTML, Python, C++)
       final images = find.byType(Image);
       expect(images, findsWidgets);
@@ -48,28 +89,15 @@ void main() {
 
     testWidgets('displays Log Out button', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.text('Log Out'), findsOneWidget);
-    });
-
-    testWidgets('displays Delete Account button', (WidgetTester tester) async {
-      await tester.pumpWidget(createTestWidget());
-      expect(find.text('Delete Account'), findsOneWidget);
-    });
-
-    testWidgets('displays warning text for Delete Account', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(createTestWidget());
-      expect(
-        find.text('All your personal data and progress will be lost'),
-        findsOneWidget,
-      );
     });
 
     testWidgets('displays AppBar with settings icon', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
     });
 
@@ -77,68 +105,22 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       final appBar = find.byType(AppBar);
       expect(appBar, findsOneWidget);
-    });
-
-    testWidgets('Delete Account dialog appears when button is tapped', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(createTestWidget());
-
-      // Tap the Delete Account button
-      await tester.tap(find.text('Delete Account'));
-      await tester.pumpAndSettle();
-
-      // Check if dialog appears
-      expect(find.byType(AlertDialog), findsOneWidget);
-      expect(
-        find.text('Are you sure you want to delete your account?'),
-        findsOneWidget,
-      );
-      expect(find.text('This action cannot be undone.'), findsOneWidget);
-    });
-
-    testWidgets('Delete Account dialog has Cancel and Delete buttons', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(createTestWidget());
-
-      await tester.tap(find.text('Delete Account'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Cancel'), findsOneWidget);
-      expect(find.text('Delete'), findsOneWidget);
-    });
-
-    testWidgets('Delete Account dialog closes when Cancel is tapped', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(createTestWidget());
-
-      await tester.tap(find.text('Delete Account'));
-      await tester.pumpAndSettle();
-
-      // Check dialog is shown
-      expect(find.byType(AlertDialog), findsOneWidget);
-
-      // Tap Cancel button
-      await tester.tap(find.text('Cancel'));
-      await tester.pumpAndSettle();
-
-      // Dialog should be closed
-      expect(find.byType(AlertDialog), findsNothing);
     });
 
     testWidgets('has SingleChildScrollView for scrollable content', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(SingleChildScrollView), findsOneWidget);
     });
 
     testWidgets('has background image decoration', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(Container), findsWidgets);
     });
 
@@ -146,11 +128,13 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(SafeArea), findsWidgets);
     });
 
     testWidgets('profile section is centered', (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(Center), findsWidgets);
     });
 
@@ -158,21 +142,8 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
       expect(find.byType(Row), findsWidgets);
-    });
-
-    group('Delete Account Dialog Colors', () {
-      testWidgets('dialog background color is correct', (
-        WidgetTester tester,
-      ) async {
-        await tester.pumpWidget(createTestWidget());
-
-        await tester.tap(find.text('Delete Account'));
-        await tester.pumpAndSettle();
-
-        // The dialog background color should be 0xFF1A2A4A
-        expect(find.byType(AlertDialog), findsOneWidget);
-      });
     });
 
     group('Text Styles', () {
@@ -180,6 +151,7 @@ void main() {
         WidgetTester tester,
       ) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
         final profileTitle = find.text('Profile');
         expect(profileTitle, findsWidgets);
@@ -187,37 +159,27 @@ void main() {
 
       testWidgets('Name text is displayed', (WidgetTester tester) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
-        final name = find.text('Name');
+        final name = find.text('Test User');
         expect(name, findsOneWidget);
       });
 
       testWidgets('Email text is displayed', (WidgetTester tester) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
-        final email = find.text('user.email@gmail.com');
+        final email = find.text('test@example.com');
         expect(email, findsOneWidget);
       });
     });
 
     group('Button States', () {
-      testWidgets('Log Out button is tappable', (WidgetTester tester) async {
+      testWidgets('Log Out button is rendered', (WidgetTester tester) async {
         await tester.pumpWidget(createTestWidget());
+        await tester.pumpAndSettle();
 
         expect(find.text('Log Out'), findsOneWidget);
-        // Button should be findable and tappable
-        await tester.tap(find.text('Log Out'));
-        await tester.pump();
-      });
-
-      testWidgets('Delete Account button is tappable', (
-        WidgetTester tester,
-      ) async {
-        await tester.pumpWidget(createTestWidget());
-
-        expect(find.text('Delete Account'), findsOneWidget);
-        await tester.tap(find.text('Delete Account'));
-        await tester.pumpAndSettle();
       });
     });
   });

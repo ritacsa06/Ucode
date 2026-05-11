@@ -25,7 +25,7 @@ class _TheoryViewState extends ConsumerState<TheoryView> {
       );
     } else {
       try {
-        Navigator.pushNamed(
+        Navigator.pushReplacementNamed(
           context,
           '/exercises',
           arguments: (level: widget.level, language: widget.language),

@@ -6,7 +6,7 @@
 
 Welcome to the documentation pages of _Ucode_!
 
-This Software Development Report, tailored for LEIC-ES-2024-25, provides comprehensive details about _[your product name]_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
+This Software Development Report, tailored for LEIC-ES-2024-25, provides comprehensive details about _Ucode_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
 
 <div align="center">
     <img src="assets/icon/AppIcon.png" alt="App Icon" width="200">
@@ -137,7 +137,7 @@ At the end, it is good to add a rough indication of the value of the user story 
 ### Domain model
 
 <p align="center" justify="center">
-  <img width="3198" height="1391" src="https://github.com/user-attachments/assets/9d4759fa-11df-48de-9893-8359ca5ab4fa" alt="The diagram represents the structure of the Ucode learning app. 
+  <img width="3198" height="1391" alt="Novo mural(4)" src="https://github.com/user-attachments/assets/f3c50b39-35f7-4f19-8892-44e62161fe79" alt="The diagram represents the structure of the Ucode learning app. 
        Users learn programming languages through levels, lessons, and exercises. 
        Their progress is tracked per level and language, and badges can be earned as achievements."/>
 </p>
@@ -566,6 +566,9 @@ We successfully delivered:
 - ✅ **Cached data:**
   The user can see their saved progress without an internet connection.
 
+ - ✅ **Log Out Option:**
+  The user can now log out of it's account any time from the profile page.
+
 ---
 
 #### 3. Flow Management and Velocity
@@ -575,6 +578,7 @@ We successfully delivered:
 
 - **Velocity vs. Delivery:**  
   With a realistic plan of 55 points, the sprint ended with no delay whatsoever. Everything planned plus what was behind schedule was delievered and well done.
+  During the sprint we added some issues as Tasks with the pourpose of solving bugs found along the development process making the total points get to 64.
   
 ---
 
@@ -621,6 +625,16 @@ Users see a broken or empty UI for a split second (a "flash" of the nav bar), wh
 Implement a Shimmer effect (Skeleton Screen) to replace the immediate rendering of the Nav Bar and empty containers. 
 
   This ensures a smoother, more premium user experience by visually preparing the user for the content that is about to load.
+
+##### 2. Lives do not restore between levels
+ 
+The application fails to reset the user's life count when transitioning to a new level. If a user loses lives in a previous stage, they begin the subsequent stage with the remaining balance instead of a full set.
+
+- **Impact:**  
+This creates an unintended increase in difficulty for the user, as the game's mechanics should provide a "fresh start" at the beginning of each new level.
+
+- **Proposed Solution:**  
+Update the level-transition logic to trigger a restoreLives() function or a state reset. Upon the successful completion of a level and the initialization of the next, the lives variable must be reset to its maximum value (3).
 
 ---
 
