@@ -40,7 +40,8 @@
 - **Avatar Choice:** New page of a predefined set of avatars to personalize their profile.
 - **Current Language Change:** Added a button on the main page that allows users to switch their learning language at any time without progress loss.
 - **Progress Indicators:** Implementation of progress bar widgets on both the exercises and profile pages to track level and language completion.
-- **Offline Support:** Added data caching, allowing users to view their saved progress even without an internet connection.
+- **Cache Support:** Added data caching, allowing users to view their saved progress even without an internet connection.
+- **Log Out Option** Added log out button to make the user able to log out of it's account
   
 ### 🛠️ Technical Improvements (Changed)
 - **Avatar System Refinement:** Removal of the hardcoded predefined avatar in favor of a dynamic selection system.
