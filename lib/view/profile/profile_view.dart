@@ -64,7 +64,10 @@ class ProfileView extends ConsumerWidget {
             ),
             child: SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 16,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -130,25 +133,52 @@ class ProfileView extends ConsumerWidget {
                             }).toList(),
                           ),
                           const SizedBox(height: 12),
-                          ref.watch(completedProgressProvider).when(
-                            data: (completion) => Center(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Row(
+                          ref
+                              .watch(completedProgressProvider)
+                              .when(
+                                data: (completion) => Center(
+                                  child: Column(
                                     mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     children: [
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          PercentageBar(
+                                            width: 173,
+                                            height: 12,
+                                            borderRadius: 20,
+                                            progress: completion.percent,
+                                          ),
+                                          const SizedBox(width: 10),
+                                          Text(
+                                            completion.label,
+                                            style: GoogleFonts.poppins(
+                                              color: Colors.white,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                loading: () => Center(
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: const [
                                       PercentageBar(
                                         width: 173,
                                         height: 12,
                                         borderRadius: 20,
-                                        progress: completion.percent,
+                                        progress: 0,
                                       ),
-                                      const SizedBox(width: 10),
+                                      SizedBox(width: 10),
                                       Text(
-                                        completion.label,
-                                        style: GoogleFonts.poppins(
+                                        '0%',
+                                        style: TextStyle(
                                           color: Colors.white,
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
@@ -156,54 +186,30 @@ class ProfileView extends ConsumerWidget {
                                       ),
                                     ],
                                   ),
-                                ],
+                                ),
+                                error: (error, stack) => Center(
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: const [
+                                      PercentageBar(
+                                        width: 173,
+                                        height: 12,
+                                        borderRadius: 20,
+                                        progress: 0,
+                                      ),
+                                      SizedBox(width: 10),
+                                      Text(
+                                        '0%',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
-                            ),
-                            loading: () => Center(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: const [
-                                  PercentageBar(
-                                    width: 173,
-                                    height: 12,
-                                    borderRadius: 20,
-                                    progress: 0,
-                                  ),
-                                  SizedBox(width: 10),
-                                  Text(
-                                    '0%',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            error: (error, stack) => Center(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: const [
-                                  PercentageBar(
-                                    width: 173,
-                                    height: 12,
-                                    borderRadius: 20,
-                                    progress: 0,
-                                  ),
-                                  SizedBox(width: 10),
-                                  Text(
-                                    '0%',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
                           const SizedBox(height: 28),
                           CustomButton(
                             text: 'Log Out',
