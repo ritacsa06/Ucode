@@ -566,6 +566,9 @@ We successfully delivered:
 - ✅ **Cached data:**
   The user can see their saved progress without an internet connection.
 
+ - ✅ **Log Out Option:**
+  The user can now log out of it's account any time from the profile page.
+
 ---
 
 #### 3. Flow Management and Velocity
@@ -575,6 +578,7 @@ We successfully delivered:
 
 - **Velocity vs. Delivery:**  
   With a realistic plan of 55 points, the sprint ended with no delay whatsoever. Everything planned plus what was behind schedule was delievered and well done.
+  During the sprint we added some issues as Tasks with the pourpose of solving bugs found along the development process making the total points get to 64.
   
 ---
 
