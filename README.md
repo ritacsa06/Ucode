@@ -463,9 +463,8 @@ We successfully delivered the core foundations of user access and the learning e
 - ✅ **Onboarding Flow:**  
   Automatic redirection to language selection after registration *(minor bugs identified for future fixes)*.
 
-- ✅ **Learning Engine (Practice):**
-  
-  Implementation of functional exercise pages by level.
+- ✅ **Learning Engine (Practice):** <br>
+   Implementation of functional exercise pages by level.
 
 ---
 
