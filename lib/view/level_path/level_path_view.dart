@@ -167,6 +167,7 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
                               child: Align(
                                 alignment: align,
                                 child: Button(
+                                  key: ValueKey('levelButton-${levelItem.order}'),
                                   level: levelItem.order,
                                   isCompleted: isCompleted,
                                   isCurrentLevel: isCurrent,

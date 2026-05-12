@@ -57,6 +57,7 @@ class WelcomeView extends StatelessWidget {
                 ),
               ),
               TextButton(
+                key: const Key('registerButton'),
                 onPressed: () {
                   Navigator.pushReplacementNamed(context, '/register');
                 },

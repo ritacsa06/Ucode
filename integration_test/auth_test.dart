@@ -8,6 +8,7 @@ import 'package:ucode/main.dart';
 import 'package:ucode/providers/auth_provider.dart';
 import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
+import 'google_fonts_test_helper.dart';
 
 class MockAuthState extends Mock implements AuthState {}
 
@@ -15,6 +16,7 @@ class MockSession extends Mock implements Session {}
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  configureGoogleFontsForIntegrationTests();
 
   late StreamController<AuthState> authStreamController;
 

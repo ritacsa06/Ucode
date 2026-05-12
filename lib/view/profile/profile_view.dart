@@ -212,6 +212,7 @@ class ProfileView extends ConsumerWidget {
                               ),
                           const SizedBox(height: 28),
                           CustomButton(
+                            key: const Key('logoutButton'),
                             text: 'Log Out',
                             width: double.infinity,
                             height: 40,

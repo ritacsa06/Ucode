@@ -107,11 +107,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                               const SizedBox(height: 50),
                               CustomTextField(
+                                key: const Key('loginEmailField'),
                                 hintText: 'email',
                                 controller: _emailController,
                               ),
                               const SizedBox(height: 10),
                               CustomTextField(
+                                key: const Key('loginPasswordField'),
                                 hintText: 'password',
                                 obscureText: true,
                                 controller: _passwordController,

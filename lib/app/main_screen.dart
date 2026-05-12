@@ -12,10 +12,11 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int currentPageIndex = 0;
 
-  Widget _buildNavItem(int index, String assetPath) {
+  Widget _buildNavItem(int index, String assetPath, String keyName) {
     bool isSelected = currentPageIndex == index;
 
     return GestureDetector(
+      key: Key(keyName),
       onTap: () {
         setState(() {
           currentPageIndex = index;
@@ -50,9 +51,9 @@ class _MainScreenState extends State<MainScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildNavItem(0, 'assets/icon/learn.png'),
-                _buildNavItem(1, 'assets/icon/ranking.png'),
-                _buildNavItem(2, 'assets/icon/profile.png'),
+                _buildNavItem(0, 'assets/icon/learn.png', 'homeTab'),
+                _buildNavItem(1, 'assets/icon/ranking.png', 'leaderboardTab'),
+                _buildNavItem(2, 'assets/icon/profile.png', 'profileTab'),
               ],
             ),
           ),

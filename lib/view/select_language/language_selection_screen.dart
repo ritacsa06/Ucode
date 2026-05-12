@@ -76,7 +76,7 @@ class _LanguageSelectionScreenState
       if (widget.language == null) {
         Navigator.pushReplacementNamed(context, '/select_avatar');
       } else {
-        Navigator.pop(context);
+        Navigator.pushReplacementNamed(context, '/home');
       }
     } else {
       debugPrint('Erro no estado: ${state.error}');

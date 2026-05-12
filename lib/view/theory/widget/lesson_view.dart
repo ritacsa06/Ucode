@@ -42,6 +42,7 @@ class LessonView extends StatelessWidget {
 
                   Center(
                     child: CustomButton(
+                      key: const Key('lessonNextButton'),
                       text: isLast ? 'Go to exercises!' : 'Continue',
                       width: 290,
                       height: 45,

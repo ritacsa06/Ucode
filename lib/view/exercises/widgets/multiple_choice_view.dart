@@ -92,6 +92,7 @@ class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 22),
                       child: CustomOptionButton(
+                        key: ValueKey('exerciseOption-$index'),
                         text: widget.exercise.options[index],
                         buttonColor: isSelected
                             ? Color.fromRGBO(28, 69, 56, 1.0)
@@ -109,6 +110,7 @@ class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
 
                   Center(
                     child: CustomButton(
+                      key: const Key('exerciseSubmitButton'),
                       text: 'Submit',
                       width: 290,
                       height: 45,

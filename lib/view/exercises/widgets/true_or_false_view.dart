@@ -96,6 +96,7 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
                             left: index == 1 ? 10 : 0,
                           ),
                           child: TrueOrFalseOptionButton(
+                            key: ValueKey('exerciseOption-$index'),
                             text: widget.exercise.options[index],
                             buttonColor: isSelected
                                 ? Color.fromRGBO(28, 69, 56, 1.0)
@@ -115,6 +116,7 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
 
                   Center(
                     child: CustomButton(
+                      key: const Key('exerciseSubmitButton'),
                       text: 'Submit',
                       width: 290,
                       height: 45,
