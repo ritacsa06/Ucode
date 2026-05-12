@@ -338,11 +338,9 @@ See all info on Release section on GitHub
 
 https://github.com/user-attachments/assets/69860654-9136-4d1a-a9f6-f57e805e3095
 
-
 https://github.com/user-attachments/assets/c06c91b9-8509-4805-8114-4c9b3be3d3ac
 
-
-
+https://github.com/user-attachments/assets/f77b3430-6acb-4250-9b13-47b4c693c946
 
 ---
 
