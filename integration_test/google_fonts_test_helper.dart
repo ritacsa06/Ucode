@@ -30,11 +30,15 @@ void configureGoogleFontsForIntegrationTests() {
     return;
   }
 
-  final fontFile = File('$flutterRoot/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf');
+  final fontFile = File(
+    '$flutterRoot/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
+  );
   if (!fontFile.existsSync()) {
     return;
   }
 
   GoogleFonts.config.allowRuntimeFetching = true;
-  GoogleFonts.config.httpClient = _LocalFontHttpClient(fontFile.readAsBytesSync());
+  GoogleFonts.config.httpClient = _LocalFontHttpClient(
+    fontFile.readAsBytesSync(),
+  );
 }

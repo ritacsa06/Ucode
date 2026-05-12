@@ -113,7 +113,9 @@ void main() {
         .eq('levels.languages.name', 'Python')
         .limit(5);
 
-    final exercises = List<Map<String, dynamic>>.from(exercisesResponse as List);
+    final exercises = List<Map<String, dynamic>>.from(
+      exercisesResponse as List,
+    );
     await answerExercisesCorrectly(tester, exercises);
 
     expect(find.byType(MainScreen), findsOneWidget);

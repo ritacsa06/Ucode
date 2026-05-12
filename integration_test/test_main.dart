@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:ucode/app/app_root.dart';
-import 'package:ucode/view/register/register_view.dart';
 import 'google_fonts_test_helper.dart';
 
 Future<void> main() async {

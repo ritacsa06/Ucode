@@ -47,54 +47,53 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   configureGoogleFontsForIntegrationTests();
 
-  testWidgets(
-    'Welcome -> Login (valid) -> lands on Home',
-    (tester) async {
-      final authStreamController = StreamController<AuthState>.broadcast();
+  testWidgets('Welcome -> Login (valid) -> lands on Home', (tester) async {
+    final authStreamController = StreamController<AuthState>.broadcast();
 
-      final fakeLogin = FakeLoginNotifier();
-      fakeLogin.onLogin = (email, password) async {
-        fakeLogin.state = const AsyncLoading();
-        await Future.delayed(const Duration(milliseconds: 100));
-        fakeLogin.state = const AsyncData(null);
-      };
+    final fakeLogin = FakeLoginNotifier();
+    fakeLogin.onLogin = (email, password) async {
+      fakeLogin.state = const AsyncLoading();
+      await Future.delayed(const Duration(milliseconds: 100));
+      fakeLogin.state = const AsyncData(null);
+    };
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            authStateProvider.overrideWith((ref) => authStreamController.stream),
-            loginProvider.overrideWith(() => fakeLogin),
-          ],
-          child: const MyApp(),
-        ),
-      );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authStateProvider.overrideWith((ref) => authStreamController.stream),
+          loginProvider.overrideWith(() => fakeLogin),
+        ],
+        child: const MyApp(),
+      ),
+    );
 
-      // Unauthenticated - AuthState requires (event, session)
-      authStreamController.add(const AuthState(AuthChangeEvent.initialSession, null));
-      await tester.pumpAndSettle();
+    // Unauthenticated - AuthState requires (event, session)
+    authStreamController.add(
+      const AuthState(AuthChangeEvent.initialSession, null),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.byType(WelcomeView), findsOneWidget);
+    expect(find.byType(WelcomeView), findsOneWidget);
 
-      // Navigate to Login
-      await tester.tap(find.text('Sign In'));
-      await tester.pumpAndSettle();
+    // Navigate to Login
+    await tester.tap(find.text('Sign In'));
+    await tester.pumpAndSettle();
 
-      expect(find.byType(LoginScreen), findsOneWidget);
+    expect(find.byType(LoginScreen), findsOneWidget);
 
-      final fields = find.byType(TextField);
-      await tester.enterText(fields.at(0), 'test@ucode.test');
-      await tester.enterText(fields.at(1), 'Test1234!');
-      await tester.pumpAndSettle();
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'test@ucode.test');
+    await tester.enterText(fields.at(1), 'Test1234!');
+    await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Login'));
-      await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
 
-      // After successful fake login, app should navigate to Home
-      expect(find.byType(MainScreen), findsOneWidget);
+    // After successful fake login, app should navigate to Home
+    expect(find.byType(MainScreen), findsOneWidget);
 
-      authStreamController.close();
-    },
-  );
+    authStreamController.close();
+  });
 
   testWidgets(
     'Welcome -> Register -> proceeds to Language Selection (on submit)',
@@ -111,14 +110,18 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            authStateProvider.overrideWith((ref) => authStreamController.stream),
+            authStateProvider.overrideWith(
+              (ref) => authStreamController.stream,
+            ),
             registerProvider.overrideWith(() => fakeRegister),
           ],
           child: const MyApp(),
         ),
       );
 
-      authStreamController.add(const AuthState(AuthChangeEvent.initialSession, null));
+      authStreamController.add(
+        const AuthState(AuthChangeEvent.initialSession, null),
+      );
       await tester.pumpAndSettle();
 
       // Navigate to register
@@ -127,9 +130,18 @@ void main() {
 
       expect(find.byType(RegisterPageView), findsOneWidget);
 
-      await tester.enterText(find.byKey(const Key('nameField')), 'Integration Tester');
-      await tester.enterText(find.byKey(const Key('emailField')), 'integration_test@ucode.test');
-      await tester.enterText(find.byKey(const Key('passwordField')), 'Test1234!');
+      await tester.enterText(
+        find.byKey(const Key('nameField')),
+        'Integration Tester',
+      );
+      await tester.enterText(
+        find.byKey(const Key('emailField')),
+        'integration_test@ucode.test',
+      );
+      await tester.enterText(
+        find.byKey(const Key('passwordField')),
+        'Test1234!',
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('subitButton')));
@@ -150,20 +162,27 @@ void main() {
       fakeLogin.onLogin = (email, password) async {
         fakeLogin.state = const AsyncLoading();
         await Future.delayed(const Duration(milliseconds: 50));
-        fakeLogin.state = AsyncError('Invalid login credentials. Please try again.', StackTrace.current);
+        fakeLogin.state = AsyncError(
+          'Invalid login credentials. Please try again.',
+          StackTrace.current,
+        );
       };
 
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            authStateProvider.overrideWith((ref) => authStreamController.stream),
+            authStateProvider.overrideWith(
+              (ref) => authStreamController.stream,
+            ),
             loginProvider.overrideWith(() => fakeLogin),
           ],
           child: const MyApp(),
         ),
       );
 
-      authStreamController.add(const AuthState(AuthChangeEvent.initialSession, null));
+      authStreamController.add(
+        const AuthState(AuthChangeEvent.initialSession, null),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Sign In'));
@@ -183,4 +202,3 @@ void main() {
     },
   );
 }
-
