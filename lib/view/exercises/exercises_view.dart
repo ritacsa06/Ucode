@@ -32,7 +32,12 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
             .updateLevel(widget.level);
 
         if (mounted) {
-          Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            '/congratulations',
+            arguments: (language: widget.language, level: widget.level),
+            (route) => false,
+          );
         }
       } catch (e) {
         debugPrint("Erro ao atualizar progresso: $e");
