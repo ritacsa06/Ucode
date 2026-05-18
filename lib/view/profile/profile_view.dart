@@ -47,7 +47,7 @@ class ProfileView extends ConsumerWidget {
                     size: 26,
                   ),
                   onPressed: () {
-                    // TODO: Navigate to settings
+                    Navigator.pushNamed(context, '/settings');
                   },
                 ),
               ),
