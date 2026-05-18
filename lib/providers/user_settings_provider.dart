@@ -46,4 +46,3 @@ final userSettingsProvider =
     NotifierProvider<UserSettingsNotifier, AsyncValue<void>>(
       UserSettingsNotifier.new,
     );
-

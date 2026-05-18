@@ -48,13 +48,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
     final savingState = ref.watch(userSettingsProvider);
 
     return userAsync.when(
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (error, stack) => Scaffold(
-        appBar: AppBar(
-          title: const Text('Settings'),
-        ),
+        appBar: AppBar(title: const Text('Settings')),
         body: Center(child: Text('Erro: $error')),
       ),
       data: (userData) {
@@ -150,7 +147,9 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     ),
                     const SizedBox(height: 20),
                     CustomButton(
-                      text: savingState.isLoading ? 'Saving...' : 'Save changes',
+                      text: savingState.isLoading
+                          ? 'Saving...'
+                          : 'Save changes',
                       width: double.infinity,
                       height: 44,
                       buttonColor: const Color.fromRGBO(255, 214, 71, 1.0),
