@@ -48,7 +48,7 @@ class _TheoryViewState extends ConsumerState<TheoryView> {
     return Scaffold(
       body: theoryData.when(
         error: (error, stack) => Center(child: Text('Erro: $error')),
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const Scaffold(backgroundColor: Color.fromRGBO(9, 18, 31, 1.0), body: Center(child: CircularProgressIndicator())),
         data: (theory) {
           if (theory.isEmpty) {
             return const Center(child: Text('An unexpected error occurred'));

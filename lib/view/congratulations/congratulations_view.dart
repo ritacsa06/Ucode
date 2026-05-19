@@ -64,7 +64,7 @@ class _CongratulationsViewState extends ConsumerState<CongratulationsView> {
             Text(
               'Your progress has been updated',
               style: GoogleFonts.poppins(
-                fontSize: 10,
+                fontSize: 15,
                 fontWeight: FontWeight.normal,
                 color: Colors.white,
               ),
