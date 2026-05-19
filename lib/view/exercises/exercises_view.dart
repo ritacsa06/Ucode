@@ -87,12 +87,16 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
                   exercise: ex,
                   progress: 0.2 * index,
                   onNext: () => _goToNextPage(index, exercises.length),
+                  level: widget.level,
+                  language: widget.language,
                 );
               } else {
                 return TrueOrFalseView(
                   exercise: ex,
                   progress: 0.2 * index,
                   onNext: () => _goToNextPage(index, exercises.length),
+                  level: widget.level,
+                  language: widget.language,
                 );
               }
             },

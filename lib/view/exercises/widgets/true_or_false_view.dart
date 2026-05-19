@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/model/exercises_model.dart';
+import 'package:ucode/model/level_model.dart';
+import 'package:ucode/view/exercises/widgets/review_button.dart';
 import 'package:ucode/view/exercises/widgets/true_or_false_option_button.dart';
 import 'package:ucode/view/register/widgets/error_message.dart';
 import 'package:ucode/widgets/custom_button.dart';
@@ -14,11 +16,15 @@ class TrueOrFalseView extends ConsumerStatefulWidget {
     required this.exercise,
     required this.progress,
     required this.onNext,
+    this.level,
+    this.language,
   });
 
   final ExercisesModel exercise;
   final double progress;
   final VoidCallback onNext;
+  final LevelModel? level;
+  final String? language;
 
   @override
   ConsumerState<TrueOrFalseView> createState() => _TrueOrFalseViewState();
@@ -47,8 +53,39 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
         Future.microtask(() {
           ref.read(livesProvider.notifier).resetLives();
 
+          showModalBottomSheet(
+            // ignore: use_build_context_synchronously
+            context: context,
+            isDismissible: false, // Impede fechar clicando fora do modal
+            enableDrag: false, // Impede fechar arrastando para baixo
+            backgroundColor: const Color.fromRGBO(
+              9,
+              18,
+              31,
+              1.0,
+            ), // Garante a cor de fundo do seu tema
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(24),
+              ), // Bordas arredondadas no topo
+            ),
+            builder: (context) {
+              return ReviewTheory(
+                onReviewTheory: () {
+                  // 1. Primeiro fecha o BottomSheet
+                  Navigator.of(context).pop();
+
+                  // 2. Depois redireciona para a teoria
+                  Navigator.pushReplacementNamed(
+                    context,
+                    '/theory',
+                    arguments: (level: widget.level, language: widget.language),
+                  );
+                },
+              );
+            },
+          );
           // ignore: use_build_context_synchronously
-          Navigator.of(context).pop();
         });
       } else {
         showError('Wrong');
