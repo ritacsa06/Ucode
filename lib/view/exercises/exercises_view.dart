@@ -5,6 +5,7 @@ import 'package:ucode/providers/exercises_provider.dart';
 import 'package:ucode/providers/user_progress_provider.dart';
 import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';
 import 'package:ucode/view/exercises/widgets/true_or_false_view.dart';
+import 'package:ucode/providers/lives_provider.dart';
 
 class ExercisesView extends ConsumerStatefulWidget {
   const ExercisesView({super.key, required this.level, required this.language});
@@ -18,6 +19,14 @@ class ExercisesView extends ConsumerStatefulWidget {
 
 class _ExercisesViewState extends ConsumerState<ExercisesView> {
   final PageController _pageController = PageController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(livesProvider.notifier).resetLives();
+    });
+  }
 
   void _goToNextPage(int currentIndex, int totalItems) async {
     if (currentIndex < totalItems - 1) {
