@@ -66,7 +66,10 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
     return Scaffold(
       body: exercisesData.when(
         error: (error, stack) => Center(child: Text('Erro: $error')),
-        loading: () => const Scaffold(backgroundColor: Color.fromRGBO(9, 18, 31, 1.0), body: Center(child: CircularProgressIndicator())),
+        loading: () => const Scaffold(
+          backgroundColor: Color.fromRGBO(9, 18, 31, 1.0),
+          body: Center(child: CircularProgressIndicator()),
+        ),
         data: (exercises) {
           if (exercises.isEmpty) {
             return const Center(child: Text('An unexpected error occurred'));
