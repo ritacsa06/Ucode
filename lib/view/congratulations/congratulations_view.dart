@@ -75,9 +75,9 @@ class _CongratulationsViewState extends ConsumerState<CongratulationsView> {
             CustomButton(
               text: 'Next Level',
               onPressed: () async {
-                final nextLevel = ref
-                    .read(currentUserLevelProvider)
-                    .requireValue;
+                final nextLevel = await ref.refresh(currentUserLevelProvider.future);
+
+                if (!context.mounted) return;
 
                 Navigator.pushReplacementNamed(
                   context,
