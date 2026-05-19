@@ -66,7 +66,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
             backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
             title: Text(
               'Settings',
-              style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+              style: GoogleFonts.poppins(
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
             ),
           ),
           body: Container(
@@ -179,7 +182,11 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                       buttonColor: Colors.white,
                       textColor: const Color.fromRGBO(50, 84, 131, 1.0),
                       onPressed: () {
-                        Navigator.pushNamed(context, '/select_language');
+                        Navigator.pushNamed(
+                          context,
+                          '/select_language',
+                          arguments: (language: languageAsync.value),
+                        );
                       },
                     ),
                   ],
