@@ -15,19 +15,30 @@ class SettingsView extends ConsumerStatefulWidget {
 
 class _SettingsViewState extends ConsumerState<SettingsView> {
   final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _bioController = TextEditingController();
+  final TextEditingController _ageController = TextEditingController();
+  final TextEditingController _countryController = TextEditingController();
   bool _initialized = false;
 
   @override
   void dispose() {
     _usernameController.dispose();
+    _bioController.dispose();
+    _ageController.dispose();
+    _countryController.dispose();
     super.dispose();
   }
 
-  Future<void> _saveUsername() async {
+  Future<void> _saveInfo() async {
     try {
       await ref
           .read(userSettingsProvider.notifier)
-          .updateUsername(_usernameController.text);
+          .updateInfo(
+            _usernameController.text,
+            _bioController.text,
+            _ageController.text,
+            _countryController.text
+          );
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -98,7 +109,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     const SizedBox(height: 20),
                     Text(
                       'Username',
-                      style: GoogleFonts.poppins(color: Colors.white),
+                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     TextField(
@@ -118,7 +129,11 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     const SizedBox(height: 16),
                     Text(
                       'Email',
-                      style: GoogleFonts.poppins(color: Colors.white),
+                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      'This field cannot be change',
+                      style: GoogleFonts.poppins(color: const Color.fromARGB(255, 157, 148, 148), fontWeight: FontWeight.normal),
                     ),
                     const SizedBox(height: 8),
                     Container(
@@ -136,18 +151,67 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                         style: GoogleFonts.poppins(color: Colors.white70),
                       ),
                     ),
-                    const SizedBox(height: 20),
-                    languageAsync.when(
-                      loading: () => const SizedBox.shrink(),
-                      error: (error, stack) => const SizedBox.shrink(),
-                      data: (lang) => Text(
-                        'Current language: ${lang.name}',
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500,
+                    const SizedBox(height: 16),
+                    Text(
+                      'Bio',
+                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _bioController,
+                      style: GoogleFonts.poppins(color: Colors.white),
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: const Color.fromRGBO(24, 59, 110, 0.7),
+                        hintText: 'Add a bio to your profile',
+                        hintStyle: GoogleFonts.poppins(color: Colors.white70),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
                         ),
                       ),
                     ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Age',
+                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _ageController,
+                      style: GoogleFonts.poppins(color: Colors.white),
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: const Color.fromRGBO(24, 59, 110, 0.7),
+                        hintText: 'Age',
+                        hintStyle: GoogleFonts.poppins(color: Colors.white70),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Country',
+                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _countryController,
+                      style: GoogleFonts.poppins(color: Colors.white),
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: const Color.fromRGBO(24, 59, 110, 0.7),
+                        hintText: 'Enter your country',
+                        hintStyle: GoogleFonts.poppins(color: Colors.white70),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                  
                     const SizedBox(height: 20),
                     CustomButton(
                       text: savingState.isLoading
@@ -157,37 +221,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                       height: 44,
                       buttonColor: const Color.fromRGBO(255, 214, 71, 1.0),
                       textColor: const Color.fromRGBO(50, 84, 131, 1.0),
-                      onPressed: savingState.isLoading ? null : _saveUsername,
-                    ),
-                    const SizedBox(height: 12),
-                    CustomButton(
-                      text: 'Change avatar',
-                      width: double.infinity,
-                      height: 44,
-                      buttonColor: Colors.white,
-                      textColor: const Color.fromRGBO(50, 84, 131, 1.0),
-                      onPressed: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/select_avatar',
-                          arguments: (avatarPath: userData.avatar),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    CustomButton(
-                      text: 'Change language',
-                      width: double.infinity,
-                      height: 44,
-                      buttonColor: Colors.white,
-                      textColor: const Color.fromRGBO(50, 84, 131, 1.0),
-                      onPressed: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/select_language',
-                          arguments: (language: languageAsync.value),
-                        );
-                      },
+                      onPressed: savingState.isLoading ? null : _saveInfo,
                     ),
                   ],
                 ),

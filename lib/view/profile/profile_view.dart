@@ -106,6 +106,22 @@ class ProfileView extends ConsumerWidget {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
+                          Text(
+                            userData.bio ?? '',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            '${userData.age != null ? '${userData.age} years old' : ''}${(userData.age != null && userData.country != null) ? ' - ' : ''}${userData.country ?? ''}',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
                           const SizedBox(height: 4),
                           Text(
                             userData.email,
