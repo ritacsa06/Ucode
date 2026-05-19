@@ -5,8 +5,15 @@ import 'package:ucode/view/congratulations/congratulations_view.dart';
 import 'package:ucode/model/level_model.dart';
 
 void main() {
-  testWidgets('CongratulationsView shows texts and buttons', (WidgetTester tester) async {
-    final level = LevelModel(id: '1', languageId: 'en', order: 1, experience: 50);
+  testWidgets('CongratulationsView shows texts and buttons', (
+    WidgetTester tester,
+  ) async {
+    final level = LevelModel(
+      id: '1',
+      languageId: 'en',
+      order: 1,
+      experience: 50,
+    );
 
     await tester.pumpWidget(
       ProviderScope(

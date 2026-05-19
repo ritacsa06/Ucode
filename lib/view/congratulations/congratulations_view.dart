@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:ucode/model/language_model.dart';
 import 'package:ucode/model/level_model.dart';
-import 'package:ucode/providers/current_language_provider.dart';
 import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/view/profile/widgets/percentage_bar.dart';
 import 'package:ucode/widgets/app_bar.dart';
