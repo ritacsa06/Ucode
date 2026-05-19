@@ -8,7 +8,12 @@ class UserSettingsNotifier extends Notifier<AsyncValue<void>> {
   @override
   AsyncValue<void> build() => const AsyncData(null);
 
-  Future<void> updateInfo(String? username, String? bio, String? age, String? country) async {
+  Future<void> updateInfo(
+    String? username,
+    String? bio,
+    String? age,
+    String? country,
+  ) async {
     final trimmedUsername = username?.trim();
     if (trimmedUsername?.isEmpty == true) {
       throw Exception('Username cannot be empty');
@@ -23,22 +28,19 @@ class UserSettingsNotifier extends Notifier<AsyncValue<void>> {
         throw Exception('User not authenticated');
       }
       final Map<String, dynamic> updates = {
-      if (trimmedUsername != null) 'username': trimmedUsername,
-      if (bio != null) 'bio': bio,
-      if (age != null) 'age': age,
-      if (country != null) 'country': country,
-    };
+        'username': ?trimmedUsername,
+        'bio': ?bio,
+        'age': ?age,
+        'country': ?country,
+      };
 
-    if (updates.isEmpty) {
-      state = const AsyncData(null);
-      return;
-    }
+      if (updates.isEmpty) {
+        state = const AsyncData(null);
+        return;
+      }
 
-    // 2. Passamos o mapa filtrado para o Supabase
-    await supabase
-        .from('users')
-        .update(updates)
-        .eq('id', userId);
+      // 2. Passamos o mapa filtrado para o Supabase
+      await supabase.from('users').update(updates).eq('id', userId);
 
       final userCache = UserCacheService();
       await userCache.clearUserData();

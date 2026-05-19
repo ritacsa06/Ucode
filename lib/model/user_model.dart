@@ -8,7 +8,6 @@ class UserModel {
   final int? age;
   final String? country;
 
-
   UserModel({
     required this.id,
     required this.username,

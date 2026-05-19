@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:ucode/providers/current_language_provider.dart';
 import 'package:ucode/providers/user_data_provider.dart';
 import 'package:ucode/providers/user_settings_provider.dart';
 import 'package:ucode/widgets/custom_button.dart';
@@ -37,7 +36,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
             _usernameController.text,
             _bioController.text,
             _ageController.text,
-            _countryController.text
+            _countryController.text,
           );
 
       if (!mounted) return;
@@ -55,7 +54,6 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
   @override
   Widget build(BuildContext context) {
     final userAsync = ref.watch(userDataProvider);
-    final languageAsync = ref.watch(currentLanguageProvider);
     final savingState = ref.watch(userSettingsProvider);
 
     return userAsync.when(
@@ -109,7 +107,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     const SizedBox(height: 20),
                     Text(
                       'Username',
-                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     TextField(
@@ -129,11 +130,17 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     const SizedBox(height: 16),
                     Text(
                       'Email',
-                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     Text(
                       'This field cannot be change',
-                      style: GoogleFonts.poppins(color: const Color.fromARGB(255, 157, 148, 148), fontWeight: FontWeight.normal),
+                      style: GoogleFonts.poppins(
+                        color: const Color.fromARGB(255, 157, 148, 148),
+                        fontWeight: FontWeight.normal,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Container(
@@ -154,7 +161,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     const SizedBox(height: 16),
                     Text(
                       'Bio',
-                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     TextField(
@@ -174,7 +184,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     const SizedBox(height: 16),
                     Text(
                       'Age',
-                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     TextField(
@@ -194,7 +207,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     const SizedBox(height: 16),
                     Text(
                       'Country',
-                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     TextField(
@@ -211,7 +227,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                         ),
                       ),
                     ),
-                  
+
                     const SizedBox(height: 20),
                     CustomButton(
                       text: savingState.isLoading
