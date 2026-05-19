@@ -17,7 +17,7 @@ class TrueOrFalseView extends ConsumerStatefulWidget {
     required this.progress,
     required this.onNext,
     this.level,
-    this.language
+    this.language,
   });
 
   final ExercisesModel exercise;
@@ -54,31 +54,38 @@ class _TrueOrFalseViewState extends ConsumerState<TrueOrFalseView> {
           ref.read(livesProvider.notifier).resetLives();
 
           showModalBottomSheet(
-          context: context,
-          isDismissible: false, // Impede fechar clicando fora do modal
-          enableDrag: false,    // Impede fechar arrastando para baixo
-          backgroundColor: const Color.fromRGBO(9, 18, 31, 1.0), // Garante a cor de fundo do seu tema
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)), // Bordas arredondadas no topo
-          ),
-          builder: (context) {
-            return ReviewTheory(
-              onReviewTheory: () {
-                // 1. Primeiro fecha o BottomSheet
-                Navigator.of(context).pop(); 
-                
-                // 2. Depois redireciona para a teoria
-                Navigator.pushReplacementNamed(
-                  context, 
-                  '/theory', 
-                  arguments: (level: widget.level, language: widget.language),
-                );
-              },
-            );
-          },
-        );
-          // ignore: use_build_context_synchronously
+            // ignore: use_build_context_synchronously
+            context: context,
+            isDismissible: false, // Impede fechar clicando fora do modal
+            enableDrag: false, // Impede fechar arrastando para baixo
+            backgroundColor: const Color.fromRGBO(
+              9,
+              18,
+              31,
+              1.0,
+            ), // Garante a cor de fundo do seu tema
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(24),
+              ), // Bordas arredondadas no topo
+            ),
+            builder: (context) {
+              return ReviewTheory(
+                onReviewTheory: () {
+                  // 1. Primeiro fecha o BottomSheet
+                  Navigator.of(context).pop();
 
+                  // 2. Depois redireciona para a teoria
+                  Navigator.pushReplacementNamed(
+                    context,
+                    '/theory',
+                    arguments: (level: widget.level, language: widget.language),
+                  );
+                },
+              );
+            },
+          );
+          // ignore: use_build_context_synchronously
         });
       } else {
         showError('Wrong');
