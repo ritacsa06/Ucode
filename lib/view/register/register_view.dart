@@ -137,14 +137,9 @@ class _RegisterPageState extends ConsumerState<RegisterPageView> {
                               final email = emailController.text.trim();
                               final password = passwordController.text.trim();
 
-                              ref
+                              await ref
                                   .read(registerProvider.notifier)
                                   .register(name, email, password);
-
-                              Navigator.pushReplacementNamed(
-                                context,
-                                '/select_language',
-                              );
                             }
                           : () {
                               showError('Please fill all the forms');

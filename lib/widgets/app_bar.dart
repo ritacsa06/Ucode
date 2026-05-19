@@ -42,7 +42,7 @@ class _CustomAppBarState extends ConsumerState<CustomAppBar> {
                 Navigator.pushReplacementNamed(
                   context,
                   '/select_avatar',
-                  arguments: userData.avatar,
+                  arguments: (avatarPath: userData.avatar),
                 );
               },
               child: CircleAvatar(
