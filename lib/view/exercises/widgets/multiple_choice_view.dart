@@ -100,7 +100,7 @@ class _MultipleChoiceViewState extends ConsumerState<MultipleChoiceView> {
       backgroundColor: Color.fromRGBO(9, 18, 31, 1.0),
       appBar: LevelAppBar(
         lives: lives,
-        onClose: () => Navigator.of(context).pop(),
+        onClose: () => Navigator.pushReplacementNamed(context, '/home'),
         progress: widget.progress,
       ),
       body: Stack(
