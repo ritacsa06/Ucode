@@ -5,7 +5,9 @@ import 'package:flutter_svg/svg.dart';
 
 class CustomAppBar extends ConsumerStatefulWidget
     implements PreferredSizeWidget {
-  const CustomAppBar({super.key});
+  const CustomAppBar({super.key, this.color});
+  final Color? color;
+
   @override
   ConsumerState<CustomAppBar> createState() => _CustomAppBarState();
 
@@ -19,8 +21,8 @@ class _CustomAppBarState extends ConsumerState<CustomAppBar> {
     final user = ref.watch(userDataProvider);
     return user.when(
       data: (userData) => AppBar(
-        backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
-        elevation: 2,
+        backgroundColor: widget.color ?? const Color.fromRGBO(24, 59, 110, 1),
+        elevation: 0,
         centerTitle: false,
         titleSpacing: 20,
         title: Image.asset(
@@ -52,8 +54,8 @@ class _CustomAppBarState extends ConsumerState<CustomAppBar> {
         ],
       ),
       loading: () => AppBar(
-        backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
-        elevation: 2,
+        backgroundColor: widget.color ?? const Color.fromRGBO(24, 59, 110, 1),
+        elevation: 0,
         centerTitle: false,
         titleSpacing: 20,
         title: Image.asset(
@@ -73,8 +75,8 @@ class _CustomAppBarState extends ConsumerState<CustomAppBar> {
         ],
       ),
       error: (error, stack) => AppBar(
-        backgroundColor: const Color.fromRGBO(24, 59, 110, 1),
-        elevation: 2,
+        backgroundColor: widget.color ?? const Color.fromRGBO(24, 59, 110, 1),
+        elevation: 0,
         centerTitle: false,
         titleSpacing: 20,
         title: Image.asset(
