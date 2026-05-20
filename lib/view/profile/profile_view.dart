@@ -48,7 +48,7 @@ class ProfileView extends ConsumerWidget {
                     size: 26,
                   ),
                   onPressed: () {
-                    // TODO: Navigate to settings
+                    Navigator.pushNamed(context, '/settings');
                   },
                 ),
               ),
@@ -105,6 +105,22 @@ class ProfileView extends ConsumerWidget {
                               color: Colors.white,
                               fontSize: 25,
                               fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            userData.bio ?? '',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            '${userData.age != null ? '${userData.age} years old' : ''}${(userData.age != null && userData.country != null) ? ' - ' : ''}${userData.country ?? ''}',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                           const SizedBox(height: 4),
