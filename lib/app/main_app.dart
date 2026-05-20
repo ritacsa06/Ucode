@@ -4,11 +4,13 @@ import 'package:ucode/app/main_screen.dart';
 import 'package:ucode/model/language_model.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/providers/auth_provider.dart';
+import 'package:ucode/view/congratulations/congratulations_view.dart';
 import 'package:ucode/view/exercises/exercises_view.dart';
 import 'package:ucode/view/login/login_view.dart';
 import 'package:ucode/view/register/register_view.dart';
 import 'package:ucode/view/select_avatar/select_avatar_view.dart';
 import 'package:ucode/view/select_language/language_selection_screen.dart';
+import 'package:ucode/view/settings/settings_view.dart';
 import 'package:ucode/view/theory/theory_view.dart';
 import 'package:ucode/view/welcome/welcome_view.dart';
 
@@ -17,6 +19,7 @@ final Map<String, WidgetBuilder> simpleRoutes = {
   '/register': (context) => const RegisterPageView(),
   '/home': (context) => const MainScreen(),
   '/welcome': (context) => const WelcomeView(),
+  '/settings': (context) => const SettingsView(),
 };
 
 class MyApp extends ConsumerWidget {
@@ -77,6 +80,16 @@ class MyApp extends ConsumerWidget {
           return MaterialPageRoute(
             builder: (context) =>
                 AvatarSelectionView(selectedAvatar: avatarPath),
+          );
+        }
+
+        if (settings.name == '/congratulations') {
+          final args =
+              settings.arguments as ({LevelModel level, String language});
+
+          return MaterialPageRoute(
+            builder: (context) =>
+                CongratulationsView(language: args.language, level: args.level),
           );
         }
         return null;
