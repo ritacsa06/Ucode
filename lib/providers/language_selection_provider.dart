@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:ucode/providers/medals_provider.dart';
 
 class LanguageSelectionNotifier extends Notifier<AsyncValue<void>> {
   @override
@@ -43,6 +44,8 @@ class LanguageSelectionNotifier extends Notifier<AsyncValue<void>> {
           'completed': false,
         });
       }
+
+      await ref.read(badgesProvider.notifier).checkAndUnlockBadges();
 
       state = const AsyncData(null);
     } catch (e, stack) {
