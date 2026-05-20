@@ -10,6 +10,7 @@ import 'package:ucode/services/auth_service.dart';
 import 'package:ucode/services/user_cache_service.dart';
 import 'package:ucode/widgets/custom_button.dart';
 import 'package:ucode/view/profile/widgets/percentage_bar.dart';
+import 'package:ucode/providers/user_badges_provider.dart';
 
 class ProfileView extends ConsumerWidget {
   const ProfileView({super.key});
@@ -226,7 +227,28 @@ class ProfileView extends ConsumerWidget {
                                   ),
                                 ),
                               ),
+
                           const SizedBox(height: 28),
+
+                                          ref.watch(userBadgesProvider).when(
+                            data: (badges) => _ConquestsSection(
+                              unlockedCount: badges.length,
+                              totalBadges: 15,
+                              columns: 5,
+                            ),
+                            loading: () => _ConquestsSection(
+                              unlockedCount: 0,
+                              totalBadges: 15,
+                              columns: 5,
+                            ),
+                            error: (_, __) => _ConquestsSection(
+                              unlockedCount: 0,
+                              totalBadges: 15,
+                              columns: 5,
+                            ),
+                          ),
+                          const SizedBox(height: 28),
+
                           CustomButton(
                             key: const Key('logoutButton'),
                             text: 'Log Out',
@@ -323,6 +345,77 @@ class ProfileView extends ConsumerWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+ 
+class _ConquestsSection extends StatelessWidget {
+  const _ConquestsSection({
+    required this.unlockedCount,
+    this.totalBadges = 15,
+    this.columns = 5,
+  });
+
+  final int unlockedCount;
+  final int totalBadges;
+  final int columns;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Conquests',
+          style: GoogleFonts.poppins(
+            color: Colors.white,
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.12),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: GridView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: totalBadges,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+              childAspectRatio: 1,
+            ),
+            itemBuilder: (context, index) => _BadgeTile(
+              isUnlocked: index < unlockedCount,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _BadgeTile extends StatelessWidget {
+  const _BadgeTile({required this.isUnlocked});
+
+  final bool isUnlocked;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Icon(
+        Icons.workspace_premium_rounded,
+        size: 32,
+        color: isUnlocked
+            ? const Color.fromARGB(255, 225, 110, 9)
+            : Colors.white.withOpacity(0.30),
       ),
     );
   }
