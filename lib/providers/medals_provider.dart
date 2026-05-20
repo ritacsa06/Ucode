@@ -14,6 +14,8 @@ bool isBadgeConditionMetForStats({
   required Set<String> startedLanguageIds,
   required Set<String> completedLevelOrders,
   required Set<String> completedLevelOrdersByLanguage,
+  Map<String, int> completedLevelsByLanguage = const {},
+  Map<String, int> totalLevelsByLanguage = const {},
 }) {
   final condition = conditionRaw.trim().toLowerCase();
 
@@ -67,7 +69,61 @@ bool isBadgeConditionMetForStats({
     return completedLevelOrdersByLanguage.contains('$languageId:$levelOrder');
   }
 
+  final languageMilestone = _parseLanguageMilestoneCondition(condition);
+  if (languageMilestone != null) {
+    if (languageMilestone.thresholdPercent == 0) {
+      return startedLanguageIds.contains(languageMilestone.languageKey);
+    }
+
+    final completed =
+        completedLevelsByLanguage[languageMilestone.languageKey] ?? 0;
+    final total = totalLevelsByLanguage[languageMilestone.languageKey] ?? 0;
+    return total > 0 &&
+        completed / total >= languageMilestone.thresholdPercent / 100;
+  }
+
   return false;
+}
+
+class _LanguageMilestone {
+  const _LanguageMilestone({
+    required this.languageKey,
+    required this.thresholdPercent,
+  });
+
+  final String languageKey;
+  final int thresholdPercent;
+}
+
+_LanguageMilestone? _parseLanguageMilestoneCondition(String condition) {
+  final match = RegExp(
+    r'^(python|html|cpp)_(beginner|25|50|75|finalist)$',
+  ).firstMatch(condition);
+  if (match == null) return null;
+
+  final milestone = match.group(2)!;
+  final thresholdPercent = switch (milestone) {
+    'beginner' => 0,
+    '25' => 25,
+    '50' => 50,
+    '75' => 75,
+    'finalist' => 100,
+    _ => 0,
+  };
+
+  return _LanguageMilestone(
+    languageKey: match.group(1)!,
+    thresholdPercent: thresholdPercent,
+  );
+}
+
+String _languageKeyFromName(String name) {
+  return switch (name.trim().toLowerCase()) {
+    'c++' => 'cpp',
+    'html' => 'html',
+    'python' => 'python',
+    _ => name.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_'),
+  };
 }
 
 class BadgesNotifier extends AsyncNotifier<List<ProfileBadge>> {
@@ -212,6 +268,19 @@ class BadgesNotifier extends AsyncNotifier<List<ProfileBadge>> {
       return _hasReachedLevelOrderInLanguage(userId, languageId, levelOrder);
     }
 
+    final languageMilestone = _parseLanguageMilestoneCondition(condition);
+    if (languageMilestone != null) {
+      if (languageMilestone.thresholdPercent == 0) {
+        return _hasStartedLanguageByKey(userId, languageMilestone.languageKey);
+      }
+
+      return _hasCompletedLanguageMilestone(
+        userId,
+        languageMilestone.languageKey,
+        languageMilestone.thresholdPercent,
+      );
+    }
+
     return false;
   }
 
@@ -278,6 +347,65 @@ class BadgesNotifier extends AsyncNotifier<List<ProfileBadge>> {
         .eq('levels.language_id', languageId)
         .limit(1);
     return data.isNotEmpty;
+  }
+
+  Future<bool> _hasStartedLanguageByKey(
+    String userId,
+    String languageKey,
+  ) async {
+    final data = await _supabase
+        .from('user_levels')
+        .select('id, levels!inner(languages!inner(name))')
+        .eq('user_id', userId);
+
+    for (final row in data) {
+      final level = row['levels'] as Map<String, dynamic>?;
+      final language = level?['languages'] as Map<String, dynamic>?;
+      final languageName = language?['name'] as String?;
+      if (languageName != null &&
+          _languageKeyFromName(languageName) == languageKey) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  Future<bool> _hasCompletedLanguageMilestone(
+    String userId,
+    String languageKey,
+    int thresholdPercent,
+  ) async {
+    final levelsData = await _supabase
+        .from('levels')
+        .select('id, languages!inner(name)');
+
+    final levelIds = <String>{};
+    for (final row in levelsData) {
+      final language = row['languages'] as Map<String, dynamic>?;
+      final languageName = language?['name'] as String?;
+      final levelId = row['id'] as String?;
+      if (levelId != null &&
+          languageName != null &&
+          _languageKeyFromName(languageName) == languageKey) {
+        levelIds.add(levelId);
+      }
+    }
+
+    if (levelIds.isEmpty) return false;
+
+    final completedData = await _supabase
+        .from('user_levels')
+        .select('level_id')
+        .eq('user_id', userId)
+        .eq('completed', true);
+
+    final completed = completedData.where((row) {
+      final levelId = row['level_id'] as String?;
+      return levelId != null && levelIds.contains(levelId);
+    }).length;
+
+    return completed / levelIds.length >= thresholdPercent / 100;
   }
 
   Future<bool> _hasReachedLevelOrderInAnyLanguage(

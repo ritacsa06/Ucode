@@ -230,23 +230,25 @@ class ProfileView extends ConsumerWidget {
 
                           const SizedBox(height: 28),
 
-                                          ref.watch(userBadgesProvider).when(
-                            data: (badges) => _ConquestsSection(
-                              unlockedCount: badges.length,
-                              totalBadges: 15,
-                              columns: 5,
-                            ),
-                            loading: () => _ConquestsSection(
-                              unlockedCount: 0,
-                              totalBadges: 15,
-                              columns: 5,
-                            ),
-                            error: (_, __) => _ConquestsSection(
-                              unlockedCount: 0,
-                              totalBadges: 15,
-                              columns: 5,
-                            ),
-                          ),
+                          ref
+                              .watch(userBadgesProvider)
+                              .when(
+                                data: (badges) => _ConquestsSection(
+                                  unlockedCount: badges.length,
+                                  totalBadges: 15,
+                                  columns: 5,
+                                ),
+                                loading: () => _ConquestsSection(
+                                  unlockedCount: 0,
+                                  totalBadges: 15,
+                                  columns: 5,
+                                ),
+                                error: (_, _) => _ConquestsSection(
+                                  unlockedCount: 0,
+                                  totalBadges: 15,
+                                  columns: 5,
+                                ),
+                              ),
                           const SizedBox(height: 28),
 
                           CustomButton(
@@ -349,7 +351,7 @@ class ProfileView extends ConsumerWidget {
     );
   }
 }
- 
+
 class _ConquestsSection extends StatelessWidget {
   const _ConquestsSection({
     required this.unlockedCount,
@@ -392,9 +394,8 @@ class _ConquestsSection extends StatelessWidget {
               mainAxisSpacing: 10,
               childAspectRatio: 1,
             ),
-            itemBuilder: (context, index) => _BadgeTile(
-              isUnlocked: index < unlockedCount,
-            ),
+            itemBuilder: (context, index) =>
+                _BadgeTile(isUnlocked: index < unlockedCount),
           ),
         ),
       ],
