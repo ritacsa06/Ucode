@@ -54,5 +54,31 @@ void main() {
         expect(matched, isFalse);
       },
     );
+
+    test(
+      'Given language progress, When condition matches filename milestone, Then badge condition is matched',
+      () {
+        final matched = isBadgeConditionMetForStats(
+          conditionRaw: 'python_50',
+          completedLevels: 5,
+          totalLevels: 10,
+          totalXp: 300,
+          startedLanguages: 1,
+          startedLanguageIds: {'python'},
+          completedLevelOrders: {'1', '2', '3', '4', '5'},
+          completedLevelOrdersByLanguage: {
+            'python:1',
+            'python:2',
+            'python:3',
+            'python:4',
+            'python:5',
+          },
+          completedLevelsByLanguage: {'python': 5},
+          totalLevelsByLanguage: {'python': 10},
+        );
+
+        expect(matched, isTrue);
+      },
+    );
   });
 }
