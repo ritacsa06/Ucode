@@ -1,7 +1,74 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:ucode/model/badges_model.dart';
 import 'package:ucode/model/profile_badges_model.dart';
+
+@visibleForTesting
+bool isBadgeConditionMetForStats({
+  required String conditionRaw,
+  required int completedLevels,
+  required int totalLevels,
+  required int totalXp,
+  required int startedLanguages,
+  required Set<String> startedLanguageIds,
+  required Set<String> completedLevelOrders,
+  required Set<String> completedLevelOrdersByLanguage,
+}) {
+  final condition = conditionRaw.trim().toLowerCase();
+
+  if (condition == 'all_tracks_complete' ||
+      condition == 'completed_100_percent') {
+    return totalLevels > 0 && completedLevels >= totalLevels;
+  }
+
+  final firstLevelPattern = RegExp(r'^level_(\d+)_complete$');
+  final firstLevelMatch = firstLevelPattern.firstMatch(condition);
+  if (firstLevelMatch != null) {
+    final levelOrder = firstLevelMatch.group(1)!;
+    return completedLevelOrders.contains(levelOrder);
+  }
+
+  final levelsPattern = RegExp(r'^complete_(\d+)_levels$');
+  final levelsMatch = levelsPattern.firstMatch(condition);
+  if (levelsMatch != null) {
+    final requiredCompleted = int.parse(levelsMatch.group(1)!);
+    return completedLevels >= requiredCompleted;
+  }
+
+  final xpPattern = RegExp(r'^(xp|total_xp)_(\d+)$');
+  final xpMatch = xpPattern.firstMatch(condition);
+  if (xpMatch != null) {
+    final requiredXp = int.parse(xpMatch.group(2)!);
+    return totalXp >= requiredXp;
+  }
+
+  if (condition == 'started_first_language') return startedLanguages >= 1;
+  if (condition == 'started_2_languages') return startedLanguages >= 2;
+  if (condition == 'started_3_languages') return startedLanguages >= 3;
+  if (condition == 'reach_level_5_any_language') {
+    return completedLevelOrders.contains('5');
+  }
+
+  final startedLanguagePattern = RegExp(r'^started_language_([a-z0-9-]+)$');
+  final startedLanguageMatch = startedLanguagePattern.firstMatch(condition);
+  if (startedLanguageMatch != null) {
+    final languageId = startedLanguageMatch.group(1)!;
+    return startedLanguageIds.contains(languageId);
+  }
+
+  final levelInLanguagePattern = RegExp(
+    r'^reach_level_(\d+)_language_([a-z0-9-]+)$',
+  );
+  final levelInLanguageMatch = levelInLanguagePattern.firstMatch(condition);
+  if (levelInLanguageMatch != null) {
+    final levelOrder = levelInLanguageMatch.group(1)!;
+    final languageId = levelInLanguageMatch.group(2)!;
+    return completedLevelOrdersByLanguage.contains('$languageId:$levelOrder');
+  }
+
+  return false;
+}
 
 class BadgesNotifier extends AsyncNotifier<List<ProfileBadge>> {
   final SupabaseClient _supabase = Supabase.instance.client;
