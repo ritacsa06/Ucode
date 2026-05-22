@@ -20,7 +20,7 @@ class BadgesModel {
       name: map['name'] as String,
       description: map['description'] as String,
       condition: condition,
-      imagePath: map['image_path'] as String? ?? 'assets/badges/$condition.png',
+      imagePath: map['image_path'] as String? ?? 'assets/badges/$condition.svg',
     );
   }
 }
