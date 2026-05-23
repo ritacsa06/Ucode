@@ -6,6 +6,7 @@ import 'package:ucode/providers/user_progress_provider.dart';
 import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';
 import 'package:ucode/view/exercises/widgets/true_or_false_view.dart';
 import 'package:ucode/providers/lives_provider.dart';
+import 'package:ucode/widgets/staggered_dots_wave.dart';
 
 class ExercisesView extends ConsumerStatefulWidget {
   const ExercisesView({super.key, required this.level, required this.language});
@@ -66,10 +67,7 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
     return Scaffold(
       body: exercisesData.when(
         error: (error, stack) => Center(child: Text('Erro: $error')),
-        loading: () => const Scaffold(
-          backgroundColor: Color.fromRGBO(9, 18, 31, 1.0),
-          body: Center(child: CircularProgressIndicator()),
-        ),
+        loading: () => const StaggeredDotsWave(),
         data: (exercises) {
           if (exercises.isEmpty) {
             return const Center(child: Text('An unexpected error occurred'));
