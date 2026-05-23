@@ -26,6 +26,9 @@ class UserCacheService {
       String? email,
       String? avatarPath,
       String? currentLanguageId,
+      String? bio,
+      int? age,
+      String? country,
       DateTime? savedAt,
     })
   >
@@ -36,6 +39,9 @@ class UserCacheService {
     final email = prefs.getString(_keyEmail);
     final avatarPath = prefs.getString(_keyAvatarPath);
     final currentLanguageId = prefs.getString(_keyCurrentLanguageId);
+    final bio = prefs.getString('bio');
+    final age = prefs.getInt('age');
+    final country = prefs.getString('country');
     final savedAtMillis = prefs.getInt(_keySavedAt);
 
     DateTime? savedAt;
@@ -49,6 +55,9 @@ class UserCacheService {
       email: email,
       avatarPath: avatarPath,
       currentLanguageId: currentLanguageId,
+      bio: bio,
+      age: age,
+      country: country,
       savedAt: savedAt,
     );
   }
@@ -60,6 +69,9 @@ class UserCacheService {
     await prefs.remove(_keyEmail);
     await prefs.remove(_keySavedAt);
     await prefs.remove(_keyAvatarPath);
+    await prefs.remove('bio');
+    await prefs.remove('age');
+    await prefs.remove('country');
     await prefs.remove(_keyCurrentLanguageId);
   }
 }

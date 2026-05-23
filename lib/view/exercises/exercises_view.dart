@@ -5,6 +5,8 @@ import 'package:ucode/providers/exercises_provider.dart';
 import 'package:ucode/providers/user_progress_provider.dart';
 import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';
 import 'package:ucode/view/exercises/widgets/true_or_false_view.dart';
+import 'package:ucode/providers/lives_provider.dart';
+import 'package:ucode/widgets/staggered_dots_wave.dart';
 
 class ExercisesView extends ConsumerStatefulWidget {
   const ExercisesView({super.key, required this.level, required this.language});
@@ -19,6 +21,14 @@ class ExercisesView extends ConsumerStatefulWidget {
 class _ExercisesViewState extends ConsumerState<ExercisesView> {
   final PageController _pageController = PageController();
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(livesProvider.notifier).resetLives();
+    });
+  }
+
   void _goToNextPage(int currentIndex, int totalItems) async {
     if (currentIndex < totalItems - 1) {
       _pageController.nextPage(
@@ -32,7 +42,12 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
             .updateLevel(widget.level);
 
         if (mounted) {
-          Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            '/congratulations',
+            arguments: (language: widget.language, level: widget.level),
+            (route) => false,
+          );
         }
       } catch (e) {
         debugPrint("Erro ao atualizar progresso: $e");
@@ -52,7 +67,7 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
     return Scaffold(
       body: exercisesData.when(
         error: (error, stack) => Center(child: Text('Erro: $error')),
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const StaggeredDotsWave(),
         data: (exercises) {
           if (exercises.isEmpty) {
             return const Center(child: Text('An unexpected error occurred'));
@@ -70,12 +85,16 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
                   exercise: ex,
                   progress: 0.2 * index,
                   onNext: () => _goToNextPage(index, exercises.length),
+                  level: widget.level,
+                  language: widget.language,
                 );
               } else {
                 return TrueOrFalseView(
                   exercise: ex,
                   progress: 0.2 * index,
                   onNext: () => _goToNextPage(index, exercises.length),
+                  level: widget.level,
+                  language: widget.language,
                 );
               }
             },

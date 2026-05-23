@@ -51,7 +51,11 @@ class _AvatarSelectionViewState extends ConsumerState<AvatarSelectionView> {
 
       if (!mounted) return;
 
-      Navigator.pushReplacementNamed(context, "/home");
+      if (widget.selectedAvatar == null) {
+        Navigator.pushReplacementNamed(context, "/home");
+      } else {
+        Navigator.of(context).pop();
+      }
     } catch (e) {
       if (mounted) {
         debugPrint('Erro ao guardar avatar: $e');
@@ -131,7 +135,9 @@ class _AvatarSelectionViewState extends ConsumerState<AvatarSelectionView> {
 
               SizedBox(height: 42),
               CustomButton(
-                text: 'Start Learning',
+                text: widget.selectedAvatar == null
+                    ? 'Start Learning'
+                    : 'Change Avatar',
                 width: 327,
                 height: 45,
                 buttonColor: _selectedIndex != null

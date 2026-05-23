@@ -11,6 +11,7 @@ import 'package:ucode/services/user_cache_service.dart';
 import 'package:ucode/widgets/custom_button.dart';
 import 'package:ucode/view/profile/widgets/percentage_bar.dart';
 import 'package:ucode/providers/user_badges_provider.dart';
+import 'package:ucode/widgets/staggered_dots_wave.dart';
 
 class ProfileView extends ConsumerWidget {
   const ProfileView({super.key});
@@ -22,10 +23,10 @@ class ProfileView extends ConsumerWidget {
 
     return userAsync.when(
       error: (error, stack) => Center(child: Text('Erro: $error')),
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => StaggeredDotsWave(),
       data: (userData) => userLanguagesAsync.when(
         error: (error, stack) => Center(child: Text('Erro: $error')),
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => StaggeredDotsWave(),
         data: (userLanguages) => Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
@@ -48,7 +49,7 @@ class ProfileView extends ConsumerWidget {
                     size: 26,
                   ),
                   onPressed: () {
-                    // TODO: Navigate to settings
+                    Navigator.pushNamed(context, '/settings');
                   },
                 ),
               ),
@@ -105,6 +106,22 @@ class ProfileView extends ConsumerWidget {
                               color: Colors.white,
                               fontSize: 25,
                               fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            userData.bio ?? '',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            '${userData.age != null ? '${userData.age} years old' : ''}${(userData.age != null && userData.country != null) ? ' - ' : ''}${userData.country ?? ''}',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                           const SizedBox(height: 4),
