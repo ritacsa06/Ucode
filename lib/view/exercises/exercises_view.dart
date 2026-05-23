@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/providers/exercises_provider.dart';
 import 'package:ucode/providers/user_progress_provider.dart';
+import 'package:ucode/services/badge_check_service.dart';
 import 'package:ucode/view/exercises/widgets/multiple_choice_view.dart';
 import 'package:ucode/view/exercises/widgets/true_or_false_view.dart';
 import 'package:ucode/providers/lives_provider.dart';
@@ -40,6 +41,13 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
         await ref
             .read(userProgressNotifierProvider.notifier)
             .updateLevel(widget.level);
+
+        final badgeService = BadgeCheckService(ref);
+
+        await badgeService.checkAndUnlockBadge(
+          languageName: widget.language,
+          completedLevelOrder: widget.level.order,
+        );
 
         if (mounted) {
           Navigator.pushNamedAndRemoveUntil(
