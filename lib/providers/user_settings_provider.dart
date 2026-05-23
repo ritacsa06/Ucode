@@ -33,9 +33,9 @@ class UserSettingsNotifier extends Notifier<AsyncValue<void>> {
       if (trimmedUsername != null) updates['username'] = trimmedUsername;
       if (bio != null) updates['bio'] = bio;
       if (country != null) updates['country'] = country;
-      
+
       if (age != null && age.isNotEmpty) {
-        updates['age'] = int.tryParse(age) ?? updates['age']; 
+        updates['age'] = int.tryParse(age) ?? updates['age'];
       }
 
       if (updates.isEmpty) {
