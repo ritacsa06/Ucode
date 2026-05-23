@@ -7,11 +7,12 @@ import 'package:ucode/providers/all_user_languages_provider.dart';
 import 'package:ucode/providers/logout_cleanup.dart';
 import 'package:ucode/providers/user_data_provider.dart';
 import 'package:ucode/services/auth_service.dart';
+import 'package:ucode/services/badge_check_service.dart';
 import 'package:ucode/services/user_cache_service.dart';
 import 'package:ucode/view/profile/widgets/conquest_section.dart';
 import 'package:ucode/widgets/custom_button.dart';
 import 'package:ucode/view/profile/widgets/percentage_bar.dart';
-import 'package:ucode/providers/user_badge_provider.dart';
+import 'package:ucode/providers/user_badges_provider.dart';
 import 'package:ucode/widgets/staggered_dots_wave.dart';
 
 class ProfileView extends ConsumerWidget {
@@ -22,6 +23,7 @@ class ProfileView extends ConsumerWidget {
     final userAsync = ref.watch(userDataProvider);
     final userLanguagesAsync = ref.watch(allUserLanguagesProvider);
 
+
     return userAsync.when(
       error: (error, stack) => Center(child: Text('Erro: $error')),
       loading: () => const StaggeredDotsWave(),
@@ -29,6 +31,10 @@ class ProfileView extends ConsumerWidget {
         error: (error, stack) => Center(child: Text('Erro: $error')),
         loading: () => const StaggeredDotsWave(),
         data: (userLanguages) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            BadgeCheckService(ref).syncPastBadges();
+          });
+
           final badgesAsync = ref.watch(userBadgesProvider(userData.id));
 
           return Scaffold(

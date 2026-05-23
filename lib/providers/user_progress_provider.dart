@@ -7,7 +7,7 @@ import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/providers/leaderboar_provider.dart';
 import 'package:ucode/providers/total_xp_provider.dart';
 import 'package:ucode/providers/completed_progress_provider.dart';
-import 'package:ucode/providers/medals_provider.dart';
+import 'package:ucode/providers/user_badges_provider.dart';
 
 class UserProgressProvider extends Notifier<AsyncValue<void>> {
   @override
@@ -79,7 +79,7 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
       ref.invalidate(completedProgressProvider);
       ref.invalidate(allUserLanguagesProvider);
       ref.invalidate(leaderboardProvider);
-      await ref.read(badgesProvider.notifier).checkAndUnlockBadges();
+      ref.invalidate(userBadgesProvider);
       
       state = AsyncData(null);
     } catch (error, stack) {
