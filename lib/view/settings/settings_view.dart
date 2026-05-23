@@ -233,6 +233,22 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
 
                     const SizedBox(height: 20),
                     CustomButton(
+                      key: const Key('logoutButton'),
+                      text: 'Change Avatar',
+                      width: double.infinity,
+                      height: 40,
+                      buttonColor: const Color.fromARGB(255, 225, 110, 9),
+                      textColor: Colors.white,
+                      onPressed: () async {
+                        Navigator.pushNamed(
+                          context,
+                          '/select_avatar',
+                          arguments: (avatarPath: userData.avatar),
+                        );
+                      },
+                    ),
+                    SizedBox(height: 20),
+                    CustomButton(
                       text: savingState.isLoading
                           ? 'Saving...'
                           : 'Save changes',
