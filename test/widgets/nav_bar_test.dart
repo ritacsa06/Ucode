@@ -10,6 +10,7 @@ import 'package:ucode/view/profile/profile_view.dart';
 import 'package:ucode/model/language_model.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/providers/all_levels_provider.dart';
+import 'package:ucode/view/ranking/ranking_view.dart';
 
 void main() {
   group('NavBar Acceptance Tests', () {
@@ -43,7 +44,7 @@ void main() {
         final rankingIcon = find.byType(ImageIcon).at(1);
         await tester.tap(rankingIcon);
         await tester.pump();
-        expect(find.textContaining('Leaderboard'), findsOneWidget);
+        expect(find.byType(RankingView), findsOneWidget);
 
         // Tap on profile icon (index 2)
         final profileIcon = find.byType(ImageIcon).at(2);
