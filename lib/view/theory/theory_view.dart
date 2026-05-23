@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/providers/theory_provider.dart';
 import 'package:ucode/view/theory/widget/lesson_view.dart';
+import 'package:ucode/widgets/staggered_dots_wave.dart';
 
 class TheoryView extends ConsumerStatefulWidget {
   const TheoryView({super.key, required this.level, required this.language});
@@ -48,10 +49,7 @@ class _TheoryViewState extends ConsumerState<TheoryView> {
     return Scaffold(
       body: theoryData.when(
         error: (error, stack) => Center(child: Text('Erro: $error')),
-        loading: () => const Scaffold(
-          backgroundColor: Color.fromRGBO(9, 18, 31, 1.0),
-          body: Center(child: CircularProgressIndicator()),
-        ),
+        loading: () => const StaggeredDotsWave(),
         data: (theory) {
           if (theory.isEmpty) {
             return const Center(child: Text('An unexpected error occurred'));
