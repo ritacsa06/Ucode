@@ -10,6 +10,7 @@ import 'package:ucode/services/auth_service.dart';
 import 'package:ucode/services/user_cache_service.dart';
 import 'package:ucode/widgets/custom_button.dart';
 import 'package:ucode/view/profile/widgets/percentage_bar.dart';
+import 'package:ucode/widgets/staggered_dots_wave.dart';
 
 class ProfileView extends ConsumerWidget {
   const ProfileView({super.key});
@@ -21,10 +22,10 @@ class ProfileView extends ConsumerWidget {
 
     return userAsync.when(
       error: (error, stack) => Center(child: Text('Erro: $error')),
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => StaggeredDotsWave(),
       data: (userData) => userLanguagesAsync.when(
         error: (error, stack) => Center(child: Text('Erro: $error')),
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => StaggeredDotsWave(),
         data: (userLanguages) => Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
