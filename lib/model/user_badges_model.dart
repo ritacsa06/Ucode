@@ -2,13 +2,13 @@ class UserBadgesModel {
   final String id;
   final String userId;
   final String badgeId;
-  final DateTime? earnedAt;
+  final DateTime earnedAt;
 
   UserBadgesModel({
     required this.id,
     required this.userId,
     required this.badgeId,
-    this.earnedAt,
+    required this.earnedAt,
   });
 
   factory UserBadgesModel.fromMap(Map<String, dynamic> map) {
@@ -16,9 +16,7 @@ class UserBadgesModel {
       id: map['id'] as String,
       userId: map['user_id'] as String,
       badgeId: map['badge_id'] as String,
-      earnedAt: map['earned_at'] != null
-          ? DateTime.parse(map['earned_at'] as String)
-          : null,
+      earnedAt: DateTime.parse(map['earned_at'] as String),
     );
   }
 }
