@@ -1,168 +1,208 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:ucode/providers/ranking_provider.dart';
-import 'package:ucode/providers/user_provider.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:ucode/providers/current_language_provider.dart';
+import 'package:ucode/providers/leaderboar_provider.dart';
+import 'package:ucode/view/level_path/level_path_view.dart';
 import 'package:ucode/widgets/app_bar.dart';
+import 'package:ucode/widgets/staggered_dots_wave.dart'; // Onde está o getLanguageIcon
 
-class RankingView extends ConsumerStatefulWidget {
+class RankingView extends ConsumerWidget {
   const RankingView({super.key});
 
   @override
-  ConsumerState<RankingView> createState() => _RankingViewState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentLanguageAsync = ref.watch(currentLanguageProvider);
 
-  static String getLanguageIcon(String language) {
-    switch (language) {
-      case 'Python':
-        return 'assets/icon/python.png';
-      case 'C++':
-        return 'assets/icon/cpp.png';
-      case 'HTML':
-        return 'assets/icon/HTML.png';
-      default:
-        return 'assets/icon/python.png';
-    }
-  }
-}
-
-class _RankingViewState extends ConsumerState<RankingView> {
-  String currentLanguageName = 'Python';
-  String languageId = 'c56f96a0-1085-46ad-ac21-88754b0d0bf6';
-
-  @override
-  Widget build(BuildContext context) {
-    final rankingAsync = ref.watch(rankingProvider(languageId));
     return Scaffold(
-      extendBody: true,
-      appBar: const CustomAppBar(),
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/snakeBackground.png'),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: rankingAsync.when(
-          loading: () => const Center(
-            child: CircularProgressIndicator(color: Colors.white),
-          ),
-          error: (error, stackTrace) => Center(
-            child: Text(
-              'Erro: $error',
-              style: const TextStyle(color: Colors.white),
+      appBar: const CustomAppBar(color: Colors.transparent),
+      extendBodyBehindAppBar: true,
+      body:  Container(
+            width: double.infinity,
+            height: double.infinity,
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/images/lighterBackground.png'),
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-          data: (rankingList) {
-            final List<String> usersIds = rankingList.map((u) => u.id).toList();
-            final usersInfoAsync = ref.watch(userProvider(usersIds));
+        child: SafeArea(
+          child: currentLanguageAsync.when(
+            loading: () => const StaggeredDotsWave(),
+            error: (err, stack) => Center(
+              child: Text(
+                'Erro ao carregar idioma atual',
+                style: GoogleFonts.poppins(color: Colors.redAccent),
+              ),
+            ),
+            data: (languageModel) {
+              final leaderboardAsync = ref.watch(
+                leaderboardProvider(languageModel.id),
+              );
 
-            return usersInfoAsync.when(
-              loading: () => const Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              ),
-              error: (error, stackTrace) => Center(
-                child: Text(
-                  'Erro: $error',
-                  style: const TextStyle(color: Colors.white),
-                ),
-              ),
-              data: (usersProfiles) {
-                return ListView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 14,
-                  ),
-                  children: [
-                    Align(
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // --- BOTÃO DE IDIOMA DINÂMICO ---
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14, left: 20),
+                    child: Align(
                       alignment: Alignment.centerLeft,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushNamed(
+                            context,
+                            '/select_language',
+                            arguments: (language: languageModel),
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Image.asset(
-                              RankingView.getLanguageIcon(currentLanguageName),
-                              height: 20,
-                            ),
-                            const SizedBox(width: 14),
-                            Text(
-                              currentLanguageName,
-                              style: GoogleFonts.poppins(
-                                color: const Color.fromRGBO(28, 69, 56, 1),
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 28),
-                    Center(
-                      child: Text(
-                        'Ranking',
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 24,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-
-                    ...List.generate(usersProfiles.length, (index) {
-                      final user = usersProfiles[index];
-                      return Row(
-                        children: [
-                          Text(
-                            (index + 1).toString(),
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 20,
-                            ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
                           ),
-                          Image.asset(
-                            user.avatar,
-                            height: 30,
-                            fit: BoxFit.contain,
-                          ),
-                          Column(
+                          padding: const EdgeInsets.all(10),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    user.username,
-                                    style: GoogleFonts.poppins(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
-                                    ),
-                                  ),
-                                  Text(
-                                    "Total xp: ${rankingList[index].xp}",
-                                    style: GoogleFonts.poppins(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 10,
-                                    ),
-                                  ),
-                                ],
+                              Image.asset(
+                                LevelPathView.getLanguageIcon(
+                                  languageModel.name,
+                                ),
+                                height: 20,
+                              ),
+                              const SizedBox(width: 14),
+                              Text(
+                                languageModel.name,
+                                style: GoogleFonts.poppins(
+                                  color: const Color.fromRGBO(28, 69, 56, 1),
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                ),
                               ),
                             ],
                           ),
-                        ],
-                      );
-                    }),
-                  ],
-                );
-              },
-            );
-          },
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // --- TÍTULO "RANKING" ---
+                  Padding(
+                    padding: const EdgeInsets.only(top: 24, left: 24, bottom: 10),
+                    child: Text(
+                      'Ranking',
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                  // --- LISTA DO RANKING ---
+                  Expanded(
+                    child: leaderboardAsync.when(
+                      loading: () => const StaggeredDotsWave(),
+                      error: (err, stack) => Center(
+                        child: Text(
+                          'Erro ao carregar ranking',
+                          style: GoogleFonts.poppins(color: Colors.redAccent),
+                        ),
+                      ),
+                      data: (entries) {
+                        if (entries.isEmpty) {
+                          return Center(
+                            child: Text(
+                              'Nenhum dado encontrado',
+                              style: GoogleFonts.poppins(color: Colors.white),
+                            ),
+                          );
+                        }
+
+                        return ListView.separated(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 10,
+                          ),
+                          itemCount: entries.length,
+                          separatorBuilder: (context, index) => const Divider(
+                            color: Color(0xFFF2C94C),
+                            thickness: 1,
+                            height: 32,
+                          ),
+                          itemBuilder: (context, index) {
+                            final entry = entries[index];
+                            final position = index + 1;
+
+                            return Row(
+                              children: [
+                                // Posição
+                                SizedBox(
+                                  width: 35,
+                                  child: Text(
+                                    '$position',
+                                    style: GoogleFonts.poppins(
+                                      color: Colors.white,
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+
+                                // Avatar SVG do Utilizador
+                                CircleAvatar(
+                                  radius: 25,
+                                  backgroundColor: Colors.transparent,
+                                  child: SvgPicture.asset(
+                                    entry.avatar ??
+                                        'assets/avatars/default.svg',
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
+                                const SizedBox(width: 20),
+
+                                // Nome e XP
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        entry.username,
+                                        style: GoogleFonts.poppins(
+                                          color: Colors.white,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        'Total progress : ${entry.xp} XP',
+                                        style: GoogleFonts.poppins(
+                                          color: Colors.white.withOpacity(0.8),
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
