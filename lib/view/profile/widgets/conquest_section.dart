@@ -34,7 +34,7 @@ class ConquestsSection extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.08),
+            color: const Color.fromARGB(47, 255, 255, 255),
             borderRadius: BorderRadius.circular(16),
           ),
           child: GridView.builder(
