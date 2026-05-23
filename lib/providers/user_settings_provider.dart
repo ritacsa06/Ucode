@@ -27,19 +27,22 @@ class UserSettingsNotifier extends Notifier<AsyncValue<void>> {
       if (userId == null) {
         throw Exception('User not authenticated');
       }
-      final Map<String, dynamic> updates = {
-        'username': ?trimmedUsername,
-        'bio': ?bio,
-        'age': ?age,
-        'country': ?country,
-      };
+
+      final Map<String, dynamic> updates = {};
+
+      if (trimmedUsername != null) updates['username'] = trimmedUsername;
+      if (bio != null) updates['bio'] = bio;
+      if (country != null) updates['country'] = country;
+      
+      if (age != null && age.isNotEmpty) {
+        updates['age'] = int.tryParse(age) ?? updates['age']; 
+      }
 
       if (updates.isEmpty) {
         state = const AsyncData(null);
         return;
       }
 
-      // 2. Passamos o mapa filtrado para o Supabase
       await supabase.from('users').update(updates).eq('id', userId);
 
       final userCache = UserCacheService();
