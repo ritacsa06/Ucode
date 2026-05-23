@@ -66,6 +66,9 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
       data: (userData) {
         if (!_initialized) {
           _usernameController.text = userData.username;
+          _bioController.text = userData.bio ?? '';
+          _ageController.text = userData.age?.toString() ?? '';
+          _countryController.text = userData.country ?? '';
           _initialized = true;
         }
 
