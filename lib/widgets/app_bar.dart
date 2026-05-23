@@ -39,7 +39,7 @@ class _CustomAppBarState extends ConsumerState<CustomAppBar> {
             height: 50,
             child: GestureDetector(
               onTap: () {
-                Navigator.pushReplacementNamed(
+                Navigator.pushNamed(
                   context,
                   '/select_avatar',
                   arguments: (avatarPath: userData.avatar),
