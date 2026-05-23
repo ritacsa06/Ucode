@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:ucode/model/badges_model.dart';
 import 'package:ucode/providers/user_badges_provider.dart';
 
 class BadgeCheckService {
@@ -98,34 +99,27 @@ class BadgeCheckService {
     }
   }
 
-  Future<void> checkAndUnlockBadge({
+  // Mudamos de Future<void> para Future<BadgesModel?>
+  Future<BadgesModel?> checkAndUnlockBadge({
     required String languageName,
     required int completedLevelOrder,
   }) async {
     final userId = _supabase.auth.currentUser?.id;
-    if (userId == null) return;
+    if (userId == null) return null;
 
     try {
       String? conditionToUnlock;
-
-      // CORREÇÃO AQUI: Passamos a usar a variável langKey mapeada com 'cpp'
       final String langKey = languageName == 'C++'
           ? 'cpp'
           : languageName.toLowerCase();
 
-      if (completedLevelOrder == 1) {
-        conditionToUnlock = '${langKey}_begginer';
-      } else if (completedLevelOrder == 3) {
-        conditionToUnlock = '${langKey}_25';
-      } else if (completedLevelOrder == 5) {
-        conditionToUnlock = '${langKey}_50';
-      } else if (completedLevelOrder == 8) {
-        conditionToUnlock = '${langKey}_75';
-      } else if (completedLevelOrder == 10) {
-        conditionToUnlock = '${langKey}_finalist';
-      }
+      if (completedLevelOrder == 1) conditionToUnlock = '${langKey}_begginer';
+      if (completedLevelOrder == 3) conditionToUnlock = '${langKey}_25';
+      if (completedLevelOrder == 5) conditionToUnlock = '${langKey}_50';
+      if (completedLevelOrder == 8) conditionToUnlock = '${langKey}_75';
+      if (completedLevelOrder == 10) conditionToUnlock = '${langKey}_finalist';
 
-      if (conditionToUnlock == null) return;
+      if (conditionToUnlock == null) return null;
 
       final userBadgesAsync = ref.read(userBadgesProvider(userId));
       final currentBadges = userBadgesAsync.value ?? [];
@@ -133,25 +127,31 @@ class BadgeCheckService {
       final alreadyHasIt = currentBadges.any(
         (b) => b.condition.toLowerCase() == conditionToUnlock,
       );
-      if (alreadyHasIt) return;
+      if (alreadyHasIt) return null;
 
+      // Buscamos o registo completo da medalha (id, name, description, image_path)
       final badgeData = await _supabase
           .from('badges')
-          .select('id')
+          .select()
           .eq('condition', conditionToUnlock)
           .maybeSingle();
 
-      if (badgeData == null) return;
-      final String badgeId = badgeData['id'];
+      if (badgeData == null) return null;
+
+      // Criamos o objeto para retornar à View de Parabéns
+      final newBadge = BadgesModel.fromMap(badgeData);
 
       await _supabase.from('user_badges').upsert({
         'user_id': userId,
-        'badge_id': badgeId,
+        'badge_id': newBadge.id,
       }, onConflict: 'user_id, badge_id');
 
       ref.invalidate(userBadgesProvider(userId));
+
+      return newBadge; // ✨ RETORNA A MEDALHA DESBLOQUEADA!
     } catch (e) {
       debugPrint('Erro ao verificar/desbloquear badge: $e');
+      return null;
     }
   }
 }

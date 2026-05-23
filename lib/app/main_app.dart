@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ucode/app/main_screen.dart';
+import 'package:ucode/model/badges_model.dart';
 import 'package:ucode/model/language_model.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/providers/auth_provider.dart';
@@ -85,11 +86,19 @@ class MyApp extends ConsumerWidget {
 
         if (settings.name == '/congratulations') {
           final args =
-              settings.arguments as ({LevelModel level, String language});
+              settings.arguments
+                  as ({
+                    LevelModel level,
+                    String language,
+                    BadgesModel? unlockedBadge,
+                  });
 
           return MaterialPageRoute(
-            builder: (context) =>
-                CongratulationsView(language: args.language, level: args.level),
+            builder: (context) => CongratulationsView(
+              language: args.language,
+              level: args.level,
+              unlockedBadge: args.unlockedBadge,
+            ),
           );
         }
         return null;

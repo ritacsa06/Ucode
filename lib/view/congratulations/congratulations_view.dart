@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/model/level_model.dart';
+import 'package:ucode/model/badges_model.dart'; // Importação do modelo
 import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/view/profile/widgets/percentage_bar.dart';
 import 'package:ucode/widgets/app_bar.dart';
@@ -12,10 +14,13 @@ class CongratulationsView extends ConsumerStatefulWidget {
     super.key,
     required this.language,
     required this.level,
+    this.unlockedBadge, // Adicionado como parâmetro opcional no construtor
   });
 
   final String language;
   final LevelModel level;
+  final BadgesModel? unlockedBadge; // Propriedade que guarda a medalha obtida
+
   @override
   ConsumerState<CongratulationsView> createState() =>
       _CongratulationsViewState();
@@ -25,7 +30,7 @@ class _CongratulationsViewState extends ConsumerState<CongratulationsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromRGBO(9, 18, 31, 1.0),
+      backgroundColor: const Color.fromRGBO(9, 18, 31, 1.0),
       appBar: CustomAppBar(color: const Color.fromARGB(0, 9, 18, 31)),
       body: Center(
         child: SingleChildScrollView(
@@ -40,7 +45,7 @@ class _CongratulationsViewState extends ConsumerState<CongratulationsView> {
                   color: Colors.white,
                 ),
               ),
-              SizedBox(height: 32),
+              const SizedBox(height: 32),
               Text(
                 'You have completed the level!',
                 style: GoogleFonts.poppins(
@@ -49,7 +54,7 @@ class _CongratulationsViewState extends ConsumerState<CongratulationsView> {
                   color: Colors.white,
                 ),
               ),
-              SizedBox(height: 32),
+              const SizedBox(height: 32),
               Text(
                 '+${widget.level.experience} XP',
                 style: GoogleFonts.poppins(
@@ -58,7 +63,58 @@ class _CongratulationsViewState extends ConsumerState<CongratulationsView> {
                   color: Colors.white,
                 ),
               ),
-              SizedBox(height: 94),
+
+              // ==================== BLOCO DINÂMICO DA BADGE ====================
+              if (widget.unlockedBadge != null) ...[
+                const SizedBox(height: 32),
+                Text(
+                  "🎉 Nova Conquista Desbloqueada! 🎉",
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.amber,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: 100,
+                  height: 100,
+                  child: SvgPicture.asset(
+                    widget.unlockedBadge!.imagePath
+                        .replaceAll('.svf', '.svg')
+                        .trim(),
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  widget.unlockedBadge!.name,
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32.0,
+                    vertical: 4,
+                  ),
+                  child: Text(
+                    widget.unlockedBadge!.description,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      color: Colors.white70,
+                    ),
+                  ),
+                ),
+              ],
+
+              // ================================================================
+              const SizedBox(
+                height: 40,
+              ), // Reduzido de 94 para encaixar bem a badge
               Text(
                 'Your progress has been updated',
                 style: GoogleFonts.poppins(
@@ -67,9 +123,12 @@ class _CongratulationsViewState extends ConsumerState<CongratulationsView> {
                   color: Colors.white,
                 ),
               ),
-              SizedBox(height: 24),
-              PercentageBar(width: 250, height: 15, borderRadius: 20),
-              SizedBox(height: 250),
+              const SizedBox(height: 24),
+              const PercentageBar(width: 250, height: 15, borderRadius: 20),
+              const SizedBox(
+                height: 40,
+              ), // Reduzido para evitar quebra de layout/overflow
+
               CustomButton(
                 text: 'Next Level',
                 onPressed: () async {

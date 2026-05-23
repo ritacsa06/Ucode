@@ -44,7 +44,7 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
 
         final badgeService = BadgeCheckService(ref);
 
-        await badgeService.checkAndUnlockBadge(
+        final unlockedBadge = await badgeService.checkAndUnlockBadge(
           languageName: widget.language,
           completedLevelOrder: widget.level.order,
         );
@@ -53,7 +53,11 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
           Navigator.pushNamedAndRemoveUntil(
             context,
             '/congratulations',
-            arguments: (language: widget.language, level: widget.level),
+            arguments: (
+              language: widget.language,
+              level: widget.level,
+              unlockedBadge: unlockedBadge,
+            ),
             (route) => false,
           );
         }
