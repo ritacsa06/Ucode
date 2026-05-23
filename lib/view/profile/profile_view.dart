@@ -29,7 +29,6 @@ class ProfileView extends ConsumerWidget {
         error: (error, stack) => Center(child: Text('Erro: $error')),
         loading: () => const StaggeredDotsWave(),
         data: (userLanguages) {
-          // Escuta as conquistas passando o ID correto do utilizador atual
           final badgesAsync = ref.watch(userBadgesProvider(userData.id));
 
           return Scaffold(
@@ -88,7 +87,6 @@ class ProfileView extends ConsumerWidget {
                       Center(
                         child: Column(
                           children: [
-                            // --- AVATAR E INFOS DO UTILIZADOR ---
                             Container(
                               width: 150,
                               height: 150,
@@ -142,7 +140,6 @@ class ProfileView extends ConsumerWidget {
                             ),
                             const SizedBox(height: 14),
 
-                            // --- ÍCONES DAS LINGUAGENS ATIVAS ---
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: userLanguages.map((lang) {
@@ -167,7 +164,6 @@ class ProfileView extends ConsumerWidget {
                             ),
                             const SizedBox(height: 12),
 
-                            // --- BARRA DE PROGRESSO TOTAL ---
                             ref
                                 .watch(completedProgressProvider)
                                 .when(
@@ -180,7 +176,6 @@ class ProfileView extends ConsumerWidget {
                                 ),
                             const SizedBox(height: 28),
 
-                            // --- CABEÇALHO DE CONQUISTAS ---
                             Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
@@ -194,7 +189,6 @@ class ProfileView extends ConsumerWidget {
                             ),
                             const SizedBox(height: 16),
 
-                            // --- RENDERIZAÇÃO DAS LINHAS DE CONQUISTAS FILTRADAS ---
                             badgesAsync.when(
                               loading: () => const Center(
                                 child: CircularProgressIndicator(
@@ -206,7 +200,6 @@ class ProfileView extends ConsumerWidget {
                                 style: const TextStyle(color: Colors.red),
                               ),
                               data: (allBadges) {
-                                // Filtra as medalhas baseando-se no início do campo 'condition'
                                 final cppBadges = allBadges
                                     .where(
                                       (b) => b.condition
@@ -252,7 +245,6 @@ class ProfileView extends ConsumerWidget {
 
                             const SizedBox(height: 32),
 
-                            // --- BOTÃO LOGOUT ---
                             CustomButton(
                               key: const Key('logoutButton'),
                               text: 'Log Out',
@@ -292,7 +284,6 @@ class ProfileView extends ConsumerWidget {
     );
   }
 
-  // Widget auxiliar para evitar código duplicado na barra de progresso
   Widget _buildProgressBar(double progress, String label) {
     return Center(
       child: Row(
