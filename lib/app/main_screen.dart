@@ -64,9 +64,7 @@ class _MainScreenState extends State<MainScreen> {
         index: currentPageIndex,
         children: const [
           Center(child: LevelPathView()),
-          Center(
-            child: RankingView(),
-          ),
+          Center(child: RankingView()),
           Center(child: ProfileView()),
         ],
       ),

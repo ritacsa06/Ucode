@@ -18,15 +18,15 @@ class RankingView extends ConsumerWidget {
     return Scaffold(
       appBar: const CustomAppBar(color: Colors.transparent),
       extendBodyBehindAppBar: true,
-      body:  Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/images/lighterBackground.png'),
-                fit: BoxFit.cover,
-              ),
-            ),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/lighterBackground.png'),
+            fit: BoxFit.cover,
+          ),
+        ),
         child: SafeArea(
           child: currentLanguageAsync.when(
             loading: () => const StaggeredDotsWave(),
@@ -93,7 +93,11 @@ class RankingView extends ConsumerWidget {
 
                   // --- TÍTULO "RANKING" ---
                   Padding(
-                    padding: const EdgeInsets.only(top: 24, left: 24, bottom: 10),
+                    padding: const EdgeInsets.only(
+                      top: 24,
+                      left: 24,
+                      bottom: 10,
+                    ),
                     child: Text(
                       'Ranking',
                       style: GoogleFonts.poppins(
@@ -184,7 +188,12 @@ class RankingView extends ConsumerWidget {
                                       Text(
                                         'Total progress : ${entry.xp} XP',
                                         style: GoogleFonts.poppins(
-                                          color: Colors.white.withOpacity(0.8),
+                                          color: const Color.fromARGB(
+                                            172,
+                                            255,
+                                            255,
+                                            255,
+                                          ),
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500,
                                         ),
