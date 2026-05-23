@@ -42,7 +42,12 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
             .updateLevel(widget.level);
 
         if (mounted) {
-          Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            '/congratulations',
+            arguments: (language: widget.language, level: widget.level),
+            (route) => false,
+          );
         }
       } catch (e) {
         debugPrint("Erro ao atualizar progresso: $e");
@@ -80,12 +85,16 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
                   exercise: ex,
                   progress: 0.2 * index,
                   onNext: () => _goToNextPage(index, exercises.length),
+                  level: widget.level,
+                  language: widget.language,
                 );
               } else {
                 return TrueOrFalseView(
                   exercise: ex,
                   progress: 0.2 * index,
                   onNext: () => _goToNextPage(index, exercises.length),
+                  level: widget.level,
+                  language: widget.language,
                 );
               }
             },

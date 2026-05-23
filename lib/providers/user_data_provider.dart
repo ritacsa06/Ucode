@@ -21,6 +21,9 @@ final userDataProvider = FutureProvider<UserModel>((ref) async {
       email: cached.email!,
       avatar: cached.avatarPath!,
       currentLanguageId: cached.currentLanguageId!,
+      bio: cached.bio,
+      age: cached.age,
+      country: cached.country,
     );
   } else {
     await userCacheService.clearUserData();

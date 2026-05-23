@@ -43,7 +43,9 @@ void main() {
             levelOrder: mockLevel.order,
             languageName: 'Dart',
           )).overrideWith((ref) async => [mockExercise]),
-          livesProvider.overrideWith(() => TestLivesNotifier(1)),
+
+          // 1. CORREÇÃO: O utilizador começa o nível com 3 vidas
+          livesProvider.overrideWith(() => TestLivesNotifier(3)),
         ],
         child: MaterialApp(
           home: Consumer(
@@ -85,7 +87,7 @@ void main() {
     await tester.tap(find.text('Start'));
     await tester.pumpAndSettle();
 
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
 
     final wrongOption = find.text('TRUE');
     await tester.tap(wrongOption);
@@ -94,9 +96,9 @@ void main() {
     final submitButton = find.text('Submit');
     await tester.tap(submitButton);
 
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(seconds: 2));
 
-    expect(find.text('3'), findsOneWidget);
-    expect(find.text('0'), findsNothing);
+    expect(find.text('2'), findsOneWidget);
+    expect(find.text('3'), findsNothing);
   });
 }
