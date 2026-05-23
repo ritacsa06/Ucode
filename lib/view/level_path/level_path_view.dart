@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/providers/current_user_level_provider.dart';
 import 'package:ucode/view/level_path/widgets/button.dart';
 import 'package:ucode/widgets/app_bar.dart';
+import 'package:ucode/widgets/staggered_dots_wave.dart';
 
 class LevelPathView extends ConsumerStatefulWidget {
   const LevelPathView({super.key});
@@ -44,19 +45,19 @@ class _LevelPathViewState extends ConsumerState<LevelPathView> {
     final currentLevelAsync = ref.watch(currentUserLevelProvider);
 
     return currentLanguageAsync.when(
-      loading: () => Image.asset('assets/images/snakeBackground.png'),
+      loading: () => StaggeredDotsWave(),
       error: (err, stack) => Scaffold(body: Center(child: Text('ERRO: $err'))),
       data: (language) {
         final languageName = language.name;
         final levelsListAsync = ref.watch(allLevelsProvider(language.id));
 
         return currentLevelAsync.when(
-          loading: () => Image.asset('assets/images/snakeBackground.png'),
+          loading: () => StaggeredDotsWave(),
           error: (err, stack) =>
               Scaffold(body: Center(child: Text('ERRO: $err'))),
           data: (currentLevel) {
             return levelsListAsync.when(
-              loading: () => Image.asset('assets/images/snakeBackground.png'),
+              loading: () => StaggeredDotsWave(),
               error: (err, stack) =>
                   Scaffold(body: Center(child: Text('ERRO: $err'))),
               data: (allLevels) {
