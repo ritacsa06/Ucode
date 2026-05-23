@@ -48,7 +48,7 @@ class BadgeTile extends StatelessWidget {
           ),
         ),
         errorBuilder: (context, error, stackTrace) {
-          print("Erro ao encontrar o Asset SVG ($cleanPath): $error");
+          debugPrint("Erro ao encontrar o Asset SVG ($cleanPath): $error");
           return const Icon(
             Icons.workspace_premium_rounded,
             size: 32,
@@ -83,11 +83,7 @@ class BadgeTile extends StatelessWidget {
     // CASO 3: O slot está bloqueado e o badge é null (Plano B Visual Seguro - Cadeado)
     return const Opacity(
       opacity: 0.3,
-      child: Icon(
-        Icons.lock_outline_rounded,
-        size: 32,
-        color: Colors.white,
-      ),
+      child: Icon(Icons.lock_outline_rounded, size: 32, color: Colors.white),
     );
   }
 }

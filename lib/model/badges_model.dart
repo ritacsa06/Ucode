@@ -14,7 +14,6 @@ class BadgesModel {
   });
 
   factory BadgesModel.fromMap(Map<String, dynamic> map) {
-    final condition = map['condition'] as String;
     return BadgesModel(
       id: map['id'] as String,
       name: map['name'] as String,

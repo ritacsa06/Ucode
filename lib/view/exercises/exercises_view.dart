@@ -41,7 +41,7 @@ class _ExercisesViewState extends ConsumerState<ExercisesView> {
         await ref
             .read(userProgressNotifierProvider.notifier)
             .updateLevel(widget.level);
-        
+
         final badgeService = BadgeCheckService(ref);
 
         await badgeService.checkAndUnlockBadge(

@@ -23,7 +23,6 @@ class ProfileView extends ConsumerWidget {
     final userAsync = ref.watch(userDataProvider);
     final userLanguagesAsync = ref.watch(allUserLanguagesProvider);
 
-
     return userAsync.when(
       error: (error, stack) => Center(child: Text('Erro: $error')),
       loading: () => const StaggeredDotsWave(),

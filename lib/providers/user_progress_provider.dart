@@ -80,7 +80,7 @@ class UserProgressProvider extends Notifier<AsyncValue<void>> {
       ref.invalidate(allUserLanguagesProvider);
       ref.invalidate(leaderboardProvider);
       ref.invalidate(userBadgesProvider);
-      
+
       state = AsyncData(null);
     } catch (error, stack) {
       state = AsyncError(error, stack);
