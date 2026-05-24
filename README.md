@@ -341,14 +341,14 @@ https://github.com/user-attachments/assets/f77b3430-6acb-4250-9b13-47b4c693c946
 
 ---
 
-## 🤖 AI Collaboration
+## AI Collaboration
 This project follows a collaborative development model with AI assistance. Detailed documentation of tools used, specific challenges solved, and PBI tracking can be found in the [AI Collaboration Log](docs/mockups/AI_collaboration.md).
 
 All AI-assisted commits are labeled with `[MisterAI]`.      
 
 ---
 
-## 🚀 Project Management
+## Project Management
 
 ### Sprint 0
 
