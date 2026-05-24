@@ -754,13 +754,14 @@ The application previously failed to reset the user's life count when transition
  
 
 #### 4. Stay without lives bug ✅ 
-    When the user got to 0 lives the app would should an ampty screen.
+When the user got to 0 lives the app would should an ampty screen.
 
 - **Impact:**
-  The user when got to 0 lives would have to close and re-open the app to continue using it.
+The user when got to 0 lives would have to close and re-open the app to continue using it.
   
 - **Proposed Solution:**
   Present the user to a widget where the user could choose between go back to theory pages of that level or going back to the home page.
+  
 
 ##### 5. Change profile data in settings page✅ 
 The newly implemented profile update service erroneously required every single text input field to be filled out in order to process an edit request.
@@ -773,7 +774,7 @@ The newly implemented profile update service erroneously required every single t
 
 ---
 
-#### 7. Product Backlog of Sprint 2
+#### 7. Product Backlog of Sprint 3
 **Beggining of the Sprint**
 <img width="1470" height="956" alt="Captura de ecrã 2026-05-19, às 17 02 55" src="https://github.com/user-attachments/assets/e5cdc16a-7436-4317-868d-e717e13154b5" />
 
