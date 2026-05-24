@@ -22,13 +22,14 @@ This Software Development Report, tailored for LEIC-ES-2025-26, provides compreh
   * [Logical architecture](#Logical-Architecture)
   * [Physical architecture](#Physical-Architecture)
   * [Vertical prototype](#Vertical-Prototype)
+* [Setup Development Environment](#setup-development-environment)
+* [Testing](#testing)
 * [AI collaboration](#ai-collabotration)
 * [Project management](#Project-Management)
   * [Sprint 0](#Sprint-0)
   * [Sprint 1](#Sprint-1)
   * [Sprint 2](#Sprint-2)
   * [Sprint 3](#Sprint-3)
-  * [Sprint 4](#Sprint-4)
   * [Final Release](#Final-Release)
 
 Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
@@ -271,6 +272,23 @@ It contains three components:
 The two nodes are connected via a single bidirectional HTTPS / Internet link. All communication between the Flutter client and the Supabase backend is conducted over this encrypted channel.
 
 ---
+
+## Vertical Prototype
+
+See all info on Release section on GitHub
+            
+  **Demo Presentation**
+  
+
+
+https://github.com/user-attachments/assets/69860654-9136-4d1a-a9f6-f57e805e3095
+
+https://github.com/user-attachments/assets/c06c91b9-8509-4805-8114-4c9b3be3d3ac
+
+https://github.com/user-attachments/assets/f77b3430-6acb-4250-9b13-47b4c693c946
+
+---
+
 ## Setup Development Environment
 
 ### Tech Stack
@@ -322,22 +340,6 @@ We implemented a robust **GitHub Actions Workflow** that triggers on every push 
 * **Automated Testing:** Execution of all Unit and Widget tests.
 * **Static Analysis:** Code quality assessment using `flutter analyze` to enforce best practices and linting rules.
 * **Build Validation:** Verification that the application compiles correctly for Android (Deployment Readiness).
-
----
-
-## 📱 Vertical Prototype
-
-See all info on Release section on GitHub
-            
-  **Demo Presentation**
-  
-
-
-https://github.com/user-attachments/assets/69860654-9136-4d1a-a9f6-f57e805e3095
-
-https://github.com/user-attachments/assets/c06c91b9-8509-4805-8114-4c9b3be3d3ac
-
-https://github.com/user-attachments/assets/f77b3430-6acb-4250-9b13-47b4c693c946
 
 ---
 
