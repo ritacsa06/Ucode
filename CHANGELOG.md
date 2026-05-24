@@ -55,3 +55,26 @@
 
 ### 📦 Documentation
 - Updated the domain model.
+
+## [v4.0.0] - Sprint 3 (2026-05-26)
+
+### 🚀 New Features (Added)
+- **Badge System & Profile Integration:** Added backend logic for achievements and a dedicated section on the profile page to display all earned badges.
+- **Settings Page:** Introduced a new configuration interface allowing users to personalize their accounts by updating their bio, age, and other profile details.
+- **Progress Indicators:** Implementation of progress bar widgets on both the exercises and profile pages to track level and language completion.
+- **Language-Specific Rankings:** Implemented a leaderboard screen showing the top 5 users filtered dynamically by programming language.
+- **Congratulations Page:** Added a dynamic completion screen at the end of each level that displays the gained experience (XP) and announces any newly unlocked badges.
+  
+### 🛠️ Technical Improvements (Changed)
+
+
+### 🐛 Known Issues / Bugs (Fixed/Known Issues)
+- **Visual Initialization Glitch:** Resolved the premature rendering of the navigation bar on launch by implementing a smooth loading dots animation sequence.
+- **Progression Life Reset:** Fixed lifecycle triggers during level transitions to ensure the user's heart counter properly restores to full capacity (3) upon entering a new.
+- **Registration Flow Block:** Cleared a validation state glitch on the language selection screen that previously prevented new users from completing the onboarding setup.
+- **Zero-Lives Soft-Lock Handling:** Fixed the empty screen crash when a user ran out of lives by introducing a dedicated fallback widget offering redirections to theory review or the homepage.
+- **Settings Data Persistence:** Fixed a validation bug in the settings page that rejected profile updates unless every single input field (such as bio, age, etc.) was filled out.
+
+### 📦 Documentation
+- Updated the domain model.
+
