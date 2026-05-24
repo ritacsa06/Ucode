@@ -1,12 +1,8 @@
-<!-- Template file for README.md for LEIC-ES-2023-24 -->
-
-> [!NOTE] In this file, you’ll find the structure you should follow to document your mobile app in the README.md file for LEIC-ES-2024-25. It’s a single file with guidelines. You can add more sections, but for assessment normalisation and automation, include all sections of this template. Your professors will clarify about specificities of your app.
-
 # _Ucode_ Development Report
 
 Welcome to the documentation pages of _Ucode_!
 
-This Software Development Report, tailored for LEIC-ES-2024-25, provides comprehensive details about _Ucode_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
+This Software Development Report, tailored for LEIC-ES-2025-26, provides comprehensive details about _Ucode_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
 
 <div align="center">
     <img src="assets/icon/AppIcon.png" alt="App Icon" width="200">
@@ -679,6 +675,9 @@ We successfully delivered:
 - ✅ **Language-Specific Rankings:**  
   A ranking page is now available, showing the top 5 users leaderboard filtered by each programming language.
 
+- ✅ **Congratulations Page:**  
+  A congratulations page after ending succesfully each level with information about how much xp was added by that level and what badge has the user unlocked, if any,
+
 ---
 
 #### 3. Flow Management and Velocity
@@ -702,7 +701,7 @@ During the internal discussion:
   WiP was again well controlled, as was the availability of team members during this sprint.
 
 - **Improvement Point:**  
-  The in-person team meetings outside class worked reaaly well and turned the finishing process faster.
+  The in-person team meetings outside class worked really well and turned the finishing process faster.
 
 ---
 
@@ -713,7 +712,7 @@ During the internal discussion:
 | Estimates                | Completed     | 46 total story points that envolve what was defined during Planning + Bugs              |
 | WiP Control              | ✅ Excellent  | Maximum of 3 active PRs for 5 team members.                          |
 | Stakeholder Review       | ✅ Completed  | Demonstration of the settings page, ranking top 5, and profile badges                    |
-| Product Increment        | ✅ Completed  | All major planned features (Settings, Badges, and Rankings) delivered | |
+| Product Increment        | ✅ Completed  | All major planned features (Settings,Congratulations, Badges, and Rankings) delivered | |
 
 ---
 
@@ -723,16 +722,16 @@ During this sprint, the team successfully resolved the technical impediments car
 
 ---
 
-##### 1. Nav bar on the loading screen   ✅ 
+#### 1. Nav bar on the loading screen   ✅ 
  As identified at the end of Sprint 2, the navigation bar was rendering prematurely on launch before the required background data finished loading.
 
 - **Impact:**
-Created a brief "flash" of an unpolished, empty UI, leading to a sub-optimal initial user experience.
+    Created a brief "flash" of an unpolished, empty UI, leading to a sub-optimal initial user experience.
 
 - **Proposed Solution:**
-  Shimmer was used to create a more pleasing visual aspect of the nav bar loading before it appears completly on display.
+  Dots animation while pages are loading to tell the user that thw app is not broken and that data is comming.
 
-##### 2. Lives do not restore between levels ✅ 
+#### 2. Lives do not restore between levels ✅ 
 The application previously failed to reset the user's life count when transitioning between levels or sessions, causing users to carry over a depleted balance.
 
 - **Impact:**
@@ -741,7 +740,7 @@ The application previously failed to reset the user's life count when transition
 - **Proposed Solution:** 
   Integrated proper lifecycle hooks during level transitions to ensure the hearts variable resets to its maximum capacity (3).
 
-  ##### 3. Register Bug ✅
+#### 3. Register Bug ✅
   An issue in the registration and onboarding flow occasionally prevented users from progressing past the initial setup screens. Specifically, it blocked users from moving past the language selection stage.
 
 - **Impact:**
@@ -751,11 +750,14 @@ The application previously failed to reset the user's life count when transition
   Resolved the validation or state handling glitch within the language selection screen to ensure a seamless transition into the app main dashboard upon registration.
  
 
-##### 4. Stay without lives bug ✅ 
+#### 4. Stay without lives bug ✅ 
+    When the user got to 0 lives the app would should an ampty screen.
 
 - **Impact:**
+  The user when got to 0 lives would have to close and re-open the app to continue using it.
   
-- **Proposed Solution:** 
+- **Proposed Solution:**
+  Present the user to a widget where the user could choose between go back to theory pages of that level or going back to the home page.
 
 ##### 5. Change profile data in settings page✅ 
 The newly implemented profile update service erroneously required every single text input field to be filled out in order to process an edit request.
@@ -770,12 +772,14 @@ The newly implemented profile update service erroneously required every single t
 
 #### 7. Product Backlog of Sprint 2
 **Beggining of the Sprint**
-**Middle of the Sprint**
+<img width="1470" height="956" alt="Captura de ecrã 2026-05-19, às 17 02 55" src="https://github.com/user-attachments/assets/e5cdc16a-7436-4317-868d-e717e13154b5" />
+
 **End of the Sprint**
+<img width="2560" height="1440" alt="Captura de ecrã 2026-05-24, às 23 45 20 (2)" src="https://github.com/user-attachments/assets/808114de-4536-4397-ba7e-d8a0ae955f00" />
 
 
 #### 📦 Release Management
-* **[v3.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v3.0.0):** Includes the functional APK and the core navigation structure.
+* **[v4.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v3.0.0):** Includes the functional APK and the core navigation structure.
 
 
 ### Final Release
