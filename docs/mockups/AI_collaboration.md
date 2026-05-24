@@ -21,4 +21,4 @@ During the development of the authentication features and testing infrastructure
 ## Traceability
 To maintain full transparency, commits containing significant AI-suggested structures or logic are independently committed and labeled as **"MisterAI"**, mapped to their respective PBIs (Product Backlog Items) in the Git history.
 
-[See all commits of "mister Ai"](https://github.com/search?q=repo%3ALEIC-ES-2025-26-2LEIC05%2FT3-Ucode+Mister+Ai&type=commits)
+[See all commits of **"MisterAI"**](https://github.com/search?q=repo%3ALEIC-ES-2025-26-2LEIC05%2FT3-Ucode+Mister+Ai&type=commits)
