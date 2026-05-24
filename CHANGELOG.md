@@ -66,11 +66,11 @@
 - **Congratulations Page:** Added a dynamic completion screen at the end of each level that displays the gained experience (XP) and announces any newly unlocked badges.
   
 ### 🛠️ Technical Improvements (Changed)
--**Loading State Experience:** Replaced the layout priority initialization with an animated dots sequence to provide better visual feedback while background data is loading.
+- **Loading State Experience:** Replaced the layout priority initialization with an animated dots sequence to provide better visual feedback while background data is loading.
 
--**Level Completion & Reward Flow:** Implemented dynamic state-checking at the end of each level to calculate experience points (XP) and query unlocked badges before rendering the congratulations screen.
+- **Level Completion & Reward Flow:** Implemented dynamic state-checking at the end of each level to calculate experience points (XP) and query unlocked badges before rendering the congratulations screen.
 
--**Failsafe Gameplay Redirection:** Rebuilt the game-over lifecycle to actively intercept the zero-lives state and seamlessly route the user to a fallback interface with homepage or theory review navigation.
+- **Failsafe Gameplay Redirection:** Rebuilt the game-over lifecycle to actively intercept the zero-lives state and seamlessly route the user to a fallback interface with homepage or theory review navigation.
 
 
 ### 🐛 Known Issues / Bugs (Fixed/Known Issues)
