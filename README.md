@@ -22,6 +22,7 @@ This Software Development Report, tailored for LEIC-ES-2025-26, provides compreh
   * [Logical architecture](#Logical-Architecture)
   * [Physical architecture](#Physical-Architecture)
   * [Vertical prototype](#Vertical-Prototype)
+* [AI collaboration](#ai-collabotration)
 * [Project management](#Project-Management)
   * [Sprint 0](#Sprint-0)
   * [Sprint 1](#Sprint-1)
