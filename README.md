@@ -575,7 +575,8 @@ We successfully delivered:
   Strong control over workflow was maintained, ensuring no more than **3 Pull Requests (PRs)** were open simultaneously, in line with the policy of avoiding paused or scattered work.
 
 - **Velocity vs. Delivery:**  
-  With a realistic plan of 55 points, the sprint ended with no delay whatsoever. Everything planned plus what was behind schedule was delievered and well done.
+   With a realistic plan of 55 points, the sprint ended with no delay whatsoever. Everything planned plus what was behind schedule was delievered and well done.
+
   During the sprint we added some issues as Tasks with the pourpose of solving bugs found along the development process making the total points get to 64.
   
 ---
@@ -599,21 +600,20 @@ During the internal discussion:
 
 | Metric                     | Status        | Notes                                                                 |
 |--------------------------|--------------|----------------------------------------------------------------------|
-| Estimates                | Completed     | 55 total story points defined during Planning.                       |
+| Estimates                | Completed     | 55 total story points defined during Planning.           |
 | WiP Control              | ✅ Excellent  | Maximum of 3 active PRs for 5 team members.                          |
-| Stakeholder Review       | ✅ Completed  | Demonstration of avatar selection and profile pages                  |
+| Stakeholder Review       | ✅ Completed  | Demonstration of avatar selection and profile pages    |
 | Product Increment        | ✅ Completed  | Everything pending from the past sprint and this print was completed |
 
 ---
 
-#### 6. 🐞 Bug Report & Technical Impediments (Sprint 2)
+#### 6. 🐞 Bug Report & Technical Impediments (Sprint 2) 
 
-During the development of core features, one critical issue was identified regarding the visual transition and initialization sequence of the main dashboard:
+During this sprint, the team successfully resolved the technical impediments carried over from the previous iteration, along with registration issues identified during core feature integration:
 
 ---
 
-##### 1. Nav bar on the loading screen  {(Memory Leak / UX Issue)}
- 
+##### 1. Nav bar on the loading screen  
 The application currently renders the navigation bar immediately upon launch, before the necessary background data has been fully loaded.
 
 - **Impact:**  
@@ -622,10 +622,10 @@ Users see a broken or empty UI for a split second (a "flash" of the nav bar), wh
 - **Proposed Solution:**  
 Implement a Shimmer effect (Skeleton Screen) to replace the immediate rendering of the Nav Bar and empty containers. 
 
-  This ensures a smoother, more premium user experience by visually preparing the user for the content that is about to load.
+This ensures a smoother, more premium user experience by visually preparing the user for the content that is about to load.
+
 
 ##### 2. Lives do not restore between levels
- 
 The application fails to reset the user's life count when transitioning to a new level. If a user loses lives in a previous stage, they begin the subsequent stage with the remaining balance instead of a full set.
 
 - **Impact:**  
@@ -633,6 +633,7 @@ This creates an unintended increase in difficulty for the user, as the game's me
 
 - **Proposed Solution:**  
 Update the level-transition logic to trigger a restoreLives() function or a state reset. Upon the successful completion of a level and the initialization of the next, the lives variable must be reset to its maximum value (3).
+
 
 ---
 
@@ -653,8 +654,129 @@ Update the level-transition logic to trigger a restoreLives() function or a stat
 
 
 ### Sprint 3
+#### Sprint Review: Sprint 3 🚀
 
-### Sprint 4
+#### 1. Sprint Planning Summary
+
+In the Sprint 3 planning session, the team focused on expanding user personalization, settings management, and gamification elements through a ranking system. We also aimed to stabilize the application by addressing the bugs identified in the current sprint's board.
+The new features planned for this sprint were:
+- Implementing the complete badge logic and displaying earned badges on the user's profile page.
+- Creating a settings page where users can update their profile information or add new details (such as bio, age, etc.).
+- Adding a ranking page featuring a top 5 leaderboard filtered by language.
+  
+---
+
+#### 2. Product Increment Status (Definition of Done)
+
+We successfully delivered:
+
+- ✅ **Badge System & Profile Integration:**  
+  Users can now view their earned badges displayed directly on their profile page.
+
+- ✅ **Settings Page:**  
+  Users now can edit personal information or append new profile data like a personal bio, age, and other details.
+  
+- ✅ **Language-Specific Rankings:**  
+  A ranking page is now available, showing the top 5 users leaderboard filtered by each programming language.
+
+---
+
+#### 3. Flow Management and Velocity
+
+- **Work in Progress (WiP):**  
+  Strong control over workflow was maintained, ensuring no more than **3 Pull Requests (PRs)** were open simultaneously, in line with the policy of avoiding paused or scattered work.
+
+- **Velocity vs. Delivery:**  
+  As the last sprint, the plan of 46 points was what we had left to do.
+  Everything planned plus bugs that appeared during the sprint were done and fixed.
+---
+
+#### 4. Sprint Retrospective (Critical Reflection)
+
+During the internal discussion:
+
+- **Problem Identification:**
+ The team formally acknowledged that continuing the strategy from the previous sprint—maintaining a well-calibrated scope and strict WiP control—was highly beneficial.
+
+- **Analysis:**  
+  WiP was again well controlled, as was the availability of team members during this sprint.
+
+- **Improvement Point:**  
+  The in-person team meetings outside class worked reaaly well and turned the finishing process faster.
+
+---
+
+#### 5. Metrics Status (Dashboard)
+
+| Metric                     | Status        | Notes                                                                 |
+|--------------------------|--------------|----------------------------------------------------------------------|
+| Estimates                | Completed     | 46 total story points that envolve what was defined during Planning + Bugs              |
+| WiP Control              | ✅ Excellent  | Maximum of 3 active PRs for 5 team members.                          |
+| Stakeholder Review       | ✅ Completed  | Demonstration of the settings page, ranking top 5, and profile badges                    |
+| Product Increment        | ✅ Completed  | All major planned features (Settings, Badges, and Rankings) delivered | |
+
+---
+
+#### 6. 🐞 Bug Report & Technical Impediments (Sprint 3) ALL FIXED✅
+
+During this sprint, the team successfully resolved the technical impediments carried over from the previous iteration, along with registration issues identified during core feature integration:
+
+---
+
+##### 1. Nav bar on the loading screen   ✅ 
+ As identified at the end of Sprint 2, the navigation bar was rendering prematurely on launch before the required background data finished loading.
+
+- **Impact:**
+Created a brief "flash" of an unpolished, empty UI, leading to a sub-optimal initial user experience.
+
+- **Proposed Solution:**
+  Shimmer was used to create a more pleasing visual aspect of the nav bar loading before it appears completly on display.
+
+##### 2. Lives do not restore between levels ✅ 
+The application previously failed to reset the user's life count when transitioning between levels or sessions, causing users to carry over a depleted balance.
+
+- **Impact:**
+  Created an unintended and frustrating increase in difficulty, as users were penalized by starting new stages without their full set of lives.
+  
+- **Proposed Solution:** 
+  Integrated proper lifecycle hooks during level transitions to ensure the hearts variable resets to its maximum capacity (3).
+
+  ##### 3. Register Bug ✅
+  An issue in the registration and onboarding flow occasionally prevented users from progressing past the initial setup screens. Specifically, it blocked users from moving past the language selection stage.
+
+- **Impact:**
+  High impact blocker for new users, as it effectively halted the registration funnel and left users unable to access the core application.
+ 
+- **Proposed Solution:**
+  Resolved the validation or state handling glitch within the language selection screen to ensure a seamless transition into the app main dashboard upon registration.
+ 
+
+##### 4. Stay without lives bug ✅ 
+
+- **Impact:**
+  
+- **Proposed Solution:** 
+
+##### 5. Change profile data in settings page✅ 
+The newly implemented profile update service erroneously required every single text input field to be filled out in order to process an edit request.
+
+- **Impact:**
+  Created a poor user experience, as individuals were unable to update partial information (e.g., just updating their bio) without being forced to re-enter or supply all other optional profile fields.
+  
+- **Proposed Solution:**
+  Refactored the form validation logic and API payload processing to treat inputs as optional, allowing partial profile updates to be successfully submitted and synchronized.
+
+---
+
+#### 7. Product Backlog of Sprint 2
+**Beggining of the Sprint**
+**Middle of the Sprint**
+**End of the Sprint**
+
+
+#### 📦 Release Management
+* **[v3.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v3.0.0):** Includes the functional APK and the core navigation structure.
+
 
 ### Final Release
 
