@@ -391,7 +391,7 @@ For a task (*issue*) to be considered ready to enter a Sprint, it must comply wi
 ### 🏁 Definition of Done (DoD)
 * [ ] Code reviewed by another team member (Pull Request approved).
 * [ ] Unit tests passing.
-* [ ] Fromat and Lint passing.
+* [ ] Format and Lint passing.
 * [ ] Feature successfully integrated into the main branch (`main`).
 
 
