@@ -830,7 +830,12 @@ We are proud to present the final version of our application! After iterative de
 
 #### 🎥 Product Demonstration
 Since seeing is believing, here is a complete walkthrough of our final product:
-* 🎬 **[Watch our Final Video Demo here](URL_DO_VOSSO_VIDEO_AQUI)** — A comprehensive video showing all features working end-to-end.
+* 🎬 **Watch our Final Video Demo here** — A comprehensive video showing all features working end-to-end.
+
+
+
+https://github.com/user-attachments/assets/be721e15-fba6-4a33-ad11-3779a6a1e034
+
 
 #### 🌟 Core Features Implemented
 Here is a consolidated overview of what the application delivers in this final release:
