@@ -21,4 +21,4 @@ AI assistance was leveraged across the project, shifting from a supportive tool 
 ## Traceability
 To maintain full transparency and academic integrity, all commits containing automated test files or AI-assisted refactoring logic were independently isolated and explicitly labeled with the keyword **"MisterAI"**, mapped to their respective PBIs (Product Backlog Items) in the Git history.
 
-* 🔍 **[Click here to view all "MisterAI" commits in the repository history]([https://github.com/search?q=repo%3ALEIC-ES-2025-26-2LEIC05%2FT3-Ucode+MisterAI&type=commits](https://github.com/search?q=repo%3ALEIC-ES-2025-26-2LEIC05%2FT3-Ucode+Mister+Ai&type=commits))**
+* 🔍 **[Click here to view all "MisterAI" commits in the repository history](https://github.com/search?q=repo%3ALEIC-ES-2025-26-2LEIC05%2FT3-Ucode+Mister+Ai&type=commits)**
