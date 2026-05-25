@@ -25,6 +25,8 @@ This Software Development Report, tailored for LEIC-ES-2025-26, provides compreh
 * [Setup Development Environment](#setup-development-environment)
 * [Testing](#testing)
 * [AI collaboration](#ai-collabotration)
+* [Development Process](#development-process)
+    * [Definition of Ready (DoR)](#definition-of-ready)     
 * [Project management](#Project-Management)
   * [Sprint 0](#Sprint-0)
   * [Sprint 1](#Sprint-1)
@@ -135,10 +137,12 @@ At the end, it is good to add a rough indication of the value of the user story 
 ### Domain model
 
 <p align="center" justify="center">
-  <img width="3198" height="1391" alt="Novo mural(4)" src="https://github.com/user-attachments/assets/f3c50b39-35f7-4f19-8892-44e62161fe79" alt="The diagram represents the structure of the Ucode learning app. 
+  <img width="3198" height="1391" alt="Novo mural(6)" src="https://github.com/user-attachments/assets/9820a8d7-7c19-46b5-b6fb-2663a06766d9" alt="The diagram represents the structure of the Ucode learning app. 
        Users learn programming languages through levels, lessons, and exercises. 
        Their progress is tracked per level and language, and badges can be earned as achievements."/>
 </p>
+
+All the model representations were brought to the code inside the lib/model directory.
 
 **Language**  
 Represents a programming language available in the application, such as Python, C++, or HTML.  
@@ -347,6 +351,32 @@ We implemented a robust **GitHub Actions Workflow** that triggers on every push 
 This project follows a collaborative development model with AI assistance. Detailed documentation of tools used, specific challenges solved, and PBI tracking can be found in the [AI Collaboration Log](docs/mockups/AI_collaboration.md).
 
 All AI-assisted commits are labeled with `[MisterAI]`.      
+
+---
+
+## Development Process
+
+We used the Scrum methodology for project management, organized into Sprints of 2 weeks. To ensure quality and a smooth workflow, we defined strict criteria before and after development:
+
+### Definition of Ready (DoR)
+For a task (*issue*) to be considered ready to enter a Sprint, it must comply with the following template that we applied on GitHub:
+* [ ] **User Story:** Described in the format "As a [user], I want [feature] so that [benefit]".
+* [ ] **Acceptance Criteria:** A clear list of expected behaviors (using BDD/Gherkin scenarios if applicable).
+* [ ] **Dependencies:** Identified and resolved (or blocking-free).
+* [ ] **Estimated Effort:** Estimated in *Story Points* / Hours by the team.
+
+*(Note: We created a GitHub Issue Template to automate this process for every new task).*
+
+#### Example of our issue template applied in the project
+<img width="2560" height="1440" alt="Captura de ecrã 2026-05-25, às 09 58 47 (2)" src="https://github.com/user-attachments/assets/a56273a7-80c0-466e-9831-7b0ab3f4909c" />
+
+
+### 🏁 Definition of Done (DoD)
+* [ ] Code reviewed by another team member (Pull Request approved).
+* [ ] Unit tests passing.
+* [ ] Fromat and Lint passing.
+* [ ] Feature successfully integrated into the main branch (`main`).
+
 
 ---
 
@@ -774,7 +804,14 @@ The newly implemented profile update service erroneously required every single t
 
 ---
 
-#### 7. Product Backlog of Sprint 3
+#### 7. Faculty Feedback & Process Adaptation (Sprint 3)
+Following valuable feedback from our professor regarding task management best practices:
+* **No early assignment:** Tasks in the **Ready** column are now left unassigned to preserve team flexibility and collective ownership.
+* **Pull-on-demand:** Team members only assign themselves to an issue at the exact moment they move it to **In Progress** and begin active development.
+
+We fully adopted this workflow adaptation starting this sprint, resulting in a cleaner board and a more accurate representation of our daily progress.
+
+#### 8. Product Backlog of Sprint 3
 **Beggining of the Sprint**
 <img width="1470" height="956" alt="Captura de ecrã 2026-05-19, às 17 02 55" src="https://github.com/user-attachments/assets/e5cdc16a-7436-4317-868d-e717e13154b5" />
 
@@ -785,7 +822,30 @@ The newly implemented profile update service erroneously required every single t
 #### 📦 Release Management
 * **[v4.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v3.0.0):** Includes the functional APK and the core navigation structure.
 
+---
 
 ### Final Release
 
+We are proud to present the final version of our application! After iterative development cycles through all sprints, the core system is fully implemented, stable, and ready.
 
+#### 🎥 Product Demonstration
+Since seeing is believing, here is a complete walkthrough of our final product:
+* 🎬 **[Watch our Final Video Demo here](URL_DO_VOSSO_VIDEO_AQUI)** — A comprehensive video showing all features working end-to-end.
+
+#### 🌟 Core Features Implemented
+Here is a consolidated overview of what the application delivers in this final release:
+* **Multi-Language Support:** Dynamic tracking of user experience (XP) across multiple languages.
+* **Gamified Progression:** A system with customizable Levels, experience scaling, and automatic Badge awards based on milestones.
+* **Dynamic Content:** Architecture powered by PostgreSQL `JSONB` to render diverse and flexible Exercise types and Lessons without rigid table layouts.
+* **User Profiles:** Personalized profiles managing user data, country, bio, and visual avatars.
+
+#### 🛠️ To make the evaluation as simple and seamless as possible, you do not need to build the project from scratch. We have generated a production-ready installer:
+
+* 📱 **[Download the Final APK from GitHub Releases](URL_PARA_A_TUA_RELEASE_AQUI)**
+
+**How to test it:**
+1. Download the `.apk` file directly onto your Android device (or an Android emulator like BlueStacks).
+2. Allow installation from unknown sources if prompted by your device.
+3. Install and run the app instantly!
+
+*(Note: If you still wish to explore the source code or run the development environment locally, please refer to our detailed guide in the **[How to Run Locally](#setup-development-environment)** section below).*
