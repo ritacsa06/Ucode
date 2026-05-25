@@ -837,7 +837,7 @@ We fully adopted this workflow adaptation starting this sprint, resulting in a c
 
 
 #### 📦 Release Management
-* **[v4.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v3.0.0):** Includes the functional APK and the core navigation structure.
+* **[v4.0.0-vertical-prototype](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v4.0.0):** Includes the functional APK and the core navigation structure.
 
 ---
 
@@ -861,9 +861,19 @@ Here is a consolidated overview of what the application delivers in this final r
 * **Dynamic Content:** Architecture powered by PostgreSQL `JSONB` to render diverse and flexible Exercise types and Lessons without rigid table layouts.
 * **User Profiles:** Personalized profiles managing user data, country, bio, and visual avatars.
 
+#### 🛡️ Code Quality & Testing Infrastructure
+To ensure high internal quality, readability, and that the project is production-ready for future developers to scale, we implemented a highly modular architecture using Riverpod for State Management and clear separation of concerns.
+
+* **Automated Testing Suite:** 100% of our testing environment (including robust widget/integration tests using `mocktail` to isolate Supabase) was developed to guarantee system stability.
+* **How to run tests locally:**
+  ```bash
+  flutter test
+  # To run integration tests:
+  flutter test integration_test
+
 #### 🛠️ To make the evaluation as simple and seamless as possible, you do not need to build the project from scratch. We have generated a production-ready installer:
 
-* 📱 **[Download the Final APK from GitHub Releases](URL_PARA_A_TUA_RELEASE_AQUI)**
+* 📱 **[Download the Final APK from GitHub Releases](https://github.com/LEIC-ES-2025-26-2LEIC05/T3-Ucode/releases/tag/v4.0.0)**
 
 **How to test it:**
 1. Download the `.apk` file directly onto your Android device (or an Android emulator like BlueStacks).
