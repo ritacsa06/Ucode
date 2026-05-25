@@ -65,7 +65,7 @@ class BadgeCheckService {
             ? 'cpp'
             : languageName.toLowerCase();
 
-        if (maxLevel >= 1) conditionsToUnlock.add('${langKey}_begginer');
+        if (maxLevel >= 1) conditionsToUnlock.add('${langKey}_beginner');
         if (maxLevel >= 3) conditionsToUnlock.add('${langKey}_25');
         if (maxLevel >= 5) conditionsToUnlock.add('${langKey}_50');
         if (maxLevel >= 8) conditionsToUnlock.add('${langKey}_75');
@@ -113,7 +113,7 @@ class BadgeCheckService {
           ? 'cpp'
           : languageName.toLowerCase();
 
-      if (completedLevelOrder == 1) conditionToUnlock = '${langKey}_begginer';
+      if (completedLevelOrder == 1) conditionToUnlock = '${langKey}_beginner';
       if (completedLevelOrder == 3) conditionToUnlock = '${langKey}_25';
       if (completedLevelOrder == 5) conditionToUnlock = '${langKey}_50';
       if (completedLevelOrder == 8) conditionToUnlock = '${langKey}_75';

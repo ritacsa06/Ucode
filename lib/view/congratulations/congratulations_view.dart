@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ucode/model/level_model.dart';
 import 'package:ucode/model/badges_model.dart'; // Importação do modelo
 import 'package:ucode/providers/current_user_level_provider.dart';
-import 'package:ucode/view/profile/widgets/percentage_bar.dart';
 import 'package:ucode/widgets/app_bar.dart';
 import 'package:ucode/widgets/custom_button.dart';
 
@@ -124,7 +123,6 @@ class _CongratulationsViewState extends ConsumerState<CongratulationsView> {
                 ),
               ),
               const SizedBox(height: 24),
-              const PercentageBar(width: 250, height: 15, borderRadius: 20),
               const SizedBox(
                 height: 40,
               ), // Reduzido para evitar quebra de layout/overflow
